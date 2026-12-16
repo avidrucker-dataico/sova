@@ -161,32 +161,14 @@ export function withRenameRow(commands: readonly SlashCommand[], answers: boolea
   return listed ? [...rest, RENAME_COMMAND] : rest;
 }
 
-/** What keeps a chat's Send waiting, as far as a typed `/rename` cares (ChatView's `blocked`, by cause). */
-export interface RenameHolds {
-  /** Connecting, starting or reconnecting (not a resting chat, which has no wait). */
-  connection: boolean;
-  /** A model switch is still pending. */
-  switchingModel: boolean;
-  compacting: boolean;
-  /** The chat's model is turned off here (Settings → Experimental). */
-  modelOff: boolean;
-  /** A turn or a list flip is being saved. */
-  saving: boolean;
-}
-
-/** Only the box being off holds a `/rename`, as it holds any message: the chat connecting or reconnecting, or a
-    model switch pending. The rest only hold Send: a rename needs nothing of the chat, so it runs meanwhile. */
-export function renameHeld(h: RenameHolds): boolean {
-  return h.connection || h.switchingModel;
-}
-
 /**
  * The `/rename` a Send runs in the page, or null: the chat answers it (`answers`), the box can be typed in
- * (not `readOnly`), isn't off (`held`, renameHeld), and no alignment picks wait in it (with picks it is part of
- * that message, as every local command is).
+ * (not `readOnly`), and no alignment picks wait in it (with picks it is part of that message, as every local
+ * command is). Whatever holds Send (`blocked`: connecting, a compaction, a model switch, the model turned off,
+ * a turn being saved) doesn't hold it: it needs nothing of the chat.
  */
-export function typedRename(text: string, box: { answers: boolean; readOnly: boolean; picks: boolean; held: boolean }): { name: string | null } | null {
-  if (!box.answers || box.readOnly || box.picks || box.held) return null;
+export function typedRename(text: string, box: { answers: boolean; readOnly: boolean; picks: boolean; blocked: boolean }): { name: string | null } | null {
+  if (!box.answers || box.readOnly || box.picks) return null;
   return renameCommand(text);
 }
 

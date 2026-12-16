@@ -182,8 +182,6 @@ export function Composer(props: {
       text leaves the box (false: a refusal that keeps it, or a rename that didn't save). Absent (a
       watched session, a chat with no sessions-list row), "/rename" is an ordinary message. */
   onRename?: (name: string | null, trigger: HTMLElement) => Promise<boolean>;
-  /** The box is off for a `/rename` too (lib/slash renameHeld): it waits, as a message does. */
-  renameHeld?: boolean;
   /** Runs a bare "/new": resolves to the new session's folder label, or null if none was made. */
   onNewSession?: () => Promise<string | null>;
   /** The Overseer's "/clear": a new conversation. Given, a bare "/clear" is ours and never reaches
@@ -923,10 +921,10 @@ export function Composer(props: {
       return;
     }
     // "/rename" is ours wherever the chat gives `onRename`: it renames this chat (or, bare, opens its title
-    // field) and nothing reaches the runtime, a running reply included. Before canSend: only the box being
-    // off (`renameHeld`) holds it, not what else holds Send (compacting, the model turned off). Ahead of the
-    // playbook rows, so a playbook of yours named "rename" never gets it. Images stay in the box.
-    const rename = typedRename(text(), { answers: !!props.onRename, readOnly: !!props.readOnly, picks: !!props.picks, held: !!props.renameHeld });
+    // field) and nothing reaches the runtime, a running reply included. Before canSend: it needs nothing
+    // of the chat, so what holds Send (connecting, compacting, the model turned off) doesn't hold it. Ahead
+    // of the playbook rows, so a playbook of yours named "rename" never gets it. Images stay in the box.
+    const rename = typedRename(text(), { answers: !!props.onRename, readOnly: !!props.readOnly, picks: !!props.picks, blocked: !!props.blocked });
     if (rename) {
       if (startingNew) return;
       startingNew = true;

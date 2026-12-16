@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fixedNameRefusal } from "../../shared/fixed-names";
 import { SESSION_TITLE_MAX, type SlashCommand } from "../../shared/protocol";
 import { typedPlaybook } from "./playbook-card";
-import { RENAME_COMMAND, TUI_ONLY_COMMANDS, enterRunsLocal, localCommand, menuCommands, renameCommand, renameHeld, renameStep, slashMenuSuppressed, sourceChip, tuiOnlyCommand, typedRename, withRenameRow } from "./slash";
+import { RENAME_COMMAND, TUI_ONLY_COMMANDS, enterRunsLocal, localCommand, menuCommands, renameCommand, renameStep, slashMenuSuppressed, sourceChip, tuiOnlyCommand, typedRename, withRenameRow } from "./slash";
 
 test("localCommand claims a bare /agents and /subagents", () => {
   assert.equal(localCommand("/agents"), "subagents");
@@ -209,22 +209,11 @@ test("withRenameRow: Sova's row, listed only where the name can change, and noth
   assert.deepEqual(withRenameRow([], true, true), [RENAME_COMMAND]);
 });
 
-test("renameHeld: only the box being off holds /rename; what else holds Send doesn't", () => {
-  const none = { connection: false, switchingModel: false, compacting: false, modelOff: false, saving: false };
-  assert.equal(renameHeld(none), false);
-  // The box is off: it waits, as a message does.
-  assert.equal(renameHeld({ ...none, connection: true }), true, "connecting or reconnecting");
-  assert.equal(renameHeld({ ...none, switchingModel: true }), true, "a model switch pending");
-  // Only Send waits: a rename needs nothing of the chat.
-  assert.equal(renameHeld({ ...none, modelOff: true }), false, "the model turned off");
-  assert.equal(renameHeld({ ...none, compacting: true }), false, "compacting");
-  assert.equal(renameHeld({ ...none, saving: true }), false, "a turn or a list flip being saved");
-});
-
-test("typedRename: held, a box you can't type in, picks, or a chat that doesn't answer it make it no command", () => {
-  const box = { answers: true, readOnly: false, picks: false, held: false };
+test("typedRename: whatever holds Send doesn't hold it; a box you can't type in, picks or a chat that doesn't answer it do", () => {
+  const box = { answers: true, readOnly: false, picks: false, blocked: false };
   assert.deepEqual(typedRename("/rename X", box), { name: "X" });
-  assert.equal(typedRename("/rename X", { ...box, held: true }), null);
+  // Connecting, compacting, a model switch, the model turned off, a turn being saved: Send waits, /rename doesn't.
+  assert.deepEqual(typedRename("/rename X", { ...box, blocked: true }), { name: "X" });
   assert.equal(typedRename("/rename X", { ...box, readOnly: true }), null);
   assert.equal(typedRename("/rename X", { ...box, picks: true }), null);
   assert.equal(typedRename("/rename X", { ...box, answers: false }), null);
