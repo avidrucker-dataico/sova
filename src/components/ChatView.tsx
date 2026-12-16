@@ -25,7 +25,7 @@ import type {
 } from "../../shared/protocol";
 import { createTurnOwner, goTo } from "../lib/overseer";
 import { batonComposerGate } from "../lib/baton-strip";
-import { renameStep, tuiOnlyCommand, withRenameRow } from "../lib/slash";
+import { renameHeld, renameStep, tuiOnlyCommand, withRenameRow } from "../lib/slash";
 import { keptAtHello, UnackedSends } from "../lib/unacked-sends";
 import { commandOf, UnlistedSends } from "../lib/command-wait";
 import { CardClicks, CLICK_NOT_DELIVERED, handBack, reopenCards, type Unsent } from "../lib/hand-back";
@@ -2077,6 +2077,16 @@ export function ChatView(props: {
     if (antigravityOff()) return { icon: "attention", text: started() ? ANTIGRAVITY_SWITCHED_OFF_KEPT : ANTIGRAVITY_SWITCHED_OFF };
     return null;
   };
+  /** `blocked`'s causes that also hold a typed "/rename" (lib/slash renameHeld): only the box being off. The
+      gates before them (host, archived, baton) take the box away or make it read-only. */
+  const renameHeldNow = () =>
+    renameHeld({
+      connection: !!composerWait(wait(), waitingReason()),
+      switchingModel: !!pendingModel() && !wait().waking,
+      compacting: compacting() || pending().compact > 0,
+      modelOff: antigravityOff(),
+      saving: !!holdOf(props.path)?.saving || syncing(),
+    });
 
   /** This chat is on an Antigravity model and Settings → Experimental's switch is off here. */
   const antigravityOff = () => !hostOf(props.path) && isAntigravityRef(model()) && antigravityEnabled() === false;
@@ -3084,6 +3094,7 @@ export function ChatView(props: {
           !props.summary?.()?.fixedName,
         )}
         onRename={props.summary?.() ? renameHere : undefined}
+        renameHeld={renameHeldNow()}
         running={live.running}
         compacting={compacting()}
         stopping={live.stopping}
