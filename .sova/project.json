@@ -130,7 +130,7 @@
   },
   "merge": {
     "target": "master",
-    "push": true,
+    "push": false,
     "checks": [
       {
         "id": "typecheck",
