@@ -10,7 +10,6 @@ import { after, describe, test } from "node:test";
 import type { Autonomy, CodingModeSwitch, CodingWorktree, ProjectCodingMode, ProjectOverseerSettings } from "../shared/project-overseer";
 import type { SessionSummary } from "../shared/protocol";
 import type { PreviewView } from "../shared/preview-links";
-import { cleanSessionTitle } from "./session-titles";
 
 /** A kept, active preview of the in-tree coding session's app. */
 const PREVIEW_LABEL = "a".repeat(52);
@@ -153,14 +152,9 @@ function fake(opts: { attended?: boolean; autonomy?: Autonomy; settings?: Partia
       modes.push(mode ?? null);
       return mode ? { queued: false, modeApplies: "now" as const, modeNow: { mode: mode.mode ?? "normal", minorModes: mode.minorModes ?? [] }, profile: mode.profile ? JOINED.find((r) => r.id === mode.profile)?.name : mode.subagentProfile === "big" ? "Big team" : "House" } : { queued: false };
     },
+    renameSession: (id: string, title: string | null) => void calls.push(`rename:${id}:${title ?? "(own title)"}`),
     coding: () => [],
     builds: async () => opts.builds ?? [],
-    // As the real host stores it: cleaned (session-titles.ts), refused when no title is left.
-    renameSession: (id: string, raw: string) => {
-      const t = cleanSessionTitle(raw);
-      if (t) calls.push(`rename:${id}:${t}`);
-      return t;
-    },
     startedCoding: () => new Map([["in-tree", { removed: false }], ["gone-tree", { removed: true }]]),
     limitRefused: async (kind: string) => void limited.push(kind),
     fileGap: async (ideaId: string) => void calls.push(`gap/file:${ideaId}`),
@@ -412,14 +406,33 @@ describe("scope and caps", () => {
     await assert.rejects(() => f.run("sova_send", { session: "x/in-root", text: "hi" }), { message: 'No coding session "x/in-root" in this project: pass an id sova_list_sessions lists.' });
   });
 
-  test("sova_rename_session renames only the project's coding sessions, as the Overseer's title, and refuses a blank one", async () => {
+  test("sova_rename_session: any of the project's coding sessions, in any run, at any level; empty puts its own title back", async () => {
+    assert.equal(TOOL_POWER.sova_rename_session, "always");
     const f = fake({ autonomy: "L0" });
-    const r = await f.run("sova_rename_session", { session: "sova://s/in-root", title: "  Invoice export  " });
-    assert.deepEqual(f.calls, ["rename:in-root:Invoice export"]);
-    assert.match(JSON.stringify(r), /Renamed \[Invoice export\]\(sova:\/\/s\/in-root\)/);
-    for (const id of ["outside", "po-self", "global", "worker", "a-baton"]) await assert.rejects(() => f.run("sova_rename_session", { session: id, title: "x" }), /No coding session|not a coding session/, id);
-    await assert.rejects(() => f.run("sova_rename_session", { session: "in-root", title: "   " }), /Nothing was renamed\./);
-    assert.deepEqual(f.calls, ["rename:in-root:Invoice export"]);
+    const renamed = (await f.run("sova_rename_session", { session: "sova://s/in-root", title: "  Login\n page  " })) as { content: { text: string }[] };
+    assert.equal(renamed.content[0]!.text, 'Renamed [Inside](sova://s/in-root) to "Login page".');
+    await f.run("sova_rename_session", { session: "in-tree", title: "Fix the footer" });
+    const reset = (await f.run("sova_rename_session", { session: "in-root", title: "  " })) as { content: { text: string }[] };
+    assert.equal(reset.content[0]!.text, "[Inside](sova://s/in-root) has its own title again.");
+    assert.deepEqual(f.calls, ["rename:in-root:Login page", "rename:in-tree:Fix the footer", "rename:in-root:(own title)"]);
+    const logged = readFileSync(f.paths.actions, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+    assert.deepEqual(logged.map((l) => [l.tool, l.outcome, l.note]), [
+      ["sova_rename_session", "ok", 'Renamed to "Login page".'],
+      ["sova_rename_session", "ok", 'Renamed to "Fix the footer".'],
+      ["sova_rename_session", "ok", "Its own title again."],
+    ]);
+  });
+
+  test("sova_rename_session refuses anything but the project's coding sessions, a fixed name and a title the store won't keep, renaming nothing", async () => {
+    const f = fake({ attended: true });
+    (await f.host.sessions()).push({ id: "release-chat", path: "/s/r.jsonl", cwd: "/proj", title: "Release v1.2.0 of proj", fixedName: "release" } as SessionSummary);
+    for (const id of ["outside", "po-self", "global", "worker", "a-baton"])
+      await assert.rejects(() => f.run("sova_rename_session", { session: id, title: "x" }), { message: `No coding session "${id}" in this project: pass an id sova_list_sessions lists.` }, id);
+    await assert.rejects(() => f.run("sova_rename_session", { session: "release-chat", title: "x" }), { message: "A release chat keeps the name Sova gives it. Nothing was renamed." });
+    await assert.rejects(() => f.run("sova_rename_session", { session: "in-root", title: "x".repeat(81) }), { message: "A title is 1–80 characters with no control characters. Nothing was renamed." });
+    await assert.rejects(() => f.run("sova_rename_session", { session: "in-root", title: "a\u0007b" }), /Nothing was renamed\./);
+    await f.run("sova_rename_session", { session: "in-root", title: "x".repeat(80) });
+    assert.deepEqual(f.calls, [`rename:in-root:${"x".repeat(80)}`], "only the last one reached the host");
   });
 
   test("ideas: gaps are §gap/<name> and always carry the gap tag", async () => {

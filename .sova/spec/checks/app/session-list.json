@@ -1,4 +1,49 @@
 {
+  "§app.session-list/agent-rename": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "23e80868e2e2abfd1dbd1ceaeef6220edaeb0de845216ec8975157bc7d6f86b7",
+    "wordsSha256": "b57cba352d2707d7f2921c0c8ffc612bbc33206c22cbe17323185d85e91910f4",
+    "files": [
+      {
+        "path": "server/agent-loadouts.snapshot.json",
+        "state": "present",
+        "sha256": "df28d6965cac08a240a72551ef077750c2ea925b7b1252eea9c7b9ea27966ba7"
+      },
+      {
+        "path": "server/agent-loadouts.test.ts",
+        "state": "present",
+        "sha256": "66cb4f842b3d0a2e98b33043e007273dcce02ad1dd8e08a591babea86385c30b"
+      },
+      {
+        "path": "server/chat-handle.ts",
+        "state": "present",
+        "sha256": "1eda3f9164d6836059f2168e8acf3c59b4895fb940f6842b53b2d0eec9ce1064"
+      },
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "c2c3acab6af004393e12a49396ee3497e3d6bdeba1d57b14e8153a37bfdeaa8b"
+      },
+      {
+        "path": "server/chat-rename-tool.test.ts",
+        "state": "present",
+        "sha256": "409e301616a9bcdcb673512b5ebd286356c4f427148938a07911be097ec94840"
+      },
+      {
+        "path": "server/chat-rename-tool.ts",
+        "state": "present",
+        "sha256": "969d33f323434448bda193e6b3d6bd7a4b27f983954b2c75c2b945b2af9fc903"
+      },
+      {
+        "path": "server/chat-rename-turn.test.ts",
+        "state": "present",
+        "sha256": "29bfece935c7d9b3fcfa63ef5e13920a7963cc12df27ff778a30c0395732b3aa"
+      }
+    ],
+    "note": "Branch commits rewritten to change only the author email; the tree at 2035cde is identical to the tested 80b700f (git rev-parse ^{tree}); an end-to-end browser run on the branch's instance at 80b700f renamed a chat through rename_chat in a typed turn, stored by agent"
+  },
   "§app.session-list/anatomy": {
     "by": "the user (Land)",
     "at": "2026-12-16T09:02:41.482Z",
@@ -394,6 +439,116 @@
     ],
     "note": "Word-lookup index per archived chat in state root, stale/damaged never answers, rebuilt by pass, relative paths survive folder move (index.test.ts, move-folder integration); at 72a9b90ba: typecheck clean, pnpm test 18,801 pass (main chat run); test:int --changed 2,509 pass at e867ca556 (team); checker and deepseek-verifier-2 pass"
   },
+  "§app.session-list/auto-titles": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "423d861a2ebdc31ce5dea34658cd3f5371138cd757e4f282e43171f0ea5886b0",
+    "wordsSha256": "1824c5db2efa519130ac3c5f62c6872d2ec4b28535241d95ec7d6d2272864af5",
+    "files": [
+      {
+        "path": "server/app.ts",
+        "state": "present",
+        "sha256": "dff33d7d799c549c1f1d669da4ada5b01ebb10b6049a72a121a73bf93554e9a3"
+      },
+      {
+        "path": "server/decide-llm.ts",
+        "state": "present",
+        "sha256": "7b4c2bd277dde77aaac10c25216d01f3227d12449c31d8399a09cae773c5cc8b"
+      },
+      {
+        "path": "server/fixed-names.test.ts",
+        "state": "present",
+        "sha256": "75d905362d39c5cb4d5f5a8fd4fb0374a083c8826130df3b9f22a5d4db68808a"
+      },
+      {
+        "path": "server/index.ts",
+        "state": "present",
+        "sha256": "6c016d0076a3bc0f177c812d4e493196eb8ef1df0395829f11e3c0fc88982081"
+      },
+      {
+        "path": "server/overseer-tools.test.ts",
+        "state": "present",
+        "sha256": "3575c4c58bd97bea9b7b29f862d943f9e756887a736b0b04e736e9950e39b908"
+      },
+      {
+        "path": "server/overseer-tools.ts",
+        "state": "present",
+        "sha256": "2b4da6f946eccdc7eb251f091ebd553fdf8f64ef3c490086af2f8876325c298a"
+      },
+      {
+        "path": "server/session-autotitle.test.ts",
+        "state": "present",
+        "sha256": "bbfbb388ea434aa2abc1a27b900f8989d7d077dcc4e46e7ebdc7ef216450a2f2"
+      },
+      {
+        "path": "server/session-autotitle.ts",
+        "state": "present",
+        "sha256": "2ce2d63fb79539a38c927a643978f6173e4e7dc91d2b79863a50efe9974d0407"
+      },
+      {
+        "path": "server/session-titles.ts",
+        "state": "present",
+        "sha256": "5a2e036bff56e4bcd39e186f9f6c02b03908128cbbda6fa3fd11d0c83df24e20"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "efcca70b91a9b5ae8fb9e0e1f3131128e4ee8fe1f9db8beac611f1890e0304a1"
+      },
+      {
+        "path": "src/app.css",
+        "state": "present",
+        "sha256": "a2e6368a61a9f89bc725a36df9a8d99f007bd651965cf5140a7038706e0093f6"
+      },
+      {
+        "path": "src/components/SessionContextMenu.tsx",
+        "state": "present",
+        "sha256": "3a8bd9eceb96739aa2ce094df5b8b1bf95298340bb903118424acc8c2029d29e"
+      },
+      {
+        "path": "src/components/SessionRowMenu.tsx",
+        "state": "present",
+        "sha256": "d6bc076a61ae055de2f5f5a57ba8130faadcfa1b4579ff70faa5418bceb82a2b"
+      },
+      {
+        "path": "src/components/SessionTitleSettings.tsx",
+        "state": "present",
+        "sha256": "2b821af62408e0abed495ecbffb86f8fddf37c0f20535ebcc0c0063900655da9"
+      },
+      {
+        "path": "src/components/SessionView.tsx",
+        "state": "present",
+        "sha256": "8e89d373e5f1d927626096c3894e9574963e07ec729af9e336c91c9196f3e09d"
+      },
+      {
+        "path": "src/components/Sidebar.tsx",
+        "state": "present",
+        "sha256": "ba2c263afdb269c9862da52ab3fd696ff61b334a610233a4c706d0a0c3fb6fd2"
+      },
+      {
+        "path": "src/lib/api.ts",
+        "state": "present",
+        "sha256": "2e625fd87c11e33ab5fdf0de3b22c4f381f106f54673e6755b43613a3e9cf568"
+      },
+      {
+        "path": "src/lib/auto-title.test.ts",
+        "state": "present",
+        "sha256": "da275a98ebc3683a8ac34e1ae15fbc958469b7bf2587a8eb5621a4b85da9dcd4"
+      },
+      {
+        "path": "src/lib/auto-title.ts",
+        "state": "present",
+        "sha256": "63da6b1f342873607b7fceb4a9bcf5436cb2dd2fda69412b0c1679998e0ffbd6"
+      },
+      {
+        "path": "src/lib/session-actions.ts",
+        "state": "present",
+        "sha256": "fcb6a2b30df197e242eef038679817a905e5a7f5d64d7db84da17a43eeacbd8f"
+      }
+    ],
+    "note": "Read against the code (chat-rename-tool, chat-handle served list, session-titles store, session-autotitle, auto-title undo, project-overseer tools/start). Ran via scripts/run-tests.mjs: chat-rename-tool, chat-handle, agent-loadouts (snapshot regenerated, identical), session-autotitle, session-titles, fixed-names, auto-title, wire-areas, commands-fuzz, commands-inventory, create-settings-cards, project-overseer-tools, project-coding-runtime, special-model-view, session-feed-join: 775 pass, 0 fail; typecheck exit 0."
+  },
   "§app.session-list/compressed-unarchive": {
     "by": "the user (Land)",
     "at": "2026-12-14T23:53:28.206Z",
@@ -759,6 +914,201 @@
     ],
     "note": "Read by spec-writer at 6133b0d0d: this branch's part only: src/lib/session-actions.ts archiveWithUndo, shared by the drop, the archive key and the palette, and app-keys.ts for a scratch session's reason, with their tests. Master's scratch Delete text was kept as it was and not re-verified. Checker ran at 6133b0d0d (al2-check-report part 1): typecheck, build, full unit tier (19,527 pass, 0 fail), test:int --changed (1,649 pass, 0 fail). Checker's browser pass at 17572745f (part 2), Linux and emulated Mac: a scratch session can't be archived by key, palette or row menu. The report doesn't list dragging a row onto the overlay."
   },
+  "§app.session-list/fixed-names": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "1be9b91e23ecfabc18a8b90abb3155dfc21dcbd152a05d785180494a0f800669",
+    "wordsSha256": "b97b66eb66e5a52d2593323609bcc91203368df89b9bf96e8161716e71bd20b7",
+    "files": [
+      {
+        "path": "server/app.ts",
+        "state": "present",
+        "sha256": "dff33d7d799c549c1f1d669da4ada5b01ebb10b6049a72a121a73bf93554e9a3"
+      },
+      {
+        "path": "server/chat-handle.ts",
+        "state": "present",
+        "sha256": "1eda3f9164d6836059f2168e8acf3c59b4895fb940f6842b53b2d0eec9ce1064"
+      },
+      {
+        "path": "server/chat-rename-tool.ts",
+        "state": "present",
+        "sha256": "969d33f323434448bda193e6b3d6bd7a4b27f983954b2c75c2b945b2af9fc903"
+      },
+      {
+        "path": "server/fixed-names.test.ts",
+        "state": "present",
+        "sha256": "75d905362d39c5cb4d5f5a8fd4fb0374a083c8826130df3b9f22a5d4db68808a"
+      },
+      {
+        "path": "server/merge-queue/reviewer.ts",
+        "state": "present",
+        "sha256": "9de04959e051dc3d13c45ae3cb2d2d8dc900cc98b50629bcae144f2df898051c"
+      },
+      {
+        "path": "server/merge-queue/thread.ts",
+        "state": "present",
+        "sha256": "a4e751973de5db1b42d1f6bc459a877e780ecef079ad9d5d444e0c452ba23f82"
+      },
+      {
+        "path": "server/org-sessions.ts",
+        "state": "present",
+        "sha256": "5b38dfef4be070e695f1ec803f9c36b006769ddd29cb813ee147aeb8a6cc0373"
+      },
+      {
+        "path": "server/overseer-tools.test.ts",
+        "state": "present",
+        "sha256": "3575c4c58bd97bea9b7b29f862d943f9e756887a736b0b04e736e9950e39b908"
+      },
+      {
+        "path": "server/overseer-tools.ts",
+        "state": "present",
+        "sha256": "2b4da6f946eccdc7eb251f091ebd553fdf8f64ef3c490086af2f8876325c298a"
+      },
+      {
+        "path": "server/overseer.ts",
+        "state": "present",
+        "sha256": "2c480b9f173a851cc182a018b559324e8002021dc70d1215d0d7262e5bb39a48"
+      },
+      {
+        "path": "server/project-overseer-tools.ts",
+        "state": "present",
+        "sha256": "7b683151546654a162433097e0717119a6d0083add01d4b090afe93f5bdbac24"
+      },
+      {
+        "path": "server/project-overseer.ts",
+        "state": "present",
+        "sha256": "025039b9760516532a2799997096a01cb24bdb063f70fe55abc11bedc21903c3"
+      },
+      {
+        "path": "server/project-services/release-wire.ts",
+        "state": "present",
+        "sha256": "f8873ee1bc6e32dcfba0558f36194139a0b8cb26d4f552f82f5479e4730e2857"
+      },
+      {
+        "path": "server/project-services/release.ts",
+        "state": "present",
+        "sha256": "e04db5dd4238c43e4274e13eb1a12df819dd7502d3a4b97ac5203fa8b609f8e3"
+      },
+      {
+        "path": "server/session-autotitle.ts",
+        "state": "present",
+        "sha256": "2ce2d63fb79539a38c927a643978f6173e4e7dc91d2b79863a50efe9974d0407"
+      },
+      {
+        "path": "server/session-names.ts",
+        "state": "present",
+        "sha256": "996ea51722408c6c18c7dd6e2917f669046941ada208f0a8043ad3afc0addbf3"
+      },
+      {
+        "path": "server/session-scan.ts",
+        "state": "present",
+        "sha256": "18ed7c552ca8026595aba95879f9394641523ed733299c1716d9baa2a264c491"
+      },
+      {
+        "path": "server/sessions-index.ts",
+        "state": "present",
+        "sha256": "f5add2e9e285d03ac70491ee6a310953ccae150a9cf6031328496c7a921bf275"
+      },
+      {
+        "path": "server/sova-chat-names.ts",
+        "state": "present",
+        "sha256": "a607edc285577a10246e552ae37b37ef7688feba77b5e1fe3b294d2f020f1da0"
+      },
+      {
+        "path": "server/sova-chat-origin.ts",
+        "state": "present",
+        "sha256": "a2e64f9167c25859ebf8430471d3070a9881f1d7bea636943670a0dcdb539a0c"
+      },
+      {
+        "path": "server/state-stores.test.ts",
+        "state": "present",
+        "sha256": "c0b9645b3df4e442ee798416901c9fe1842ad23ac5c6435f9c4a45521d7e122e"
+      },
+      {
+        "path": "shared/fixed-names.ts",
+        "state": "present",
+        "sha256": "94b1fcc387593a7903e98cf7f81b1f5dd05242c3ae795ca65628901405071692"
+      },
+      {
+        "path": "shared/project-overseer.ts",
+        "state": "present",
+        "sha256": "55f0b498083be4dd2b2ab7673867307c390de96d46376d432e92fff12b4c8030"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "efcca70b91a9b5ae8fb9e0e1f3131128e4ee8fe1f9db8beac611f1890e0304a1"
+      },
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
+      },
+      {
+        "path": "src/components/OverseerView.tsx",
+        "state": "present",
+        "sha256": "495e923d7f419ad13c821d5c1d32c6bd8a14e99f62e0b9c77b7717496a64e851"
+      },
+      {
+        "path": "src/components/SessionRowMenu.tsx",
+        "state": "present",
+        "sha256": "d6bc076a61ae055de2f5f5a57ba8130faadcfa1b4579ff70faa5418bceb82a2b"
+      },
+      {
+        "path": "src/components/SessionView.tsx",
+        "state": "present",
+        "sha256": "8e89d373e5f1d927626096c3894e9574963e07ec729af9e336c91c9196f3e09d"
+      },
+      {
+        "path": "src/lib/auto-title.ts",
+        "state": "present",
+        "sha256": "63da6b1f342873607b7fceb4a9bcf5436cb2dd2fda69412b0c1679998e0ffbd6"
+      },
+      {
+        "path": "src/lib/known-before-mount.ts",
+        "state": "present",
+        "sha256": "4f5ac582cad5bf8f99e17c2419c2047776cf6f15c2bd4882e904ad3120e1cc86"
+      },
+      {
+        "path": "src/lib/overseer.test.ts",
+        "state": "present",
+        "sha256": "cc741f46bc9a09671851067cec262a3ae3ebe9d29358441a950ce554c0687fb3"
+      },
+      {
+        "path": "src/lib/overseer.ts",
+        "state": "present",
+        "sha256": "30567283e59048b34e1a98d2ce2cb192e0237091e8f423b332c31505be511017"
+      },
+      {
+        "path": "src/lib/session-row-menu.test.ts",
+        "state": "present",
+        "sha256": "b5e74274f5eab81e476a4a9631ebc2c9cb94dcd6c4816d9f468a3301f66d9664"
+      },
+      {
+        "path": "src/lib/slash.test.ts",
+        "state": "present",
+        "sha256": "620873df1f4db051bad2dff2b4167c34ae400e9619b612b604f7b393d5a9587f"
+      },
+      {
+        "path": "src/lib/slash.ts",
+        "state": "present",
+        "sha256": "64989d6aa34fea5ab6973e74f14298af4ed6b7eb11e280da85e393ca11d730db"
+      },
+      {
+        "path": "src/lib/summary-diff.test.ts",
+        "state": "present",
+        "sha256": "2a20564e476b300bca14459ce4e4376208bd0f87a4ca92a2e08048e05705a72d"
+      },
+      {
+        "path": "src/lib/summary-diff.ts",
+        "state": "present",
+        "sha256": "1a39b566222df7f17ec0ade0baad8e4ca992d0161da823beeef4c0cf18d00098"
+      }
+    ],
+    "note": "al_1 behaviour as in the finisher's note; al_2: renameStep refuses every /rename form for a fixed name with fixedNameRefusal and withRenameRow lists no rename row there (unit-tested); ChatView passes summary.fixedName through"
+  },
   "§app.session-list/list-builds": {
     "by": "the user (Land)",
     "at": "2026-12-15T20:57:39.521Z",
@@ -1018,6 +1368,81 @@
       }
     ],
     "note": "Read at 240ca4a52: the title comes from withKey(text, id) in src/commands/keys.ts, which appends ' (key)' from the set in force, or nothing for an unbound row; Sidebar.tsx:2095 titles the session search field withKey('Search sessions', 'sidebar.search'); its name stays 'Search sessions'."
+  },
+  "§app.session-list/session-titles": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "f18853feb46cb2fea884640e07d597d28a0b1239e120d6a0bcba03eca17ca988",
+    "wordsSha256": "1a2e5459a806a7643d5a3270aac91398f0cdf506e57aa8e37058b1afa3cc88c3",
+    "files": [
+      {
+        "path": "server/app.ts",
+        "state": "present",
+        "sha256": "dff33d7d799c549c1f1d669da4ada5b01ebb10b6049a72a121a73bf93554e9a3"
+      },
+      {
+        "path": "server/chat-rename-tool.ts",
+        "state": "present",
+        "sha256": "969d33f323434448bda193e6b3d6bd7a4b27f983954b2c75c2b945b2af9fc903"
+      },
+      {
+        "path": "server/fixed-names.test.ts",
+        "state": "present",
+        "sha256": "75d905362d39c5cb4d5f5a8fd4fb0374a083c8826130df3b9f22a5d4db68808a"
+      },
+      {
+        "path": "server/project-overseer.ts",
+        "state": "present",
+        "sha256": "025039b9760516532a2799997096a01cb24bdb063f70fe55abc11bedc21903c3"
+      },
+      {
+        "path": "server/session-autotitle.test.ts",
+        "state": "present",
+        "sha256": "bbfbb388ea434aa2abc1a27b900f8989d7d077dcc4e46e7ebdc7ef216450a2f2"
+      },
+      {
+        "path": "server/session-titles.test.ts",
+        "state": "present",
+        "sha256": "62b04dbc3755c93217ee9250b28845fa04b310e65b50b155920e9b1cb0ae6f3c"
+      },
+      {
+        "path": "server/session-titles.ts",
+        "state": "present",
+        "sha256": "5a2e036bff56e4bcd39e186f9f6c02b03908128cbbda6fa3fd11d0c83df24e20"
+      },
+      {
+        "path": "server/sessions-index.ts",
+        "state": "present",
+        "sha256": "f5add2e9e285d03ac70491ee6a310953ccae150a9cf6031328496c7a921bf275"
+      },
+      {
+        "path": "server/state-stores.test.ts",
+        "state": "present",
+        "sha256": "c0b9645b3df4e442ee798416901c9fe1842ad23ac5c6435f9c4a45521d7e122e"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "efcca70b91a9b5ae8fb9e0e1f3131128e4ee8fe1f9db8beac611f1890e0304a1"
+      },
+      {
+        "path": "shared/wire-areas.json",
+        "state": "present",
+        "sha256": "f4c6e8577a030010583c8e27627aace0aaed8095824269155d2b9ed422663a89"
+      },
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
+      },
+      {
+        "path": "src/lib/slash.ts",
+        "state": "present",
+        "sha256": "64989d6aa34fea5ab6973e74f14298af4ed6b7eb11e280da85e393ca11d730db"
+      }
+    ],
+    "note": "al_1 behaviour as in the finisher's note; al_2: on this branch's instance a never-sent scratch chat had its file and list row, and POST /api/sessions/title with no source (renameSession's request) stored it with titleBy user; an 81-char title gets the route's 400, so the page refuses first (unit-tested)"
   },
   "§app.session-list/spine": {
     "by": "the user (Land)",

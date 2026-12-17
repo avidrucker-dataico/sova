@@ -43,5 +43,95 @@
       }
     ],
     "note": "Read at e4780a75c: Playbooks is the palette action after Attach images and the unbound row chat.playbooks (keys.ts:238), one act in src/commands/composers.ts; the reason 'Only a chat open in Sova can send a playbook.' is in chat-acts."
+  },
+  "§chat.playbooks/ways-in": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "f65c1a3e961af4fb67ce20a7987dbd5ace80d193d1d2c358100ed56d484854b4",
+    "wordsSha256": "c88c19132402725c48a63da6fc126fabef0739f438356cca4b59da76f362ed54",
+    "files": [
+      {
+        "path": "server/app.ts",
+        "state": "present",
+        "sha256": "dff33d7d799c549c1f1d669da4ada5b01ebb10b6049a72a121a73bf93554e9a3"
+      },
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "c2c3acab6af004393e12a49396ee3497e3d6bdeba1d57b14e8153a37bfdeaa8b"
+      },
+      {
+        "path": "server/playbook-runs/commands.ts",
+        "state": "present",
+        "sha256": "15d1a4f2ac6adadba8e2c2ba9db08b104edccfaf2c5395ff9637ccc58e8f2c4e"
+      },
+      {
+        "path": "server/scratch-routes.test.ts",
+        "state": "present",
+        "sha256": "9b0b85b779c7b5c8c785fcb02c03911a9ff4c129689f25ebd155b5a38daa8157"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "efcca70b91a9b5ae8fb9e0e1f3131128e4ee8fe1f9db8beac611f1890e0304a1"
+      },
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
+      },
+      {
+        "path": "src/components/Composer.tsx",
+        "state": "present",
+        "sha256": "8cbb33dc35f5ab915228746d0750a392915b2fe41d87754318ad48a6b0af3ee3"
+      },
+      {
+        "path": "src/components/PlaybooksDialog.tsx",
+        "state": "present",
+        "sha256": "6dd1758735957cd4dc037c3cba0e855ac14386d2e3ef06ae95d4a9fd28b0b951"
+      },
+      {
+        "path": "src/lib/api.ts",
+        "state": "present",
+        "sha256": "2e625fd87c11e33ab5fdf0de3b22c4f381f106f54673e6755b43613a3e9cf568"
+      },
+      {
+        "path": "src/lib/playbook-card.test.ts",
+        "state": "present",
+        "sha256": "32b248b6eae0c6c1452839d7abad83a2b4bb36395dd0923a6a4ce0b6677f2ef1"
+      },
+      {
+        "path": "src/lib/playbook-card.ts",
+        "state": "present",
+        "sha256": "964a321f4f8e9730855b64c969da6418e5e4d5c19794e7ae9c3cf8c218679a10"
+      },
+      {
+        "path": "src/lib/playbook-runs.ts",
+        "state": "present",
+        "sha256": "e2c3780602ffd8abff4d5d35c8b58f3aa0f4238245be74732edf8c9af5983679"
+      },
+      {
+        "path": "src/lib/scratch.test.ts",
+        "state": "present",
+        "sha256": "34ff441b850add45098f76907542b52d05eb8c63853452a97739dea692a60be2"
+      },
+      {
+        "path": "src/lib/scratch.ts",
+        "state": "present",
+        "sha256": "aa59ac33aa0827646b8b74ed6a8af5fb00c585c42d53ba3d37e0440cf333835a"
+      },
+      {
+        "path": "src/lib/slash.test.ts",
+        "state": "present",
+        "sha256": "620873df1f4db051bad2dff2b4167c34ae400e9619b612b604f7b393d5a9587f"
+      },
+      {
+        "path": "src/lib/slash.ts",
+        "state": "present",
+        "sha256": "64989d6aa34fea5ab6973e74f14298af4ed6b7eb11e280da85e393ca11d730db"
+      }
+    ],
+    "note": "src/lib/slash.test.ts green via the runner (21 pass: renameCommand whole-message parse, renameStep refusals and 80-char edge, withRenameRow hiding same-named commands and playbooks); typecheck and vite build green; typedPlaybook('/rename x') asserted null on the merged list, non-null on the playbook row alone"
   }
 }

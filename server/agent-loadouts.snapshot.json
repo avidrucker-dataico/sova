@@ -6280,7 +6280,7 @@
       ]
     },
     "project-overseer": {
-      "bytes": 41958,
+      "bytes": 42211,
       "tools": [
         {
           "name": "sova_project",
@@ -6938,30 +6938,6 @@
           }
         },
         {
-          "name": "sova_rename_session",
-          "label": "Rename coding session",
-          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
-          "promptSnippet": "rename one of the project's coding sessions",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "session": {
-                "type": "string",
-                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
-              },
-              "title": {
-                "type": "string",
-                "description": "Its new title, one line."
-              }
-            },
-            "required": [
-              "session",
-              "title"
-            ],
-            "additionalProperties": false
-          }
-        },
-        {
           "name": "sova_create_session",
           "label": "Start coding session",
           "description": "Start an ordinary coding session in the project (its root, or a folder inside it) with a first prompt. When the project root is in git it runs in its own worktree and branch, cut from the root's HEAD; the operator merges it back. It starts on this computer's default profile unless you name others: `mode`, `minor_modes`, `profile` (its models, helpers and modes; never its tools or powers) and `subagent_profile` (only its helpers) take any mode, minor modes and profile this computer has. Unless you pass already_agreed: true, align is turned on in its mode (whatever minor_modes says) and its first turn asks the operator one question, whether this is what they want built, and waits for their answer before any plan. Counts against your coding caps.",
@@ -7058,6 +7034,30 @@
             "required": [
               "session",
               "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename session",
+          "description": "Rename one of the project's coding sessions (or an ordinary session whose folder is inside the project root): the name Sova's lists and its chat show, recorded as yours, which Sova's own namer never replaces. An empty title puts back its own title. Never a gathering session or your own conversation. Keep it a short label: 2–5 words, at most 36 characters reads best; up to 80 are accepted. Only Sova's name changes: the session's file, its branch and its work are untouched.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "The new name, a short label; empty puts back the session's own title."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }
@@ -7785,8 +7785,32 @@
         }
       ]
     },
+    "chat-rename": {
+      "bytes": 715,
+      "tools": [
+        {
+          "name": "rename_chat",
+          "label": "Rename chat",
+          "description": "Rename this chat: the name it shows in Sova's chat list and at the top of the chat. Use it only when the user asks you to rename the chat. name: a short label, 2–5 words, at most 36 characters (up to 80 are accepted); an empty name puts the chat's original title back. It renames only this chat, it replaces whatever name the chat had, and it works only in a turn the user's own message started.",
+          "promptSnippet": "rename this chat, only when the user asks",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The chat's new name; empty to put its original title back."
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
     "project-overseer+onboard": {
-      "bytes": 42624,
+      "bytes": 42877,
       "tools": [
         {
           "name": "sova_project",
@@ -8444,30 +8468,6 @@
           }
         },
         {
-          "name": "sova_rename_session",
-          "label": "Rename coding session",
-          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
-          "promptSnippet": "rename one of the project's coding sessions",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "session": {
-                "type": "string",
-                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
-              },
-              "title": {
-                "type": "string",
-                "description": "Its new title, one line."
-              }
-            },
-            "required": [
-              "session",
-              "title"
-            ],
-            "additionalProperties": false
-          }
-        },
-        {
           "name": "sova_create_session",
           "label": "Start coding session",
           "description": "Start an ordinary coding session in the project (its root, or a folder inside it) with a first prompt. When the project root is in git it runs in its own worktree and branch, cut from the root's HEAD; the operator merges it back. It starts on this computer's default profile unless you name others: `mode`, `minor_modes`, `profile` (its models, helpers and modes; never its tools or powers) and `subagent_profile` (only its helpers) take any mode, minor modes and profile this computer has. Unless you pass already_agreed: true, align is turned on in its mode (whatever minor_modes says) and its first turn asks the operator one question, whether this is what they want built, and waits for their answer before any plan. Counts against your coding caps.",
@@ -8564,6 +8564,30 @@
             "required": [
               "session",
               "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename session",
+          "description": "Rename one of the project's coding sessions (or an ordinary session whose folder is inside the project root): the name Sova's lists and its chat show, recorded as yours, which Sova's own namer never replaces. An empty title puts back its own title. Never a gathering session or your own conversation. Keep it a short label: 2–5 words, at most 36 characters reads best; up to 80 are accepted. Only Sova's name changes: the session's file, its branch and its work are untouched.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "The new name, a short label; empty puts back the session's own title."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }
@@ -9031,7 +9055,7 @@
       ]
     },
     "project-overseer+gaps": {
-      "bytes": 42399,
+      "bytes": 42652,
       "tools": [
         {
           "name": "sova_project",
@@ -9689,30 +9713,6 @@
           }
         },
         {
-          "name": "sova_rename_session",
-          "label": "Rename coding session",
-          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
-          "promptSnippet": "rename one of the project's coding sessions",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "session": {
-                "type": "string",
-                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
-              },
-              "title": {
-                "type": "string",
-                "description": "Its new title, one line."
-              }
-            },
-            "required": [
-              "session",
-              "title"
-            ],
-            "additionalProperties": false
-          }
-        },
-        {
           "name": "sova_create_session",
           "label": "Start coding session",
           "description": "Start an ordinary coding session in the project (its root, or a folder inside it) with a first prompt. When the project root is in git it runs in its own worktree and branch, cut from the root's HEAD; the operator merges it back. It starts on this computer's default profile unless you name others: `mode`, `minor_modes`, `profile` (its models, helpers and modes; never its tools or powers) and `subagent_profile` (only its helpers) take any mode, minor modes and profile this computer has. Unless you pass already_agreed: true, align is turned on in its mode (whatever minor_modes says) and its first turn asks the operator one question, whether this is what they want built, and waits for their answer before any plan. Counts against your coding caps.",
@@ -9821,6 +9821,30 @@
             "required": [
               "session",
               "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename session",
+          "description": "Rename one of the project's coding sessions (or an ordinary session whose folder is inside the project root): the name Sova's lists and its chat show, recorded as yours, which Sova's own namer never replaces. An empty title puts back its own title. Never a gathering session or your own conversation. Keep it a short label: 2–5 words, at most 36 characters reads best; up to 80 are accepted. Only Sova's name changes: the session's file, its branch and its work are untouched.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "The new name, a short label; empty puts back the session's own title."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }
@@ -10282,7 +10306,7 @@
       ]
     },
     "project-overseer+copies": {
-      "bytes": 47976,
+      "bytes": 48229,
       "tools": [
         {
           "name": "sova_project",
@@ -11024,30 +11048,6 @@
           }
         },
         {
-          "name": "sova_rename_session",
-          "label": "Rename coding session",
-          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
-          "promptSnippet": "rename one of the project's coding sessions",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "session": {
-                "type": "string",
-                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
-              },
-              "title": {
-                "type": "string",
-                "description": "Its new title, one line."
-              }
-            },
-            "required": [
-              "session",
-              "title"
-            ],
-            "additionalProperties": false
-          }
-        },
-        {
           "name": "sova_create_session",
           "label": "Start coding session",
           "description": "Start an ordinary coding session in the project (its root, or a folder inside it) with a first prompt. When the project root is in git it runs in its own worktree and branch, cut from the root's HEAD; the operator merges it back. It starts on this computer's default profile unless you name others: `mode`, `minor_modes`, `profile` (its models, helpers and modes; never its tools or powers) and `subagent_profile` (only its helpers) take any mode, minor modes and profile this computer has. Unless you pass already_agreed: true, align is turned on in its mode (whatever minor_modes says) and its first turn asks the operator one question, whether this is what they want built, and waits for their answer before any plan. Counts against your coding caps.",
@@ -11144,6 +11144,30 @@
             "required": [
               "session",
               "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename session",
+          "description": "Rename one of the project's coding sessions (or an ordinary session whose folder is inside the project root): the name Sova's lists and its chat show, recorded as yours, which Sova's own namer never replaces. An empty title puts back its own title. Never a gathering session or your own conversation. Keep it a short label: 2–5 words, at most 36 characters reads best; up to 80 are accepted. Only Sova's name changes: the session's file, its branch and its work are untouched.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "The new name, a short label; empty puts back the session's own title."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }
@@ -13331,6 +13355,11 @@
       "Only sessions started in Sova can be archived. This one is already in the archive.",
       "The agent is mid-turn; abort or wait before archiving.",
       "Subagents are working in this session. Stop them or wait for them to finish before archiving."
-    ]
+    ],
+    "chat-rename-tool": {
+      "CHAT_RENAME_NOT_OWN": "Only the user's own message can have this chat renamed, so its name is unchanged.",
+      "CHAT_RENAME_BAD_NAME": "A chat's name is 1–80 characters with no control characters, so its name is unchanged.",
+      "CHAT_RENAME_NOT_FOUND": "This chat's session file wasn't found, so its name is unchanged."
+    }
   }
 }

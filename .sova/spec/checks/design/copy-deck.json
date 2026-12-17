@@ -490,6 +490,15 @@
     ],
     "note": "Read by spec-writer at 6133b0d0d: this branch's part only: the Overseer button's title in Sidebar.tsx, which adds its key in brackets through withKey. Master's scratch-session wording was kept as it was and not re-verified. Checker ran at 6133b0d0d (al2-check-report part 1): typecheck, build, full unit tier (19,527 pass, 0 fail), test:int --changed (1,649 pass, 0 fail). Checker's browser pass at 17572745f (part 2), Linux and emulated Mac: sidebar hover text."
   },
+  "§design.copy-deck/slash-commands": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "f4141b0094791fd531bebdeec937ae440a31f25c196da14a1cbefe37fbec1a69",
+    "wordsSha256": "4570d108d7184774b4f078b460099df918c3911f6bd0516726d9710924e2c679",
+    "files": [],
+    "note": "each new row matches its source string: RENAME_COMMAND.description 'Rename this chat', RENAME_TOO_LONG, RENAME_CONTROL and the Already named text in src/lib/slash.ts (asserted in slash.test.ts), and renameSession's Renamed to / Couldn't rename toasts in src/lib/session-actions.ts; built-in from SOURCE_LABEL (asserted)"
+  },
   "§design.copy-deck/your-click": {
     "by": "the user (Land)",
     "at": "2026-12-15T17:16:34.531Z",

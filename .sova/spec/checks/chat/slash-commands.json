@@ -18,5 +18,180 @@
       }
     ],
     "note": "Read at e4780a75c: src/lib/palette.ts lists no slash command; the palette opens with Ctrl/⌘+K (palette.open) or the composer's plus. Wording change only."
+  },
+  "§chat.slash-commands/in-the-thread": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "c41b2b78105d9cb17f718b2236a626fc210d9bfb3654aedf0034a2e460b38e25",
+    "wordsSha256": "d210a0f433257f7a1aa076ec501c7dc9461bd3fa7d3cf54ed66d6fd291a1b8e9",
+    "files": [
+      {
+        "path": "server/harness/pi/modes.ts",
+        "state": "present",
+        "sha256": "887801e4303f083e50f6a7055a7ea2339c9b75d3c6d4cf3057e62b15987fe207"
+      },
+      {
+        "path": "src/App.tsx",
+        "state": "present",
+        "sha256": "0a700d9c52ad3c7151e395df198074385e1ecf76d6b39bf96c46804cda9c8858"
+      },
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
+      },
+      {
+        "path": "src/components/Composer.tsx",
+        "state": "present",
+        "sha256": "8cbb33dc35f5ab915228746d0750a392915b2fe41d87754318ad48a6b0af3ee3"
+      },
+      {
+        "path": "src/components/SessionView.tsx",
+        "state": "present",
+        "sha256": "8e89d373e5f1d927626096c3894e9574963e07ec729af9e336c91c9196f3e09d"
+      },
+      {
+        "path": "src/lib/change-rows.ts",
+        "state": "present",
+        "sha256": "f7582636d0f44ca2b142a00f1368e2ea88c5572257dd3911e1f82a68416e801b"
+      },
+      {
+        "path": "src/lib/command-wait.test.ts",
+        "state": "present",
+        "sha256": "e68662eb43b1bc7ea8859572afc978b2f0781a8523b03061c37a2f69210edfd6"
+      },
+      {
+        "path": "src/lib/command-wait.ts",
+        "state": "present",
+        "sha256": "0a700f2a5349eec9c80ff3e61fce64b3487dce549685284cf464ef23470e1b97"
+      },
+      {
+        "path": "src/lib/new-session.test.ts",
+        "state": "present",
+        "sha256": "7d6925bb23ca6e873c957db0d83772308b5c39d19fe4bf4a02754acb14b933f7"
+      },
+      {
+        "path": "src/lib/new-session.ts",
+        "state": "present",
+        "sha256": "06c3831988db02336390dbd9b7ad58a6c219b0ff025b5dec2268bfd7b5a4444b"
+      },
+      {
+        "path": "src/lib/slash.test.ts",
+        "state": "present",
+        "sha256": "620873df1f4db051bad2dff2b4167c34ae400e9619b612b604f7b393d5a9587f"
+      },
+      {
+        "path": "src/lib/slash.ts",
+        "state": "present",
+        "sha256": "64989d6aa34fea5ab6973e74f14298af4ed6b7eb11e280da85e393ca11d730db"
+      },
+      {
+        "path": "src/lib/start-session-sova.ts",
+        "state": "present",
+        "sha256": "9c09a3f72cd914f0c1e1221453a8847ba219f69ce560f46002420caa9b494769"
+      }
+    ],
+    "note": "src/lib/slash.test.ts green; browser on the branch's instance at 5b58b0a: /ren lists the /rename built-in row, '/rename Browser check' renamed the chat (toast, head and sidebar updated without reload, stored by user, box cleared), bare /rename opened the title field holding the current title"
+  },
+  "§chat.slash-commands/markup": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "19d83206a6efbb72be64da9b80eea9818029b5a6182958a3bad91d1a8fa392e3",
+    "wordsSha256": "71f8a41abe8611fcad56d2c75aae504f213caa3adfac856a2fdccd44eca9ba1a",
+    "files": [
+      {
+        "path": "src/components/SlashMenu.tsx",
+        "state": "present",
+        "sha256": "fe46d842268fb035a6a67ba459991ccfdfe71210f962b19d09c051add55522f2"
+      },
+      {
+        "path": "src/lib/slash.test.ts",
+        "state": "present",
+        "sha256": "620873df1f4db051bad2dff2b4167c34ae400e9619b612b604f7b393d5a9587f"
+      },
+      {
+        "path": "src/lib/slash.ts",
+        "state": "present",
+        "sha256": "64989d6aa34fea5ab6973e74f14298af4ed6b7eb11e280da85e393ca11d730db"
+      }
+    ],
+    "note": "src/lib/slash.test.ts green via the runner (21 pass: renameCommand whole-message parse, renameStep refusals and 80-char edge, withRenameRow hiding same-named commands and playbooks); typecheck and vite build green; sourceChip(RENAME_COMMAND) asserted built-in"
+  },
+  "§chat.slash-commands/when-the-menu-opens": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "75d2447754d4eff31787e2e4c6490076485344655be3adebe7d3e9163ebfd85b",
+    "wordsSha256": "b974dc5c5800ed067530fecc8251aaefee04af87c0d86458dd70d516d14617c5",
+    "files": [
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
+      },
+      {
+        "path": "src/components/Composer.tsx",
+        "state": "present",
+        "sha256": "8cbb33dc35f5ab915228746d0750a392915b2fe41d87754318ad48a6b0af3ee3"
+      },
+      {
+        "path": "src/lib/playbook-card.ts",
+        "state": "present",
+        "sha256": "964a321f4f8e9730855b64c969da6418e5e4d5c19794e7ae9c3cf8c218679a10"
+      },
+      {
+        "path": "src/lib/slash.test.ts",
+        "state": "present",
+        "sha256": "620873df1f4db051bad2dff2b4167c34ae400e9619b612b604f7b393d5a9587f"
+      },
+      {
+        "path": "src/lib/slash.ts",
+        "state": "present",
+        "sha256": "64989d6aa34fea5ab6973e74f14298af4ed6b7eb11e280da85e393ca11d730db"
+      }
+    ],
+    "note": "src/lib/slash.test.ts green via the runner (21 pass: renameCommand whole-message parse, renameStep refusals and 80-char edge, withRenameRow hiding same-named commands and playbooks); typecheck and vite build green; withRenameRow([],true,true) asserted to give the row, and slashOpen reads the merged list's length"
+  },
+  "§chat/slash-commands": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "d3bbbbee8741d9733e1be4a1e58063217e57a367398fc6000aebb2f71ab3b876",
+    "wordsSha256": "3135a6b27eecc0ee4f69ebdaf6bd896a447bf120756ba404777b4879024afcf1",
+    "files": [
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "c2c3acab6af004393e12a49396ee3497e3d6bdeba1d57b14e8153a37bfdeaa8b"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "efcca70b91a9b5ae8fb9e0e1f3131128e4ee8fe1f9db8beac611f1890e0304a1"
+      },
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
+      },
+      {
+        "path": "src/components/Composer.tsx",
+        "state": "present",
+        "sha256": "8cbb33dc35f5ab915228746d0750a392915b2fe41d87754318ad48a6b0af3ee3"
+      },
+      {
+        "path": "src/components/SlashMenu.tsx",
+        "state": "present",
+        "sha256": "fe46d842268fb035a6a67ba459991ccfdfe71210f962b19d09c051add55522f2"
+      },
+      {
+        "path": "src/lib/slash.ts",
+        "state": "present",
+        "sha256": "64989d6aa34fea5ab6973e74f14298af4ed6b7eb11e280da85e393ca11d730db"
+      }
+    ],
+    "note": "src/lib/slash.test.ts green via the runner (21 pass: renameCommand whole-message parse, renameStep refusals and 80-char edge, withRenameRow hiding same-named commands and playbooks); typecheck and vite build green; surface wording only"
   }
 }

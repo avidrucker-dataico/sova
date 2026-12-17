@@ -1,4 +1,174 @@
 {
+  "§app.project-overseer/autonomy-levels": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "342f5e0245451057e02b37d00cc037127d6d58a92d2736915d3695d1a28d210c",
+    "wordsSha256": "442e3dc5d28e791468e81512eca5a9d2e508316ef886ed919b05fc9648cd7dda",
+    "files": [
+      {
+        "path": "server/org-envelope.test.ts",
+        "state": "present",
+        "sha256": "49b09fb3d70a9ec8cec6a4c3cf6d3244026c840007ea54749b4c86d86dfda4f1"
+      },
+      {
+        "path": "server/org-envelope.ts",
+        "state": "present",
+        "sha256": "e5850f29b268f530d013a80bf67b077969a3220ea516f0710238a94758a96845"
+      },
+      {
+        "path": "server/org-portable.test.ts",
+        "state": "present",
+        "sha256": "723fefacdbff98a057b1ac76d960ea9e3e58a2e73145cc6ccec1240bf4b1eef4"
+      },
+      {
+        "path": "server/org-stamp.test.ts",
+        "state": "present",
+        "sha256": "08e5f64afcfabe5b2ad6d13312d9d223868da0e3d2b0ae278ce6b4b89dca79e8"
+      },
+      {
+        "path": "server/org-stamp.ts",
+        "state": "present",
+        "sha256": "a7af1ac6d033c8a27caebb5c3ea5036729478c5588e0ed33f2208530b072f1fe"
+      },
+      {
+        "path": "server/orgs.ts",
+        "state": "present",
+        "sha256": "075c4ab450f4e4c8847b4d46aabf5a4ee5a2c9121070cac572fb6eec854dc413"
+      },
+      {
+        "path": "server/overseer-tools.ts",
+        "state": "present",
+        "sha256": "2b4da6f946eccdc7eb251f091ebd553fdf8f64ef3c490086af2f8876325c298a"
+      },
+      {
+        "path": "server/project-overseer-prompt.md",
+        "state": "present",
+        "sha256": "fccb2bb91ade77a04e00348e9ee2a93f70872ec91edba2b9879c3fce1d2e9b00"
+      },
+      {
+        "path": "server/project-overseer-routes.ts",
+        "state": "present",
+        "sha256": "0c72b859a04fe44b22b58f97e83457a5723d4214c94ac62bc2791d6fd3a50de1"
+      },
+      {
+        "path": "server/project-overseer-settings.test.ts",
+        "state": "present",
+        "sha256": "a2022d43ced4705ae0125c409905d727d6ed32b05f933837e91576019163f9d7"
+      },
+      {
+        "path": "server/project-overseer-store.ts",
+        "state": "present",
+        "sha256": "ce4725de5233ecb4c68a754186d3ee0ff56f52c761812a3c10fbcc88127c09ae"
+      },
+      {
+        "path": "server/project-overseer-tools-statecharts.integration.test.ts",
+        "state": "present",
+        "sha256": "155e7c2ec7945de2afd42c0ea1d692320aee93b25c76126b84976f57cd7e4b19"
+      },
+      {
+        "path": "server/project-overseer-tools-statecharts.test.ts",
+        "state": "present",
+        "sha256": "c7a8c7de283a519844b3e78b017d1a5df792b75bb7dd7297f0ae83ad4ce58107"
+      },
+      {
+        "path": "server/project-overseer-tools.test.ts",
+        "state": "present",
+        "sha256": "fb1b62d33dd11c364e715624ce6adfd73e5c460213c374995cefa404bc4b55c1"
+      },
+      {
+        "path": "server/project-overseer-tools.ts",
+        "state": "present",
+        "sha256": "7b683151546654a162433097e0717119a6d0083add01d4b090afe93f5bdbac24"
+      },
+      {
+        "path": "server/project-overseer.test.ts",
+        "state": "present",
+        "sha256": "18c2112e743f398a56f902db2227b764b5d68065bb83eb7c3d019376b0093d10"
+      },
+      {
+        "path": "server/project-overseer.ts",
+        "state": "present",
+        "sha256": "025039b9760516532a2799997096a01cb24bdb063f70fe55abc11bedc21903c3"
+      },
+      {
+        "path": "server/spec-tool-fake.ts",
+        "state": "present",
+        "sha256": "031e3e547f8599017174e676d88bfe62a55d8adaa984fac6c3ba6b2c0dad06ab"
+      },
+      {
+        "path": "server/vendor/statecharts.js",
+        "state": "present",
+        "sha256": "9a7973c7242f7d70a531dd22962d647006a5a0cd56d7e857cd800fc5becb8ca0"
+      },
+      {
+        "path": "shared/powers.ts",
+        "state": "present",
+        "sha256": "8473327318fab66620ed1f2f5bbc4ab39dc81c5026f2c66c43a8f7aad6527681"
+      },
+      {
+        "path": "shared/project-overseer.ts",
+        "state": "present",
+        "sha256": "55f0b498083be4dd2b2ab7673867307c390de96d46376d432e92fff12b4c8030"
+      },
+      {
+        "path": "src/components/PowersGrid.tsx",
+        "state": "present",
+        "sha256": "8cf68ec5b892ab87d3ccdbee135549c905b6c5f8bde3bb06306a117eddb29083"
+      },
+      {
+        "path": "src/components/ProjectOverseerHead.tsx",
+        "state": "present",
+        "sha256": "ca68953c5452deee4117d0a0a2485ccc141caca8e8aa58e616ec2809cf823d4c"
+      },
+      {
+        "path": "src/components/ProjectOverseerPanel.tsx",
+        "state": "present",
+        "sha256": "65e1c6b534e632fffd93a956471c1108bcb822c35cf7168e0fac28cabdeced5c"
+      },
+      {
+        "path": "src/lib/powers-view.ts",
+        "state": "present",
+        "sha256": "0592f8cb485a1c92a4c21365e54280a3897bc6bf1f23a520bb30787e07d5b153"
+      },
+      {
+        "path": "statecharts/src/sova/statecharts/proj.cljc",
+        "state": "present",
+        "sha256": "37df5ed1be9726d6b8eb1c7db172c0605db152b8f87be0d8f39877021b5c2f77"
+      },
+      {
+        "path": "statecharts/src/sova/statecharts/rules/levels.cljc",
+        "state": "present",
+        "sha256": "2ed621468470e1485817246d42fe5f512ece52577a095ec136c4cbdff4cbebb3"
+      },
+      {
+        "path": "statecharts/src/sova/statecharts/rules/powers.cljc",
+        "state": "present",
+        "sha256": "961ee3df0dd4e217df3708f1f4a3f876b0bb6f7f99d2a2d2228c8b8ea4dd0acd"
+      },
+      {
+        "path": "statecharts/test/sova/statecharts/refit/acts_golden.cljs",
+        "state": "present",
+        "sha256": "89018edc25221735dcd8f8ecd1d2a7f7093b00a4cf5f7376bab635eac9bc7b9e"
+      },
+      {
+        "path": "statecharts/test/sova/statecharts/refit/general_projects_test.cljs",
+        "state": "present",
+        "sha256": "110cf98300fb3e9069079bb47065e74ffa19133e8ccb8fdcaf1075562d951af6"
+      },
+      {
+        "path": "statecharts/test/sova/statecharts/refit/powers_test.cljs",
+        "state": "present",
+        "sha256": "a33eb43a3a502ec0e865e0e25f12df00627ff65ca0e904f5805926a76e262728"
+      },
+      {
+        "path": "statecharts/test/sova/statecharts/refit/registry_test.cljs",
+        "state": "present",
+        "sha256": "5c70ddbbdc3685fa20545bfdec6f4314c9d6fc769636970b18f33f6c07912936"
+      }
+    ],
+    "note": "Ran server/project-overseer-tools.test.ts: TOOL_POWER.sova_rename_session is always; the tool renames in an unattended run at L0; the existing every-tool-has-a-power and one-power-per-tool enumerations pass with the new tool."
+  },
   "§app.project-overseer/new-coding-session": {
     "by": "the user (Land)",
     "at": "2026-12-16T13:07:46.999Z",
@@ -88,5 +258,190 @@
       }
     ],
     "note": "Added sentence: once reservations are set up the session belongs to whoever asked for it, and where that can't be recorded none is started. Read noteAsked, startCoding, codeItem and startCodingSession. Tests: asked-by.test.ts 'asked by …: a project's coding session…' (a linked computer, a chat by its key, one whose process ended, the page), 'a coding session or a Send to Person… started from a to-do…' and 'who asked isn't known yet…, or can't be recorded: 500, and no coding session is made'; project-coding-runtime.test.ts and project-coding-later.test.ts for the rest. The unchanged sentences were not re-verified. Unit tests ran on Linux at 8c3ba19c8 and passed; integration tests named here ran at 38970a42a. After the merge with master at 012f94160: master changed App.tsx, api.ts, which this promise maps; read in that diff, nothing there touches what it says. This draft's tests for that code were run again on Linux at 012f94160 (35 files, 992 tests) and passed; any test named above and not among them stands at the commit given."
+  },
+  "§app.project-overseer/tools": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "08734b789a54ca1d2ce29f08c3457d040ef542b114fcfd11cd1619054434e955",
+    "wordsSha256": "3c36104dce6451651eac1529d8870537ede92759487988be8f0651e7921d82eb",
+    "files": [
+      {
+        "path": "server/agent-loadouts.snapshot.json",
+        "state": "present",
+        "sha256": "df28d6965cac08a240a72551ef077750c2ea925b7b1252eea9c7b9ea27966ba7"
+      },
+      {
+        "path": "server/agent-loadouts.test.ts",
+        "state": "present",
+        "sha256": "66cb4f842b3d0a2e98b33043e007273dcce02ad1dd8e08a591babea86385c30b"
+      },
+      {
+        "path": "server/baton-loadout.ts",
+        "state": "present",
+        "sha256": "576dae6da082b354b700b75b7f728a8d0c2684cdc67ebe9547f10b15753b5c10"
+      },
+      {
+        "path": "server/baton.ts",
+        "state": "present",
+        "sha256": "481f3c65180c6ddbb7b5eec84ae99d0585f2a0881b7828053a7370b18230bccf"
+      },
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "c2c3acab6af004393e12a49396ee3497e3d6bdeba1d57b14e8153a37bfdeaa8b"
+      },
+      {
+        "path": "server/org-history-preview.test.ts",
+        "state": "present",
+        "sha256": "13b82af144bb2c5a55e5f960ae459c097e355814a112809225967fdf8ad5e3c5"
+      },
+      {
+        "path": "server/org-history-tools.ts",
+        "state": "present",
+        "sha256": "9246a97e677ddeeada7efd3e24e5581c9544be39d9f0e4094297fad9c8130418"
+      },
+      {
+        "path": "server/orgs.ts",
+        "state": "present",
+        "sha256": "075c4ab450f4e4c8847b4d46aabf5a4ee5a2c9121070cac572fb6eec854dc413"
+      },
+      {
+        "path": "server/outreach-test-fixtures.ts",
+        "state": "present",
+        "sha256": "a20bc16b7fbb13f7208f688f2ab9072e387e0207574b3477974956fd977ac554"
+      },
+      {
+        "path": "server/outreach.integration.test.ts",
+        "state": "present",
+        "sha256": "5d2b37b1fb593e4cecc36f9ec7b3d9744dd665b3393ea473016e4510ebfc96b0"
+      },
+      {
+        "path": "server/outreach.test.ts",
+        "state": "present",
+        "sha256": "ed4aba16ba2b450f4cc3ca927240943cb0a22bbbba233827e39a02afbbbd3c91"
+      },
+      {
+        "path": "server/outreach/log.ts",
+        "state": "present",
+        "sha256": "08a178df09d1767e23c36b46798c7e9a2ca5d12159dd969f27cac194b0d494c5"
+      },
+      {
+        "path": "server/outreach/sender-test-fixtures.ts",
+        "state": "present",
+        "sha256": "19a255ba4e02834f900a29c5ae609fb567309bfd682b4f1bd82c5e36bfd3669e"
+      },
+      {
+        "path": "server/outreach/unit.ts",
+        "state": "present",
+        "sha256": "6c5a6976afb07d4cf90bac8e5d14f9ed60455248ea63a10f828daec16be55681"
+      },
+      {
+        "path": "server/overseer-copies.test.ts",
+        "state": "present",
+        "sha256": "653700a5fd533c20f4ffa7f5f39435545fbfa05659b090d976fc7adb0ab6ad60"
+      },
+      {
+        "path": "server/overseer-org-part.test.ts",
+        "state": "present",
+        "sha256": "9d7122c26e0f7321926bdfe01c7e00bed72f29550035af7594ea20791c76980d"
+      },
+      {
+        "path": "server/overseer-org-part.ts",
+        "state": "present",
+        "sha256": "964b00eeadfc741c5ca18e91ff026b607ad0a31ea3ccc9f558d66ff779f6e70d"
+      },
+      {
+        "path": "server/overseer-profiles.ts",
+        "state": "present",
+        "sha256": "504a90fa770a55ec056268826b9c5730ae6d486d6330b5c3986f602fa0a6ac29"
+      },
+      {
+        "path": "server/overseer-whatsapp-part.ts",
+        "state": "present",
+        "sha256": "bddbbee63ea374b87b2709dc785b07613025ec2a631197abaa3ec1419cce7ad0"
+      },
+      {
+        "path": "server/overseer-whatsapp.ts",
+        "state": "present",
+        "sha256": "e9a9f2b35dae46f7c4b041c5aa489f66e5f86a46c552bf2836e6171ddb7c40fa"
+      },
+      {
+        "path": "server/project-coding-mode.ts",
+        "state": "present",
+        "sha256": "7454426c4e96febc086c94088c40bda46fe03d5708667afca6541eb4e75be126"
+      },
+      {
+        "path": "server/project-coding-runtime.test.ts",
+        "state": "present",
+        "sha256": "921aa1fc9651335f3e4aee335b546145b5a2b575c76e258669d39a2bdf5a98ca"
+      },
+      {
+        "path": "server/project-overseer-prompt.md",
+        "state": "present",
+        "sha256": "fccb2bb91ade77a04e00348e9ee2a93f70872ec91edba2b9879c3fce1d2e9b00"
+      },
+      {
+        "path": "server/project-overseer-tools-statecharts.integration.test.ts",
+        "state": "present",
+        "sha256": "155e7c2ec7945de2afd42c0ea1d692320aee93b25c76126b84976f57cd7e4b19"
+      },
+      {
+        "path": "server/project-overseer-tools-statecharts.test.ts",
+        "state": "present",
+        "sha256": "c7a8c7de283a519844b3e78b017d1a5df792b75bb7dd7297f0ae83ad4ce58107"
+      },
+      {
+        "path": "server/project-overseer-tools.test.ts",
+        "state": "present",
+        "sha256": "fb1b62d33dd11c364e715624ce6adfd73e5c460213c374995cefa404bc4b55c1"
+      },
+      {
+        "path": "server/project-overseer-tools.ts",
+        "state": "present",
+        "sha256": "7b683151546654a162433097e0717119a6d0083add01d4b090afe93f5bdbac24"
+      },
+      {
+        "path": "server/project-overseer.test.ts",
+        "state": "present",
+        "sha256": "18c2112e743f398a56f902db2227b764b5d68065bb83eb7c3d019376b0093d10"
+      },
+      {
+        "path": "server/project-overseer.ts",
+        "state": "present",
+        "sha256": "025039b9760516532a2799997096a01cb24bdb063f70fe55abc11bedc21903c3"
+      },
+      {
+        "path": "server/project-services/engine.ts",
+        "state": "present",
+        "sha256": "4934bdab5ac715c734ccdf5a26772163970b67666059247f58760369c7e82731"
+      },
+      {
+        "path": "server/project-services/tools.ts",
+        "state": "present",
+        "sha256": "4b71c87eda8839e3fe6b231b3d5662a85319092127930b69af839d5603ccb2cd"
+      },
+      {
+        "path": "server/projects/contributions.ts",
+        "state": "present",
+        "sha256": "ae8855848c5931fc0749717284d88f0452282fc47d0e35f5ae3e80170c9a6f63"
+      },
+      {
+        "path": "server/spec-tool-fake.ts",
+        "state": "present",
+        "sha256": "031e3e547f8599017174e676d88bfe62a55d8adaa984fac6c3ba6b2c0dad06ab"
+      },
+      {
+        "path": "server/vendor/statecharts.js",
+        "state": "present",
+        "sha256": "9a7973c7242f7d70a531dd22962d647006a5a0cd56d7e857cd800fc5becb8ca0"
+      },
+      {
+        "path": "statecharts/src/sova/statecharts/proj.cljc",
+        "state": "present",
+        "sha256": "37df5ed1be9726d6b8eb1c7db172c0605db152b8f87be0d8f39877021b5c2f77"
+      }
+    ],
+    "note": "Ran server/project-overseer-tools.test.ts (sova_rename_session: in-root and worktree sessions renamed, whitespace collapsed, empty resets, each logged ok; refused for outside/overseer/worker/baton sessions, a fixed-name release chat, an 81-char and a control-char title, nothing reaching the host) and server/project-coding-runtime.test.ts (overseer's sova_create_session title stored by overseer, seen red with the titleBy pass removed; the operator's start's title stays user), both green; special-model-view golden re-recorded, diff is only the new tool. Not run end to end against a real session listing: the runtime test's listing doesn't include chat-home sessions."
   }
 }

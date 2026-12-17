@@ -119,6 +119,101 @@
     ],
     "note": "Moved unchanged from supervision's Environment bullet; no code change touches it. Full suite at e0e47b041: unit 19,227 pass, integration (all groups, SOVA_TEST_SYSTEMD=1) 2,761 pass, 0 fail."
   },
+  "§app.chat-processes/server-actions": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "d390f71643879d7b85c14605672510f868dba026ee61c5a472bbaa610469bc0a",
+    "wordsSha256": "0a26cd641280a320d654016b9f66e525f618422351582df9ee47ca1a014131a9",
+    "files": [
+      {
+        "path": "server/background-jobs-request.ts",
+        "state": "present",
+        "sha256": "bcac0f2b72f9e5a71cbd152e987c9b40cfab8fc117ed6041e56e940b972f3560"
+      },
+      {
+        "path": "server/chat-handle-remote.ts",
+        "state": "present",
+        "sha256": "8a19e23a4838dba0a806deb03b6ec2eabfed81f60c528fd16523ba77380f7fcd"
+      },
+      {
+        "path": "server/chat-handle.ts",
+        "state": "present",
+        "sha256": "1eda3f9164d6836059f2168e8acf3c59b4895fb940f6842b53b2d0eec9ce1064"
+      },
+      {
+        "path": "server/chat-host.test.ts",
+        "state": "present",
+        "sha256": "ccee2277260364fbce35b9f22da9c980e4ae05e7e3890cd60b8106a980a44e65"
+      },
+      {
+        "path": "server/chat-host.ts",
+        "state": "present",
+        "sha256": "8aa1d6f3b76989d184bb211f5f81291633965ba143e14a84ee3d6af642c706eb"
+      },
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "c2c3acab6af004393e12a49396ee3497e3d6bdeba1d57b14e8153a37bfdeaa8b"
+      },
+      {
+        "path": "server/chat-rename-tool.ts",
+        "state": "present",
+        "sha256": "969d33f323434448bda193e6b3d6bd7a4b27f983954b2c75c2b945b2af9fc903"
+      },
+      {
+        "path": "server/chat-runtime/host.test.ts",
+        "state": "present",
+        "sha256": "c65a784d1145d45372e18133ff12046c3e9424e593097edcb28f6411c0970034"
+      },
+      {
+        "path": "server/chat-runtime/host.ts",
+        "state": "present",
+        "sha256": "4971abed2b12eb79d99cc24051137d75139c94383792e575839ca40ba818a0fa"
+      },
+      {
+        "path": "server/project-services/note.ts",
+        "state": "present",
+        "sha256": "5d97b9981eabd5a0c4c392b61e621329df65f8342ad746754b2de2c23c25aebe"
+      },
+      {
+        "path": "server/project-services/tools.ts",
+        "state": "present",
+        "sha256": "4b71c87eda8839e3fe6b231b3d5662a85319092127930b69af839d5603ccb2cd"
+      },
+      {
+        "path": "server/project-services/worker-verbs.test.ts",
+        "state": "present",
+        "sha256": "a5de58e698d7c352664bb7948abc0af609a6719e065d2983117c75b0c8c5343b"
+      },
+      {
+        "path": "server/served-tools.ts",
+        "state": "present",
+        "sha256": "458d4f1d21d2a31489d140a58f4eeb00843bbe32febfe233a02e367aa46cb26c"
+      },
+      {
+        "path": "server/session-powers.ts",
+        "state": "present",
+        "sha256": "4ebabbca0b7bfcd7c616e20989888d4e00bc3e797d31c222a980d062e9929dca"
+      },
+      {
+        "path": "server/tours/tools.ts",
+        "state": "present",
+        "sha256": "4812f7eda537957421cdff85be9650cdb001968926ce6e1503b389bafd190ddf"
+      },
+      {
+        "path": "shared/chat-runtime-wire.ts",
+        "state": "present",
+        "sha256": "23fdcc0853126c71e5717ca15a58ed6ea40791aa56483e5df8d0cd8c3931fec4"
+      },
+      {
+        "path": "shared/chat-runtime.ts",
+        "state": "present",
+        "sha256": "814ccde3ca26ddb0e1b8bec70a6fe40e5a62736507ea6de1c43ed5fa74489bf2"
+      }
+    ],
+    "note": "80b700f2b: typecheck ok; pnpm test server/chat-rename-turn.test.ts (3 pass: typed prompt in a real ordinary chat renames as agent, failed before the fix with CHAT_RENAME_NOT_OWN; script socket and server message refused; powers chat marks both trackers), chat-rename-tool, chat-handle, user-turns, agent-loadouts, session-profiles(-runtime), job-card-limits, topics-runtime, overseer-runtime, your-click, chat-runtime/host all pass; test:int on 75 chat-process/chat-manager files: pass except fd-missing env and a load flake that passes alone"
+  },
   "§app.chat-processes/supervision": {
     "by": "the user (Land)",
     "at": "2026-12-15T20:57:39.521Z",
