@@ -50,11 +50,11 @@
     "note": "Read by spec-writer at 6133b0d0d: palette.ts actionBlocked, CommandPalette.tsx, chat-acts.ts and app-keys.ts archiveReasonOf with its tests; the new row is the scratch session's Archive reason. Checker ran at 6133b0d0d (al2-check-report part 1): typecheck, build, full unit tier (19,527 pass, 0 fail), test:int --changed (1,649 pass, 0 fail). Checker's browser pass at 17572745f (part 2), Linux and emulated Mac: a scratch session's archive key, palette action and row menu say why, and the session is still there. The other rows' reasons rest on reading and unit tests."
   },
   "§app.command-palette/opening": {
-    "by": "the user (Land)",
-    "at": "2026-12-16T09:02:41.482Z",
-    "commit": "6eff2320787138e27c1ad594c94bd1cd6d81c1d5",
-    "recordSha": "215b029a2ac741384e1f1d116d709a2da18a284ffe21b37f7ce736a68df99290",
-    "wordsSha256": "1badd18e42943e6e914dd0d8ecfea5150d72564a1bb5b6e98fda9f48b42a516e",
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-17T18:39:46.382Z",
+    "commit": "ba4d57753aa892ea30eb4a965c4cc376b8accf90",
+    "recordSha": "2d7acb959074f88acf2fdacb4c74120c705039988654c91ebc9ed96334fd80e1",
+    "wordsSha256": "88803b6c2ecca7e0435201f0175488142972067a0fc0e3eace1b936e1ffe6ddf",
     "files": [
       {
         "path": "src/App.tsx",
@@ -97,6 +97,11 @@
         "sha256": "156def2f2183d4e0e5dad426610aa62b857dc0d537bfddefa09d9d1293ca5179"
       },
       {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
+      },
+      {
         "path": "src/components/CommandPalette.tsx",
         "state": "present",
         "sha256": "09f354d9d5232a6b3be0165510d200176756f9732f815e9cd610fe929a82b18e"
@@ -104,7 +109,7 @@
       {
         "path": "src/components/Composer.tsx",
         "state": "present",
-        "sha256": "8340547879bc917c7f585c7f7ca04625387f641315957e9444451ed077ac4b4d"
+        "sha256": "8cbb33dc35f5ab915228746d0750a392915b2fe41d87754318ad48a6b0af3ee3"
       },
       {
         "path": "src/components/ComposerMenu.tsx",
@@ -122,7 +127,7 @@
         "sha256": "2bbb7470a6116b4aa5ab67db6d4b204d5f5c4151a97ec53bd753761c4ac5e90e"
       }
     ],
-    "note": "checker drove a hermetic copy at e4780a75c (Linux, emulated Mac and Windows), team_02/checker/report.md: Ctrl/⌘+K closing returns focus as Esc does; footer 'New session with this text Ctrl+Enter' (⌘Enter on the Mac); palette-lazy.test covers the new lazy files."
+    "note": "read: bare /rename calls openPalette with the chat's own path as rename and the textarea as trigger, the call the rename key makes; the palette resolves the field by that path; not driven in a browser (sandbox blocks headless Chromium)"
   },
   "§app.command-palette/picking": {
     "by": "the user (Land)",
