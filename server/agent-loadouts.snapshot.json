@@ -6280,7 +6280,7 @@
       ]
     },
     "project-overseer": {
-      "bytes": 41251,
+      "bytes": 41958,
       "tools": [
         {
           "name": "sova_project",
@@ -6933,6 +6933,30 @@
             },
             "required": [
               "op"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename coding session",
+          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "Its new title, one line."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }
@@ -7762,7 +7786,7 @@
       ]
     },
     "project-overseer+onboard": {
-      "bytes": 41917,
+      "bytes": 42624,
       "tools": [
         {
           "name": "sova_project",
@@ -8415,6 +8439,30 @@
             },
             "required": [
               "op"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename coding session",
+          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "Its new title, one line."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }
@@ -8983,7 +9031,7 @@
       ]
     },
     "project-overseer+gaps": {
-      "bytes": 41692,
+      "bytes": 42399,
       "tools": [
         {
           "name": "sova_project",
@@ -9636,6 +9684,30 @@
             },
             "required": [
               "op"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename coding session",
+          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "Its new title, one line."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }
@@ -10210,7 +10282,7 @@
       ]
     },
     "project-overseer+copies": {
-      "bytes": 47269,
+      "bytes": 47976,
       "tools": [
         {
           "name": "sova_project",
@@ -10947,6 +11019,30 @@
             },
             "required": [
               "op"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "sova_rename_session",
+          "label": "Rename coding session",
+          "description": "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
+          "promptSnippet": "rename one of the project's coding sessions",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string",
+                "description": "The coding session to rename. Session id as sova_list_sessions lists it (a bare id; \"sova://s/<id>\" also works)."
+              },
+              "title": {
+                "type": "string",
+                "description": "Its new title, one line."
+              }
+            },
+            "required": [
+              "session",
+              "title"
             ],
             "additionalProperties": false
           }

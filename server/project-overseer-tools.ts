@@ -118,6 +118,8 @@ export interface PoToolHost {
   /** Every coding session the project started (both kinds) as the project page lists it: who
       started it, its branch and whether that is merged (read from git), newest first. */
   builds(): Promise<CodingWorktree[]>;
+  /** Give one of its coding sessions a title as the Overseer's: Sova's own namer never replaces it. The title as stored, or null when it isn't one. */
+  renameSession(sessionId: string, title: string): string | null;
   /** The project's preview links (§app.project-overseer/previews), each with its kept link, target, session and state. */
   previews(): Promise<PreviewView[]>;
   /** A preview link of one of its coding sessions' apps: the project statechart's preview/start (L1, held unattended). */
@@ -179,6 +181,7 @@ const PLAIN_POWER: Record<string, ToolPower> = {
   sova_todo: "operator",
   sova_pipeline: "always",
   sova_previews: "always",
+  sova_rename_session: "always", // a title only: nothing in the session changes
   sova_hold: "always", // hold/cancel only (al_3 q2: nothing approves a hold)
   sova_set_state: "operator", // the engine takes it only in the operator's turn
   sova_files: "per-op", // §app.project-overseer/files
@@ -765,6 +768,24 @@ export function projectOverseerTools(host: PoToolHost, redactor: () => Redactor 
           content: text(`Made a preview link: ${previewLine(v).slice(2)}. Check sova_previews says it is serving; give the link to the operator in your reply, or send it to a person with sova_send_to_person, preview "${v.id}" (they get their own link).`),
           details: { v: 1, preview: handoffOf(v), note: `Made a preview link: ${cut(purpose, 120)}` },
         };
+      }),
+    },
+    {
+      name: "sova_rename_session",
+      label: "Rename coding session",
+      description:
+        "Give one of the project's coding sessions a new title, as you would name it once its work is clear. The title is yours: Sova's automatic naming never replaces it; the operator may still rename it. Nothing else in the session changes.",
+      promptSnippet: "rename one of the project's coding sessions",
+      parameters: obj({ session: str(`The coding session to rename. ${SESSION_PARAM}`), title: str("Its new title, one line.") }, ["session", "title"]),
+      execute: act("sova_rename_session", async (q) => {
+        const id = sessionRef(q.session);
+        const { coding, otherIds } = await scoped();
+        if (otherIds.has(id)) throw new Refusal("That session is not a coding session: only its participants name it.");
+        const s = coding.find((x) => x.id === id);
+        if (!s) throw new Refusal(`No coding session "${String(q.session ?? "").trim()}" in this project: pass an id sova_list_sessions lists.`);
+        const title = host.renameSession(s.id, typeof q.title === "string" ? q.title : "");
+        if (!title) throw new Refusal("Give a title of one line, with no control characters. Nothing was renamed.");
+        return { content: text(`Renamed ${link({ id: s.id, title })}.`), details: { id: s.id, title, note: `Renamed a coding session: ${cut(title, 120)}` } };
       }),
     },
     // ---- L2 --------------------------------------------------------------------------------------

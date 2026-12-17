@@ -10,6 +10,7 @@ import { after, describe, test } from "node:test";
 import type { Autonomy, CodingModeSwitch, CodingWorktree, ProjectCodingMode, ProjectOverseerSettings } from "../shared/project-overseer";
 import type { SessionSummary } from "../shared/protocol";
 import type { PreviewView } from "../shared/preview-links";
+import { cleanSessionTitle } from "./session-titles";
 
 /** A kept, active preview of the in-tree coding session's app. */
 const PREVIEW_LABEL = "a".repeat(52);
@@ -154,6 +155,12 @@ function fake(opts: { attended?: boolean; autonomy?: Autonomy; settings?: Partia
     },
     coding: () => [],
     builds: async () => opts.builds ?? [],
+    // As the real host stores it: cleaned (session-titles.ts), refused when no title is left.
+    renameSession: (id: string, raw: string) => {
+      const t = cleanSessionTitle(raw);
+      if (t) calls.push(`rename:${id}:${t}`);
+      return t;
+    },
     startedCoding: () => new Map([["in-tree", { removed: false }], ["gone-tree", { removed: true }]]),
     limitRefused: async (kind: string) => void limited.push(kind),
     fileGap: async (ideaId: string) => void calls.push(`gap/file:${ideaId}`),
@@ -403,6 +410,16 @@ describe("scope and caps", () => {
     for (const ref of ["in-root", "s/in-root", "sova://s/in-root", "[Inside](sova://s/in-root)", "  sova://s/in-root  "]) await f.run("sova_send", { session: ref, text: "hi" });
     assert.deepEqual(f.calls, Array(5).fill("send:in-root"));
     await assert.rejects(() => f.run("sova_send", { session: "x/in-root", text: "hi" }), { message: 'No coding session "x/in-root" in this project: pass an id sova_list_sessions lists.' });
+  });
+
+  test("sova_rename_session renames only the project's coding sessions, as the Overseer's title, and refuses a blank one", async () => {
+    const f = fake({ autonomy: "L0" });
+    const r = await f.run("sova_rename_session", { session: "sova://s/in-root", title: "  Invoice export  " });
+    assert.deepEqual(f.calls, ["rename:in-root:Invoice export"]);
+    assert.match(JSON.stringify(r), /Renamed \[Invoice export\]\(sova:\/\/s\/in-root\)/);
+    for (const id of ["outside", "po-self", "global", "worker", "a-baton"]) await assert.rejects(() => f.run("sova_rename_session", { session: id, title: "x" }), /No coding session|not a coding session/, id);
+    await assert.rejects(() => f.run("sova_rename_session", { session: "in-root", title: "   " }), /Nothing was renamed\./);
+    assert.deepEqual(f.calls, ["rename:in-root:Invoice export"]);
   });
 
   test("ideas: gaps are §gap/<name> and always carry the gap tag", async () => {

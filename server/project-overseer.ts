@@ -790,6 +790,10 @@ function toolHost(rt: Rt): PoToolHost {
     },
     coding: () => codingOf(projectId),
     builds: () => codingWorktrees(projectId, projectOf(projectId).root),
+    renameSession(sessionId, raw) {
+      const title = cleanSessionTitle(raw);
+      return title ? setSessionTitle(sessionId, title, "overseer") : null;
+    },
     startedCoding: () => new Map(readBuilds(projectId).map((r) => [r.sessionId, { removed: !!r.removed }])),
     limitRefused: (kind) => limitRefused(rt, paths, kind),
     allowance: () => allowanceUse(projectId, settings().caps),
@@ -1154,8 +1158,9 @@ async function startCodingSession(
   // The profile it starts on: the one an Overseer named (its models), else this computer's default's, after the
   // project's own coding model (§app.project-overseer/coding-mode).
   const choice = codingChoice(input, settings, await overseerRunning(projectId), input.mode?.profile ? {} : (defaultTakes() ?? {}));
-  // The title store first: the worktree's branch is named after a title given.
-  if (title) setSessionTitle(sessionId, title);
+  // The title store first: the worktree's branch is named after a title given. One the Overseer gave (its own start,
+  // sova_create_session) is the Overseer's; Sova's namer leaves either alone.
+  if (title) setSessionTitle(sessionId, title, input.kind === "coding" && input.overseerBrief ? "overseer" : "user");
   // A Build from a conversation's draft: its worktree gets the draft when it is cut (server/draft-carry.ts).
   const carry = typeof input.extra?.conversationDraft === "string" ? input.extra.conversationDraft : null;
   if (carry) expectCarry(sessionId, project.root, carry);
