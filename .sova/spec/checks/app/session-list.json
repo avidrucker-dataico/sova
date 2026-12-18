@@ -1149,17 +1149,137 @@
     ],
     "note": "Read snapshot/compare/readsTurn in session-feed.ts against the ordering rule: due comparison first, once per batch, failure caught, never waits for one not due. session-feed.test.ts covers each, shown red by mutation. Real servers, 3 readers: worst mark lag 11.0-12.0 s to 5.5-6.1 s at 60k, 16.7-17.2 s to 11.8-13.5 s at 120k; no read failed. Full suite at e0e47b041: unit 19,227 pass, integration (all groups, SOVA_TEST_SYSTEMD=1) 2,761 pass, 0 fail."
   },
+  "§app.session-list/organizations": {
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-18T16:37:45.813Z",
+    "commit": "7deaf222b721cd0ea7d07b976022122bbf648545",
+    "recordSha": "ac2a805d61e2e285889b29ac423daab6cd707790c799a570892d4a3396fe2468",
+    "wordsSha256": "4b28099565da0867cf616255299af35d2ce4048649eac1ee7d008eb9e0d6ebf0",
+    "files": [
+      {
+        "path": "public/icons/building.svg",
+        "state": "present",
+        "sha256": "95ddfb30f4c036d5eecf406ef5d7cd2e3d9a2bfc08c0d30c46ae26ea030d45ff"
+      },
+      {
+        "path": "server/needs-you-rows-ui.integration.test.ts",
+        "state": "present",
+        "sha256": "2f5edd2d447c7c83f09c2c2e459fc544be10c47c6cc5f39354f7f6bcc3cca941"
+      },
+      {
+        "path": "server/org-sessions.ts",
+        "state": "present",
+        "sha256": "5b38dfef4be070e695f1ec803f9c36b006769ddd29cb813ee147aeb8a6cc0373"
+      },
+      {
+        "path": "server/session-feed.ts",
+        "state": "present",
+        "sha256": "9709a106d3d22bd77d08d361ea07246b596077e6a437437f392e492911b4c071"
+      },
+      {
+        "path": "src/app.css",
+        "state": "present",
+        "sha256": "a2e6368a61a9f89bc725a36df9a8d99f007bd651965cf5140a7038706e0093f6"
+      },
+      {
+        "path": "src/components/NeedsYouRow.tsx",
+        "state": "present",
+        "sha256": "997e2fb127aa69d76bda5ca3dbb824ebc00d20655e82876fe113aa6ffca8739a"
+      },
+      {
+        "path": "src/components/Sidebar.tsx",
+        "state": "present",
+        "sha256": "47e8da9d6817c9706abde458726d41e293f148e0f00cc750746907b14d2df5f4"
+      },
+      {
+        "path": "src/components/ui.tsx",
+        "state": "present",
+        "sha256": "d4cd52f204b051bf5aa6ea268990323c3817777a8f880d35fa4c1c916df6e669"
+      },
+      {
+        "path": "src/design/base.css",
+        "state": "present",
+        "sha256": "dca9bcf561606b2e27f7e41bc1088dcc88b375f6a636d004ae2b624c0d2952b0"
+      },
+      {
+        "path": "src/lib/built-once.browser.test.ts",
+        "state": "present",
+        "sha256": "ec3248aea2e093ee2e6f678ae786a6e267995000ff464969693967d05c4579e0"
+      },
+      {
+        "path": "src/lib/built-once.ts",
+        "state": "present",
+        "sha256": "ce04fd2618a08704cab651455c735e5a741932ce013e08dbd80f9c1477119b3f"
+      },
+      {
+        "path": "src/lib/drag-archive.test.ts",
+        "state": "present",
+        "sha256": "e632825c80d1de851f797401e1dea105fbd2f1ea7f13108ce6e17abfdea94067"
+      },
+      {
+        "path": "src/lib/drag-archive.ts",
+        "state": "present",
+        "sha256": "c4ef536f04dd8c2b8e98b466c501b8bcad01222b89156d4f2f47564f34188fa0"
+      },
+      {
+        "path": "src/lib/needs-you-row.test.ts",
+        "state": "present",
+        "sha256": "444f96c74e79bb06765092096abf3018cc08c7fac4857ec6f7782eb2a9a9e42a"
+      },
+      {
+        "path": "src/lib/needs-you-row.ts",
+        "state": "present",
+        "sha256": "65e484f3b2fc6ab31339bf4aa84462bb24ea8b311c1e4478d1bfbb1cb456809d"
+      },
+      {
+        "path": "src/lib/org-region.test.ts",
+        "state": "present",
+        "sha256": "d0472190619127eba4912024ed886757c61ef91f9029f113f9cd6f7c59a344d7"
+      },
+      {
+        "path": "src/lib/org-region.ts",
+        "state": "present",
+        "sha256": "098c13a924401b2dbda72c12bf05d3947d41404f245793a2052819a202b9f666"
+      },
+      {
+        "path": "src/lib/section-reveal.browser.test.ts",
+        "state": "present",
+        "sha256": "918fe7b804715b2c61fbab81764af0785d11aba8720a679a75e029b695faae16"
+      },
+      {
+        "path": "src/lib/section-reveal.test.ts",
+        "state": "present",
+        "sha256": "39e2dccc7ccdf815f447c8892139adbae84a1fcb34b8f4d14e0681354d0bae1e"
+      },
+      {
+        "path": "src/lib/section-reveal.ts",
+        "state": "present",
+        "sha256": "ced2b03bef009f7434604163bc713bd0d1b5c60de01e0b969c4221ce711a99bb"
+      },
+      {
+        "path": "src/lib/session-actions.ts",
+        "state": "present",
+        "sha256": "fcb6a2b30df197e242eef038679817a905e5a7f5d64d7db84da17a43eeacbd8f"
+      },
+      {
+        "path": "src/orgs.css",
+        "state": "present",
+        "sha256": "c29833a3314249efb434eaac1a24bf2f964558610abc379ca354a42e09ea97f4"
+      }
+    ],
+    "note": "Read: only the cross-reference to the Archive's case number changed (2 to 1, the same rule after renumbering); no code of the organizations region changed"
+  },
   "§app.session-list/regions-top-and-archive": {
-    "by": "the user (Land)",
-    "at": "2026-12-14T23:53:28.206Z",
-    "commit": "428fe516da83b8f4c09fc475d58f42c128276e0c",
-    "recordSha": "539b31bcc270504ac42126d5d8ea7350b7b8b968dd70ddc9fda56f81ac88400e",
-    "wordsSha256": "aac2e383031b69fba93b3af0a8ccfe0e47ba45a31bde990c3f9f86c742a5855a",
+    "by": "the user (land it, typed in the branch's chat)",
+    "at": "2026-12-18T16:37:45.813Z",
+    "commit": "7deaf222b721cd0ea7d07b976022122bbf648545",
+    "recordSha": "15a4dba2a6cee30e9addec0107b0bd2a0755e864a3034ddbc056693042b7df20",
+    "wordsSha256": "dd73382bff97f6d94aa58aa27aaf3e45851f8766bf14a861ce798a93e3e4bebf",
     "files": [
       {
         "path": "server/app.ts",
         "state": "present",
-        "sha256": "63e66e1482f0dcd35add6957855877504b7982693b33934ee58ebcff9f5e9774"
+        "sha256": "dff33d7d799c549c1f1d669da4ada5b01ebb10b6049a72a121a73bf93554e9a3"
       },
       {
         "path": "server/archive-compress/at-archive.test.ts",
@@ -1202,6 +1322,11 @@
         "sha256": "f5add2e9e285d03ac70491ee6a310953ccae150a9cf6031328496c7a921bf275"
       },
       {
+        "path": "server/sidebar-archive-toggle.integration.test.ts",
+        "state": "present",
+        "sha256": "a50b9f5b632971f568a8dac4facc11f0ba5697d74750d0a22d81a5492e7f72e9"
+      },
+      {
         "path": "server/state-stores.test.ts",
         "state": "present",
         "sha256": "c0b9645b3df4e442ee798416901c9fe1842ad23ac5c6435f9c4a45521d7e122e"
@@ -1209,7 +1334,7 @@
       {
         "path": "src/App.tsx",
         "state": "present",
-        "sha256": "6d4212f3b99844290bf616e6b8d9f03f3f9fc362c8b4cd326ff8205bb40ab94b"
+        "sha256": "0a700d9c52ad3c7151e395df198074385e1ecf76d6b39bf96c46804cda9c8858"
       },
       {
         "path": "src/app.css",
@@ -1224,27 +1349,27 @@
       {
         "path": "src/components/ChatView.tsx",
         "state": "present",
-        "sha256": "b4dc0d78cbe608fed154b8eee2bcee75a0f775fef406ec6edb1aa5a23fd466b6"
+        "sha256": "1355b8462804059a56da840b3e7fec86a825708e3029f738332f0f87b371cf2f"
       },
       {
         "path": "src/components/Composer.tsx",
         "state": "present",
-        "sha256": "c0e2eaa3047a8b96c5695e7f61f1342a541824d76c70cf997efb20ff5291929e"
+        "sha256": "8cbb33dc35f5ab915228746d0750a392915b2fe41d87754318ad48a6b0af3ee3"
       },
       {
         "path": "src/components/SessionDetails.tsx",
         "state": "present",
-        "sha256": "181c80366bca0342746b05bbbd388fb4f0fefa445e35204409152d3a527ba8bf"
+        "sha256": "f0c31ad71048e15639ef1545563bcdd84ecca42947a7d3b7295028ef99aa083c"
       },
       {
         "path": "src/components/Sidebar.tsx",
         "state": "present",
-        "sha256": "861251d0ca71e7b647c076de00ed9e30924561ff04db669a9866057e0247e230"
+        "sha256": "47e8da9d6817c9706abde458726d41e293f148e0f00cc750746907b14d2df5f4"
       },
       {
         "path": "src/lib/api.ts",
         "state": "present",
-        "sha256": "c643e173b64c4d0396e09fc569d186746289a499edfb6096bd2b546016a45f74"
+        "sha256": "2e625fd87c11e33ab5fdf0de3b22c4f381f106f54673e6755b43613a3e9cf568"
       },
       {
         "path": "src/lib/drag-archive.test.ts",
@@ -1284,12 +1409,12 @@
       {
         "path": "src/lib/regions.test.ts",
         "state": "present",
-        "sha256": "c882658db51bc185f4972e1276454c6450fe43a24fb5bca9b9e0a94a4fa4b236"
+        "sha256": "06f03ae330a4c4da27986a55df50d01a1a30290906928c402de3d7e1b96de4a3"
       },
       {
         "path": "src/lib/regions.ts",
         "state": "present",
-        "sha256": "660387844dfe63425e871b8c5c6ebc5c58ae6dbb6bdc8a95ad61d7d9d5b24a06"
+        "sha256": "ea3492f0a72a39d86f245a816988811522adc7c6c56992a2cccc4d26d999b39b"
       },
       {
         "path": "src/lib/section-reveal.browser.test.ts",
@@ -1309,7 +1434,7 @@
       {
         "path": "src/lib/session-actions.ts",
         "state": "present",
-        "sha256": "b99487257af9fb7f8a58a09f63e0dc2684339a50960c180216d7da957f7357e1"
+        "sha256": "fcb6a2b30df197e242eef038679817a905e5a7f5d64d7db84da17a43eeacbd8f"
       },
       {
         "path": "src/lib/storage-keys.ts",
@@ -1317,7 +1442,7 @@
         "sha256": "842f27369c0a810f411330463e2e1b72639c2d7aba7822689707adb920ac6bcf"
       }
     ],
-    "note": "Archive busy state and not-compressed toast checked against code after merging master's sidebar changes; clash rewritten as one text; at a3dd23d3d (master merged): typecheck clean, pnpm test --changed 18,071 pass; draft check loads, no errors"
+    "note": "pnpm test src/lib/regions.test.ts src/lib/section-reveal.test.ts (23 pass); pnpm test:int server/sidebar-archive-toggle.integration.test.ts fails at 'closed on load' on the unfixed rule and passes with the fix; pnpm test:int server/sidebar-guide-lines.integration.test.ts (13 pass); typecheck and pnpm run build pass"
   },
   "§app.session-list/search": {
     "by": "the user (Land)",
