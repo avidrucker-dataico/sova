@@ -23,7 +23,7 @@ import { BUILTIN_TOOLS as BUILTIN_TOOL_NAMES, claudeCodeProviderLoad, rpcScopedM
 import { ChatWorker } from "./chat-worker.ts";
 import { workerHostOf } from "./fork/background.ts";
 import { NO_WORKER_HOST } from "./worker-host.ts";
-import { BACKEND_DIALOG_EVENT, BACKEND_DISCOVER_EVENT, BACKEND_REGISTER_EVENT, type BackendDialogEvent, type BackendRegistration, type SteerMode, type SteerResult, type Worker, type WorkerFactory } from "./contracts.ts";
+import { BACKEND_DIALOG_EVENT, BACKEND_DISCOVER_EVENT, BACKEND_REGISTER_EVENT, type BackendDialogEvent, type BackendModel, type BackendRegistration, type SteerMode, type SteerResult, type Worker, type WorkerFactory } from "./contracts.ts";
 import {
 	MAX_LABEL_CHARS,
 	MAX_OBJECTIVE_CHARS,
@@ -118,11 +118,17 @@ const givenModesOf = (modes: ModeWorkerEvent): string[] => [...modes.minorModes,
 import { LANDED_FILE_ENV, readLandedLine } from "../mode/spec-guard.ts";
 import { goAheadRef, workerAgreeEnv } from "../mode/spec-agree.ts";
 import { canonicalClaudeId, claudeBareId, claudeOffer, unverifiedClaudeNote } from "../claude-code/catalog.ts";
-import { CLAUDE_CODE_BACKEND, claudeOnPi, continuationMessage, continuationOptions, continuationTools, seedContinuationSession } from "./claude-workers.ts";
+import { CLAUDE_CODE_BACKEND, PROVIDER as CLAUDE_CLI_PROVIDER, claudeOnPi, continuationMessage, continuationOptions, continuationTools, seedContinuationSession } from "./claude-workers.ts";
+import { readConnectedAccounts } from "./builtin-profiles.ts";
 import { workerSpecBrief, writesCode } from "./spec-brief.ts";
 import { usageOut } from "../provider-limits/usage-out.ts";
 import { PROJECT_TOOLS_FILE_ENV, PROJECT_TOOLS_WORKER_SLOT, writeWorkerToolsFile } from "../mode/project-tools.ts";
 import { restoreActive as restoreWorktrees, treeOf, workerCwdRefusal as worktreeCwdRefusal, type WorktreesActive } from "../worktrees/state.ts";
+
+/** Sova's Claude catalog as agent_models lists it; no CLI process runs for it. */
+const claudeChoices = (): BackendModel[] => claudeOffer().map((m) => ({ id: m.id, name: m.name, description: `Claude ${m.name}`, ...(m.efforts.length ? { efforts: [...m.efforts] } : {}) }));
+/** Why agent_models lists no Claude model. */
+const NO_CLAUDE_LOGIN = "no Claude login is connected on this computer, so its models aren't listed; the user connects one in Settings → Accounts.";
 
 /** Workers a chat may have live at once (idle ones, a team's coordinator and monitor included). No per-request limit. */
 export const MAX_LIVE = 24;
@@ -1603,19 +1609,23 @@ export function registerSubagents(
 		}
 	};
 
+	/** Whether Claude models are offered: a Claude login is connected here (the files the built-in profiles read), or the chat itself runs on one. */
+	const claudeOffered = (ctx: ExtensionContext): boolean => ctx.model?.provider === CLAUDE_CLI_PROVIDER || readConnectedAccounts(agentDir()).claude;
 	const modelCatalog = async (ctx: ExtensionContext, backendId?: string, signal?: AbortSignal) => {
 		signal?.throwIfAborted();
-		const ids = backendId ? [backendId] : ["pi", CLAUDE_CODE_BACKEND, ...backends.keys()];
+		const claude = claudeOffered(ctx);
+		const loaded = ["pi", ...(claude ? [CLAUDE_CODE_BACKEND] : []), ...backends.keys()];
+		const ids = backendId ? [backendId] : loaded;
 		const models: CatalogModel[] = [];
 		const errors: { backend: string; error: string }[] = [];
 		await Promise.all(ids.map(async (id) => {
 			try {
 				if (id !== "pi" && id !== CLAUDE_CODE_BACKEND && !backends.has(id)) throw new Error(`Backend ${id} is not loaded.`);
+				if (id === CLAUDE_CODE_BACKEND && !claude) throw new Error(NO_CLAUDE_LOGIN);
 				const backend = backends.get(id);
 				if (id !== "pi" && id !== CLAUDE_CODE_BACKEND && !backend?.listModels) throw new Error("This backend does not expose model discovery.");
-				// claude-code: Sova's Claude catalog (§app.claude-code-provider/catalog), no CLI process.
-				const choices = id === "pi" ? piModels(ctx)
-					: id === CLAUDE_CODE_BACKEND ? claudeOffer().map((m) => ({ id: m.id, name: m.name, description: `Claude ${m.name}`, ...(m.efforts.length ? { efforts: [...m.efforts] } : {}) }))
+				const choices = id === "pi" ? piModels(ctx).filter((m) => claude || !m.id.startsWith(`${CLAUDE_CLI_PROVIDER}/`))
+					: id === CLAUDE_CODE_BACKEND ? claudeChoices()
 					: await backend!.listModels!(ctx, signal);
 				// User policy (policy.ts): disabled providers and models never surface as choices.
 				for (const choice of choices) {
@@ -1628,7 +1638,7 @@ export function registerSubagents(
 			}
 		}));
 		signal?.throwIfAborted();
-		return { models, errors, backends: ["pi", CLAUDE_CODE_BACKEND, ...backends.keys()] };
+		return { models, errors, backends: loaded, claude };
 	};
 	/**
 	 * The one worker-creation path (agent_spawn and team tools). Validates the whole
@@ -1684,6 +1694,11 @@ export function registerSubagents(
 		catch { worktreeSet = undefined; }
 		// The parent's worker modes as they are now: a snapshot for this batch, which a later switch never
 		// reaches. A resume takes them afresh too (the spec's raw systemPrompt never carries them).
+		// Asked for again first, as at load: what workers get reads a setting saved since the last
+		// announcement (Settings → Experimental's plan hand-off is read when a worker starts). pi's event
+		// bus calls its listeners as it emits, so Sova's engine has answered by the next line; with no one
+		// listening (a plain pi terminal) the last announcement stands, as before.
+		pi.events?.emit(MODE_WORKER_DISCOVER_EVENT, { version: 1 });
 		const modesNow = modeWorker;
 		/**
 		 * The role of the coordinator a team request's member answers to (§chat.alignment/worker-handoff),
@@ -3978,6 +3993,9 @@ export function registerSubagents(
 			const catalog = await modelCatalog(ctx, params.backend, signal);
 			const matches = matchingModels(catalog.models, params.query);
 			const selected = matches.slice(0, params.limit ?? 30);
+			// A search only Claude's models would have answered says why it found none; a plain list never names them.
+			if (!catalog.claude && !params.backend && params.query?.trim() && !matches.length && matchingModels(claudeChoices().map((m) => ({ ...m, backend: CLAUDE_CODE_BACKEND })), params.query).length)
+				catalog.errors.push({ backend: CLAUDE_CODE_BACKEND, error: NO_CLAUDE_LOGIN });
 			return result([
 				`Loaded backends: ${catalog.backends.join(", ")}`,
 				...selected.map(model => `${model.backend} · ${model.id} · ${model.name}${model.efforts?.length ? ` · effort: ${model.efforts.join(", ")}` : ""}${model.vision ? " · vision" : ""}`),
@@ -4003,7 +4021,7 @@ export function registerSubagents(
 			"Pass fork: true for conversation history.",
 			"A worker starts only in this session's cwd or inside an active worktree the session tracks (the worktree tool); a pi worker started inside a worktree can write only there. useWorktreeConfig: true runs a pi worker on that worktree's own .agent.",
 			"While this session's spec minor mode is on, every worker you start (a team's monitor excepted) gets the spec block and a worker note in its system prompt: brief it with the relevant passages, not the discipline.",
-			"Use agent_spawn with backend: \"claude-code\" to run a Claude model: it uses Sova's Claude model IDs (agent_models lists them, e.g. claude-opus-5-5, claude-sonnet-5-5; Sonnet when omitted), effort low..max (medium when omitted) and Sova's tools (Claude's names Read, Bash, Edit, Write, Grep, Glob, LS are accepted; all seven when omitted). It does not inherit the parent's model, effort or tools. backendOptions.permissionMode plan keeps it read-only.",
+			"Use agent_spawn with backend: \"claude-code\" to run a Claude model: it uses Sova's Claude model IDs (agent_models lists them, e.g. claude-opus-5-6, claude-sonnet-5-6; Sonnet when omitted), effort low..max (medium when omitted) and Sova's tools (Claude's names Read, Bash, Edit, Write, Grep, Glob, LS are accepted; all seven when omitted). It does not inherit the parent's model, effort or tools. backendOptions.permissionMode plan keeps it read-only.",
 			"Do not assume a queued follow-up has executed; inspect agent_list or agent_transcript.",
 			`There is no per-request limit, but this chat runs at most ${MAX_LIVE} workers at once (idle ones and every team member included); stop idle workers you no longer need with agent_kill before a large spawn. Sova never stops one for you.`,
 		],

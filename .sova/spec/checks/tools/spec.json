@@ -64,8 +64,74 @@
         {
           "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
           "state": "passing",
-          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
           "day": "2026-12-18"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
         },
         {
           "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
@@ -124,8 +190,74 @@
         {
           "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
           "state": "passing",
-          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
           "day": "2026-12-18"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
         },
         {
           "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
@@ -180,6 +312,90 @@
           "state": "passing",
           "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
           "day": "2026-12-16"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the compact schema: one flat op object that takes every call; applyAlignCall stays the gate",
+          "state": "passing",
+          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/modes/slim-tools-align.test.ts > the engine registers the compact tool in every chat, whatever its flags; a worker's never changes form",
+          "state": "passing",
+          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "day": "2026-12-18"
         },
         {
           "test": "server/modes/slim-tools-align.test.ts > when an alignment opens is said once, and the answers, the trade-off wording and the worked examples are kept",
@@ -259,6 +475,450 @@
         {
           "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
           "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "73e3ffd4b96e9fdfae461bf0dfd8bbf9076d9aff",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "a814c3b479b9250c3de1c6a7ff6fbc792bcc7fa0",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "acd0ffd2a55ad42798ad632ba288b482442d9bf7",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "fca78d588c2d17091be5b02528cf89b78f02da0c",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "ff12b01d735c96b2cea4883c2f7f5aaadb0fccb7",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
+          "revision": "7ad5e7d59702ebceb64c415c60a702070ee63a59",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "4178b1c2d02eb93902db4678a099fe00334a1614",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "73e3ffd4b96e9fdfae461bf0dfd8bbf9076d9aff",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "a814c3b479b9250c3de1c6a7ff6fbc792bcc7fa0",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "acd0ffd2a55ad42798ad632ba288b482442d9bf7",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "fca78d588c2d17091be5b02528cf89b78f02da0c",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "ff12b01d735c96b2cea4883c2f7f5aaadb0fccb7",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
+          "state": "passing",
+          "revision": "7ad5e7d59702ebceb64c415c60a702070ee63a59",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "4178b1c2d02eb93902db4678a099fe00334a1614",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "73e3ffd4b96e9fdfae461bf0dfd8bbf9076d9aff",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "a814c3b479b9250c3de1c6a7ff6fbc792bcc7fa0",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "acd0ffd2a55ad42798ad632ba288b482442d9bf7",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "fca78d588c2d17091be5b02528cf89b78f02da0c",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "ff12b01d735c96b2cea4883c2f7f5aaadb0fccb7",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
+          "state": "passing",
+          "revision": "7ad5e7d59702ebceb64c415c60a702070ee63a59",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > a missing basis reads unknown; no invented field, hidden identifier, non-text value or unsupported basis",
+          "state": "passing",
           "revision": "e8753192164447f7206a3cd13658535881a07585",
           "day": "2026-12-17"
         },
@@ -271,66 +931,6 @@
         {
           "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
           "state": "passing",
-          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "4178b1c2d02eb93902db4678a099fe00334a1614",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
-          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > an old id cannot move or change historical facts at promotion",
-          "state": "passing",
           "revision": "e8753192164447f7206a3cd13658535881a07585",
           "day": "2026-12-17"
         },
@@ -339,66 +939,6 @@
           "state": "passing",
           "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
           "day": "2026-12-18"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "4178b1c2d02eb93902db4678a099fe00334a1614",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
-          "state": "passing",
-          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
-          "day": "2026-12-16"
         },
         {
           "test": "pi-config/extensions/spec/tests/decision-entries.test.mjs > only the exact proposed record receives an export; retries, replacements and direct writing use one list",
@@ -478,6 +1018,438 @@
         {
           "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
           "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "73e3ffd4b96e9fdfae461bf0dfd8bbf9076d9aff",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "a814c3b479b9250c3de1c6a7ff6fbc792bcc7fa0",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "acd0ffd2a55ad42798ad632ba288b482442d9bf7",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "fca78d588c2d17091be5b02528cf89b78f02da0c",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "ff12b01d735c96b2cea4883c2f7f5aaadb0fccb7",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
+          "revision": "7ad5e7d59702ebceb64c415c60a702070ee63a59",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "73e3ffd4b96e9fdfae461bf0dfd8bbf9076d9aff",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "a814c3b479b9250c3de1c6a7ff6fbc792bcc7fa0",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "acd0ffd2a55ad42798ad632ba288b482442d9bf7",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "fca78d588c2d17091be5b02528cf89b78f02da0c",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "ff12b01d735c96b2cea4883c2f7f5aaadb0fccb7",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
+          "state": "passing",
+          "revision": "7ad5e7d59702ebceb64c415c60a702070ee63a59",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
+          "day": "2026-12-15"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "73e3ffd4b96e9fdfae461bf0dfd8bbf9076d9aff",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "a814c3b479b9250c3de1c6a7ff6fbc792bcc7fa0",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "acd0ffd2a55ad42798ad632ba288b482442d9bf7",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "fca78d588c2d17091be5b02528cf89b78f02da0c",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "ff12b01d735c96b2cea4883c2f7f5aaadb0fccb7",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
+          "state": "passing",
+          "revision": "7ad5e7d59702ebceb64c415c60a702070ee63a59",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a decision-only promotion writes no check and leaves the check file byte for byte",
+          "state": "passing",
           "revision": "e8753192164447f7206a3cd13658535881a07585",
           "day": "2026-12-17"
         },
@@ -490,60 +1462,6 @@
         {
           "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
           "state": "passing",
-          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
-          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: a record with no decisions fingerprints byte for byte as the whole record, so no kept check moves",
-          "state": "passing",
           "revision": "e8753192164447f7206a3cd13658535881a07585",
           "day": "2026-12-17"
         },
@@ -552,60 +1470,6 @@
           "state": "passing",
           "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
           "day": "2026-12-18"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "1c35314e337d5e80bc3c5b82fd33f0943600bf88",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "2e0236a6244adf5d8dd3647453a1094b366a3dae",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "320450e9699a8bab73a445bc51817aed4b6ee166",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "4041db445636baed8f5f0d7756c8234669537ee9",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "45791b7cce1d294efbb4e6ed77ffcce447869e1f",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "ce72649307bfe4d28ae5fd58c4566229680dc253",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "e2633520bfa3cf49dc7de5c64b1380c752bac470",
-          "day": "2026-12-15"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "40736cab33e8585caa65e159ee271d5f9f69dfa2",
-          "day": "2026-12-16"
-        },
-        {
-          "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
-          "state": "passing",
-          "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
-          "day": "2026-12-16"
         },
         {
           "test": "pi-config/extensions/spec/tests/check-fingerprint.test.mjs > check-fingerprint: changing only a decision's reason after its note invalidates the evidence while the kept check still binds",
@@ -687,8 +1551,68 @@
         {
           "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
           "state": "passing",
-          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
           "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
         },
         {
           "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
@@ -747,8 +1671,68 @@
         {
           "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
           "state": "passing",
-          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
           "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
         },
         {
           "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
@@ -807,8 +1791,68 @@
         {
           "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
           "state": "passing",
-          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
           "day": "2026-12-18"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
         },
         {
           "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
@@ -867,8 +1911,68 @@
         {
           "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
           "state": "passing",
-          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
           "day": "2026-12-18"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
         },
         {
           "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
@@ -923,6 +2027,102 @@
           "state": "passing",
           "revision": "6ec7ace54676e16707974b893b02a8b97cbd1725",
           "day": "2026-12-16"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "b5c26b5e4bdef3fc1ea433cf1c825522ca718cc2",
+          "day": "2026-12-16"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "04bc33b34b303295bf46b692f93a9236fc056a6d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "89ad9554e45d61d602fc23f31739e87386777ffb",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "989e982b6aea62a529c8397fb9f78c81ae6fa7b3",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "c0fc5bb28c8ec051c1d0f716da7fbceae927a71d",
+          "day": "2026-12-17"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "bf38060e9510d6233beb2a4e72d66b7f79d65878",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "ecc9049f118bc7f237acef9adf8d43746d3042dc",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "ed3e1b653d0823f9ca33d411d45d759313022384",
+          "day": "2026-12-19"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "3ee8e041e5fc555d3bc07349455041242d66ab17",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "cb252269319866bcef9fdfe0170c85499a77e4b2",
+          "day": "2026-12-20"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "0fb391425b235d14a01099303d09036d2868c4eb",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",
+          "state": "passing",
+          "revision": "48ec20654a5dd5c4e0e606588c9d67bf9c144ee7",
+          "day": "2026-12-21"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: a result is an observation of a test at a revision on a day — a rerun at a later revision keeps the earlier one",
+          "state": "passing",
+          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "pi-config/extensions/spec/tests/named-tests.test.mjs > named-tests: one test at one revision on one day is one result, and a failure there beats a pass in either order",
+          "state": "passing",
+          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a failure past the fifty a report keeps still overturns an earlier pass of that test at that revision",
+          "state": "passing",
+          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "day": "2026-12-18"
+        },
+        {
+          "test": "server/spec-observations.test.ts > a run in a clean checkout keeps what it observed at once, at that checkout's full revision and the UTC day",
+          "state": "passing",
+          "revision": "a13b00f8dd0cc7af1ca150b6bc3bb1b578daed55",
+          "day": "2026-12-18"
         },
         {
           "test": "src/lib/spec-tab.test.ts > a result belongs to the revision it ran at: one from another revision says which, and which revision the read is at",

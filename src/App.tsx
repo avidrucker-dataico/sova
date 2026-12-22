@@ -1,7 +1,7 @@
 import { setProfileStartAdopt } from "./lib/profile-start";
 import { deliverStranded, handOverWhenGoing } from "./lib/chat-outbox";
 import { chatCourier } from "./lib/chat-courier";
-import { loadAlignment } from "./lib/alignment-draft";
+import { loadAdversarialReview } from "./lib/align-review";
 import { batch, createComponent, createEffect, createMemo, createResource, createSignal, lazy, Match, on, onCleanup, Show, Switch, untrack, type Component } from "solid-js";
 import { sharingOffHere } from "./lib/public-links";
 import { createStore, reconcile } from "solid-js/store";
@@ -36,7 +36,7 @@ import { watchUpdates } from "./lib/updates";
 import { actSessionCount, setAppBadge } from "./lib/push";
 import { firstBaseline, helloNews, weighHello, HELLO_POLL_MS, meshReadInit, pathOfViewKey, sessionViewKey, watchMove, HOST_CONFIRM_MS, seedPeerList, setHostCheck, type HelloBaseline, type PendingHost, type HelloChange, sessionHrefOn } from "./lib/mesh";
 import { activeHostFilter, hostScope, noteSessionsHidden, sessionsHiddenBy } from "./lib/mesh";
-import { hostLabel, hostOf, isMeshHash, joinHostLists, linkedSessionRow, meshRetryDelay, meshState, meshOn, meshPeers, mergePeerLists, noteHost, notePeerOrgs, notePeerProjects, notePeerSessions, peerCantOpen, peerInfo, sameMeshInfo, sessionRouteFromHash, updateNeededFor, setMeshState } from "./lib/mesh";
+import { hostLabel, hostOf, isMeshHash, joinHostLists, linkedSessionRow, meshRetryDelay, meshState, meshOn, meshPeers, mergePeerLists, noteHost, notePeerOrgs, notePeerProjects, notePeerSessions, peerCantOpen, peerInfo, sameMeshInfo, selfName, sessionRouteFromHash, updateNeededFor, setMeshState } from "./lib/mesh";
 import { bindKey } from "./commands/keys";
 import { composerOf } from "./commands/composers";
 import { DETAILS_BESIDE_QUERY, OVERLAY_CANDIDATES, startTyping } from "./lib/type-anywhere";
@@ -71,15 +71,17 @@ import { showHiddenFolders } from "./lib/hidden-folders";
 import { cwdLabel } from "./lib/remote-session";
 import { startRecentPreload } from "./lib/recent-preload";
 import { createPoll } from "./lib/poll";
+import { noAccount, watchAccountSetup } from "./lib/account-setup";
+import { loadModels } from "./lib/models";
 import { backgroundReads, pollReads } from "./lib/request-gate";
 import { reconcileTheme } from "./lib/theme";
 import { rememberedWidth, setSpine, spine, spineWidth } from "./lib/spine";
 import { isOverviewHash, launchHome, leaveOverview } from "./lib/overview-route";
 import { sessionsGlance } from "./lib/home-sessions";
 import { applySidebarWidth } from "./lib/sidebar-width";
-import { closeSettings, openSettings, settingsAccountFromHash, settingsOpenAt, settingsProjectFromHash, settingsTabFromHash } from "./lib/settings-nav";
+import { closeSettings, loadSettingsSections, openSettings, openSettingsAddress, settingsAddressFromHash, settingsHashNamesSection, settingsOpenAt, settingsTabFromHash, type SettingsAddress } from "./lib/settings-nav";
 import type { RewindControl } from "./lib/inputs";
-import { activeTab, focusMoving, focusView, groupSendAll, home, setActiveTab, setAdopter, setDraftText, toast } from "./lib/ui-state";
+import { activeTab, announce, focusMoving, focusView, groupSendAll, home, setActiveTab, setAdopter, setDraftText, toast } from "./lib/ui-state";
 import { ensureHome } from "./lib/home-folder";
 import { createPaneInsight } from "./lib/pane-insight";
 import type { SessionRowActions } from "./lib/session-row-actions";
@@ -88,6 +90,7 @@ import { answeredPeers, workPeers } from "./lib/work-now";
 import { HostUpdatePage } from "./components/HostUpdatePage";
 import { ExplanationsCard } from "./components/ExplanationsCard";
 import { ExtensionCards } from "./components/ExtensionCards";
+import { ConnectAccountCard } from "./components/ConnectAccountCard";
 import { HomeSessionsCard } from "./components/HomeSessionsCard";
 import { OverviewActions } from "./components/OverviewActions";
 import { OverviewProjects } from "./components/OverviewProjects";
@@ -107,12 +110,15 @@ import { SessionView } from "./components/SessionView";
 import { startTimeSpent } from "./lib/time-spent";
 import { BrandLink, sessionHref, Sidebar } from "./components/Sidebar";
 import { SidebarResizer } from "./components/SidebarResizer";
-import { GlobalRegions, Icon } from "./components/ui";
+import { GlobalRegions } from "./components/GlobalRegions";
+import { Icon } from "./components/ui";
 import { ExtensionsContext } from "./lib/reply-place";
-import { setExtensionListRefresh } from "./lib/extensions-settings";
+import { setExtensionListRefresh } from "./lib/extension-list-refresh";
 import { lockedStart, sovaStart } from "./lib/start-session-sova";
 import { createListPlace, ListPlaceContext } from "./lib/list-place";
-import { onLabelsAsk } from "./lib/labels-ask";
+import { createLabelShow, LabelShowContext } from "./lib/label-show-page";
+import { createListTopDoor, ListTopContext } from "./lib/list-top-door";
+import { labelsAsk, labelsMissing, noteLabelsRead, onLabelsAsk } from "./lib/labels-ask";
 
 /** The session the hash names. A peer's (`#/p/<host>/s/<path>`) records its host first, so every
     request the view makes for it goes there even before the peer's list has loaded. */
@@ -136,19 +142,33 @@ function redirectLegacyInsights() {
 /** The route before this one, for a `#/settings/<tab>` link: the dialog opens over it. */
 let lastHash = "#/";
 /**
- * `#/settings/<tab>` opens Settings at that tab over the screen it was followed from: the hash goes
- * back to that screen's in place (no history entry, no hashchange), then callers parse it.
+ * `#/settings/<tab>` opens Settings at that tab over the screen it was followed from, and
+ * `#/settings/<tab>/section/<id>` at one of its sections (a section it doesn't have opens the screen and
+ * says why): the hash goes back to that screen's in place (no history entry, no hashchange), then
+ * callers parse it.
  */
 function openSettingsFromHash() {
-  const tab = settingsTabFromHash(location.hash);
-  if (!tab) {
-    lastHash = location.hash || "#/";
+  const hash = location.hash;
+  if (!settingsTabFromHash(hash)) {
+    lastHash = hash || "#/";
     return;
   }
-  const project = settingsProjectFromHash(location.hash);
-  const account = settingsAccountFromHash(location.hash);
   history.replaceState(history.state, "", lastHash);
-  openSettings(tab, null, { ...(project ? { project } : {}), ...(account ? { account } : {}) });
+  const open = (at: SettingsAddress | null) => {
+    if (at) openSettingsAddress(at);
+  };
+  // A section is looked up in the screens' pages, read when a link names one; if they can't be read, the link opens
+  // its screen without the section.
+  if (settingsHashNamesSection(hash)) {
+    void loadSettingsSections().then(
+      () => open(settingsAddressFromHash(hash)),
+      () => {
+        const tab = settingsTabFromHash(hash);
+        if (tab) openSettings(tab);
+      },
+    );
+  }
+  else open(settingsAddressFromHash(hash));
 }
 
 /** While a run is in flight and the session feed is down, re-read the list often enough that the
@@ -288,7 +308,7 @@ function createMediaQuery(query: string) {
 
 export function App() {
   // Settings → Alignment's saved review switch gates parts of the UI (adversarial review): read once.
-  loadAlignment();
+  loadAdversarialReview();
   // What an earlier page couldn't hand the server as it went (a reload or a closed tab while its chat
   // started) goes now (§chat.transcript/send-while-starting).
   deliverStranded(chatCourier);
@@ -373,13 +393,14 @@ export function App() {
   /** The re-read a saved list gets when no check follows it (SAVED_CHECK_MS). */
   let savedCheck: ReturnType<typeof setTimeout> | undefined;
   /** What a read brings back to `land`: its answer, and what it was sent against. */
-  type ListLanding = { answer: SessionListAnswer; revision: number; at: number };
+  type ListLanding = { answer: SessionListAnswer; revision: number; at: number; labels: string | null };
   /** The list's reads, one at a time (lib/list-reads): asked for again while one runs, one more goes after it;
       a finished one always lands; a hung one is sent again. */
   const listReads = new ListReads<ListLanding>({
     read: async (io) => {
       const revision = archiveChanges.revision;
       const at = Date.now();
+      const labels = labelsAsk();
       setListBusy(true);
       setListBytes(0);
       listRows.fetchStarted();
@@ -402,7 +423,7 @@ export function App() {
           ensureHome(),
         ]);
         io.signal.throwIfAborted();
-        return { answer, revision, at };
+        return { answer, revision, at, labels };
       } catch (err) {
         // Failed or aborted: what the feed sent meanwhile still lands on the rows held.
         const moved = listRows.fetchFailed();
@@ -410,7 +431,7 @@ export function App() {
         throw err;
       }
     },
-    land: ({ answer, revision, at }) => {
+    land: ({ answer, revision, at, labels }) => {
       setListBusy(false);
       const value = listHeld();
       if (value && revision !== archiveChanges.revision) {
@@ -436,7 +457,11 @@ export function App() {
         setArchivedLeftOut(null);
         setGlanceLeftOut(null);
       }
-      setListHeld(landList(rows, value, at));
+      // With the rows, in one step: a filter by a label starts on rows that carry it (lib/labels-ask).
+      batch(() => {
+        noteLabelsRead([null], labels);
+        setListHeld(landList(rows, value, at));
+      });
     },
     // Only with no list yet: once one landed, a failed or hung read is tried again quietly (`retrying`).
     fail: (err) => {
@@ -486,7 +511,7 @@ export function App() {
     fetchMesh(meshReadInit(meshOn()))
       .then((s) => {
         meshFailures = 0;
-        servedBy ??= { id: s.self.id, label: s.self.label || s.self.hostname };
+        servedBy ??= { id: s.self.id, label: selfName(s) };
         // An answer that says what the last one did keeps the last state: every poll would
         // otherwise hand each reader of the mesh a fresh object (lib/mesh `sameMeshInfo`).
         setMeshState((prev) => (sameMeshInfo(prev, s) ? prev : s));
@@ -517,6 +542,7 @@ export function App() {
     const revision = archiveChanges.revision;
     try {
       const at = Date.now();
+      const labels = labelsAsk();
       const answer = await fetchMeshSessions();
       // An answer an archive change made stale is dropped whole: the kept lists stay the ones
       // `peersAnswered` describes.
@@ -536,7 +562,11 @@ export function App() {
         // And its projects' (placed or not).
         notePeerProjects(p.id, [...new Set(rows.flatMap((s) => (s.project ? [s.project.projectId] : s.org?.projectId ? [s.org.projectId] : [])))]);
       }
-      setPeerLists(next);
+      batch(() => {
+        // Only of those that sent rows: one that didn't keeps its old ones, read with what was asked then.
+        noteLabelsRead(answer.peers.filter((p) => p.sessions).map((p) => p.id), labels);
+        setPeerLists(next);
+      });
     } catch {
       // Keep the last lists: the peers' own status (GET /api/mesh) says what is down. None of them
       // is current now, so the working count leaves them out.
@@ -610,6 +640,17 @@ export function App() {
     const l = allSessions();
     return l && archiveChanges.apply(hostScope(l, boardHostFilter(), meshPeers()), previous);
   });
+
+  // Whether an account here can answer: the card on the overview and in a chat come and go with it, no reload.
+  watchAccountSetup(() => settingsOpenAt() !== null);
+  createEffect(
+    on(noAccount, (none, was) => {
+      if (!was || none) return;
+      announce("An account is connected. You can start a chat.");
+      // The models it brings: the picker's list was read without them.
+      void loadModels().catch(() => {});
+    }),
+  );
 
   redirectLegacyInsights();
   openSettingsFromHash();
@@ -735,8 +776,23 @@ export function App() {
   /** The list place (lib/list-place): an extension's people and owner key, asked once per list. With no
       extension naming `list`: no request, no timer, a declaration of null everywhere. */
   const listPlace = createListPlace({ sessions: list, extensions: extensions.data });
-  // The labels the declaration names (lib/labels-ask) changed: the peers' rows are read again at once.
-  onCleanup(onLabelsAsk(() => void loadPeerSessions()));
+  /** The labels extensions show on session rows and in the header (lib/label-show-page), asked once per list. With no
+      extension naming `labels`: no request, no timer, nothing drawn. */
+  const labelShow = createLabelShow({ sessions: list, rows: allSessions, extensions: extensions.data });
+  /** The top of the session list (lib/list-top): what extensions put there, and its filter. Inert while none names the place. */
+  const listTop = createListTopDoor({ sessions: list, extensions: extensions.data, listPlace }, () =>
+    Promise.all([import("./lib/list-top-page"), import("./components/ListTop")]).then(([page]) => page.createListTop),
+  );
+  // The labels extensions name for the list (lib/labels-ask) changed: the peers' rows are read again at once, and this computer's when
+  // the ones held were read without one. The feed's own reconnect may find a read it takes for recent enough, sent without it.
+  onCleanup(
+    onLabelsAsk(() => {
+      void loadPeerSessions();
+      if (!labelsMissing()) return;
+      if (listReads.busy && untrack(listHeld)) listReads.replace();
+      else listReads.request();
+    }),
+  );
   const [creating, setCreating] = createSignal(false);
   /** A folder New Session opens set to (a Home project card's New Chat…); cleared when the dialog closes. */
   const [newSessionPrefill, setNewSessionPrefill] = createSignal<string | null>(null);
@@ -768,7 +824,7 @@ export function App() {
       { defer: true },
     ),
   );
-  /** The command palette is open, by Ctrl/⌘+K or a composer's "+" (commands/palette-open.ts). */
+  /** The command palette is open, by Ctrl/⌘+K or the rename key (commands/palette-open.ts). */
   const paletteOpen = () => paletteRequest() !== null;
   const [shortcutsOpen, setShortcutsOpen] = createSignal(false);
   // The Settings modal is opened from the sidebar foot's gear, and at Modes by the mode menu's
@@ -1539,6 +1595,8 @@ export function App() {
     // (lib/reply-place): no place makes a request of its own to learn which do.
     <ExtensionsContext.Provider value={extensions.data}>
     <ListPlaceContext.Provider value={listPlace}>
+    <ListTopContext.Provider value={listTop}>
+    <LabelShowContext.Provider value={labelShow}>
       {/*
         In a workspace the transcripts are the panes': the link points at the focused one, and its
         name and target move together.
@@ -1576,8 +1634,8 @@ export function App() {
       >
         <Sidebar
           unfolded={unfolded()}
-          sessions={sidebarSessions()}
-          loading={listBusy()}
+          sessions={listTop.holding() ? undefined : sidebarSessions()}
+          loading={listBusy() || listTop.holding()}
           slow={listSlow()}
           loadedBytes={listBytes()}
           archivedLeftOut={archivedLeftOut()}
@@ -1816,6 +1874,10 @@ export function App() {
                     {/* A plain title at every width: the Sessions card below is where the count lives. */}
                     <h1 class="overview-title">Overview</h1>
                   </div>
+                  {/* Before anything else while no account here can answer. */}
+                  <Show when={noAccount()}>
+                    <ConnectAccountCard id="overview-connect-account" />
+                  </Show>
                   {/* Projects first (§app.projects/home-cards): this host's projects, needs you first. */}
                   <OverviewProjects
                     sessions={list()}
@@ -1918,6 +1980,8 @@ export function App() {
         {(c) => <ChangesKeyDialog path={c.path} cwd={c.cwd} onClose={closeChatChanges} />}
       </Show>
       <GlobalRegions />
+    </LabelShowContext.Provider>
+    </ListTopContext.Provider>
     </ListPlaceContext.Provider>
     </ExtensionsContext.Provider>
   );

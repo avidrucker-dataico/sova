@@ -206,9 +206,9 @@
       "src/components/BatonStrip.tsx"
     ],
     "agreed": {
-      "by": "naomarik",
-      "at": "2026-10-22T09:37Z",
-      "source": "pi-session:4dbe354b-e46f-46a6-8617-0cedc16ff81f#4b53db3a"
+      "by": "user",
+      "at": "2026-12-16T18:43Z",
+      "source": "pi-session:a21cb5ea-2caf-483d-a993-cad4aed58b71#fc18c66f"
     },
     "evidence": "verified"
   },
@@ -349,7 +349,8 @@
       "src/components/OwnerCard.tsx",
       "src/components/OwnerCardAssistant.tsx",
       "server/project-assistant-prompt.test.ts",
-      "server/project-assistant-ready.ts"
+      "server/project-assistant-ready.ts",
+      "src/lib/photo-resize.ts"
     ],
     "agreed": {
       "by": "naomarik",
@@ -419,7 +420,7 @@
       "server/project-assistant-routes.ts",
       "src/components/OwnerCardAssistant.tsx",
       "src/lib/needs-you.ts",
-      "src/components/PushSettings.tsx",
+      "src/components/NotificationsSettings.tsx",
       "src/share/owner-view.tsx",
       "server/project-assistant.integration.test.ts",
       "server/project-assistant-tools.ts",

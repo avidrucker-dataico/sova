@@ -381,6 +381,33 @@ export function readAccounts(agentDir: string): ClaudeAccountsRead {
 		: { state: "ok", file, value: parsed.value };
 }
 
+/** Settings → Accounts' read point answer for the Claude logins registry: its logins list and per-device order. */
+export interface ClaudeAccountsInForce {
+	"accounts.claude-logins": { value: ClaudeLoginRecord[]; why: "stored" | "default"; stored: ClaudeLoginRecord[] | undefined };
+	"accounts.claude-order": { value: Record<string, ClaudeDeviceEntry>; why: "stored" | "default"; stored: Record<string, ClaudeDeviceEntry> | undefined };
+}
+
+/**
+ * The one read point of Settings → Accounts' Claude logins registry (rule R3): `accounts.claude-logins` and
+ * `accounts.claude-order` in force, read afresh at every call through readAccounts (the strict whole-file read:
+ * absent or malformed holds no added login and no device entry, the defaults; a valid file is stored, empty lists
+ * included). The owner stays self-contained (built-ins and its own pi-config siblings only); ClaudeLogins and the
+ * server's readers answer through readAccounts, the same read.
+ */
+export function claudeAccountsInForce(agentDir: string = defaultAgentDir()): ClaudeAccountsInForce {
+	const read = readAccounts(agentDir);
+	if (read.state === "ok") {
+		return {
+			"accounts.claude-logins": { value: read.value.logins, why: "stored", stored: read.value.logins },
+			"accounts.claude-order": { value: read.value.devices, why: "stored", stored: read.value.devices },
+		};
+	}
+	return {
+		"accounts.claude-logins": { value: [], why: "default", stored: undefined },
+		"accounts.claude-order": { value: {}, why: "default", stored: undefined },
+	};
+}
+
 /** Atomic (temp + rename, ../state-file), 2-space JSON with a final newline. */
 function writeJsonAtomic(file: string, value: unknown, mode: number): void {
 	writeJsonStore(file, value, { mode, pretty: true });
@@ -580,11 +607,17 @@ function repairOnce(agentDir: string, id: string, defaultDir: string): void {
 }
 
 /** `oauthAccount` of a `.claude.json`, as an identity, or null. Reads no token. */
-export function readIdentityFile(file: string): ClaudeLoginIdentity | null {
+export const readIdentityFile = (file: string): ClaudeLoginIdentity | null => readPlanFile(file).identity;
+/**
+ * A `.claude.json`'s identity with the seat's own rate-limit tier (`userRateLimitTier`), which only a Team or
+ * Enterprise member has. The identity's one tier prefers the organization's, so the seat's is kept apart; it
+ * is in no registry, so only a login's own file tells its seat.
+ */
+export function readPlanFile(file: string): { identity: ClaudeLoginIdentity | null; seatTier?: string } {
 	let json: any;
-	try { json = JSON.parse(fs.readFileSync(file, "utf8")); } catch { return null; }
+	try { json = JSON.parse(fs.readFileSync(file, "utf8")); } catch { return { identity: null }; }
 	const a = json?.oauthAccount;
-	if (!a || typeof a !== "object") return null;
+	if (!a || typeof a !== "object") return { identity: null };
 	const identity: ClaudeLoginIdentity = {};
 	const put = (key: keyof ClaudeLoginIdentity, value: unknown) => { const s = str(value); if (s) identity[key] = s; };
 	put("accountUuid", a.accountUuid);
@@ -595,7 +628,8 @@ export function readIdentityFile(file: string): ClaudeLoginIdentity | null {
 	// type without its `claude_` prefix. `billingType` ("stripe_subscription") is how it is paid, not a plan.
 	put("plan", a.subscriptionType ?? (typeof a.organizationType === "string" ? a.organizationType.replace(/^claude_/, "") : undefined));
 	put("rateLimitTier", a.organizationRateLimitTier ?? a.userRateLimitTier ?? a.rateLimitTier);
-	return Object.keys(identity).length ? identity : null;
+	const seatTier = str(a.userRateLimitTier);
+	return { identity: Object.keys(identity).length ? identity : null, ...(seatTier ? { seatTier } : {}) };
 }
 /** `claude auth status --json` for a directory: the fallback identity (no account uuid there). */
 export function readIdentityFromStatus(dir: string, executable?: string, timeoutMs = 10_000): ClaudeLoginIdentity | null {
@@ -624,6 +658,21 @@ export function planLabel(identity: ClaudeLoginIdentity | null | undefined): str
 	if (tier) return `${PLAN_NAMES[tier[1]!]}${tier[2] ? ` ${tier[2]}x` : ""}`;
 	const plan = identity?.plan?.toLowerCase().replace(/^claude_/, "");
 	return plan ? PLAN_NAMES[plan] : undefined;
+}
+/**
+ * Whether a login's plan is known to include Claude's Fable models in its own usage limits, rather than
+ * billing them as usage credits (support.claude.com, article 15424964). Max does, and so does Ultra, the
+ * new name of Max 20x, which Claude Code still stores as `max` with the 20x tier (article 17728952); so
+ * does a premium seat on a Team plan, whose own tier (`seatTier`, readPlanFile) is Max 5x's. The
+ * organization's tier never counts for a Team: its seats can differ. Pro and a standard Team seat don't
+ * include it. False for everything that can't be told: an Enterprise seat (premium ones do, but nothing
+ * known here names them), a Team seat with no tier of its own, an unknown or missing plan, a plan and a tier
+ * that disagree.
+ */
+export function includesFable(identity: ClaudeLoginIdentity | null | undefined, seatTier?: string): boolean {
+	const plan = identity?.plan?.toLowerCase().replace(/^claude_/, "");
+	if (plan === "max") return planLabel(identity)?.startsWith(PLAN_NAMES.max!) === true;
+	return plan === "team" && seatTier?.toLowerCase() === "default_claude_max_5x";
 }
 /**
  * When the login directory `dir`'s credentials were last written: its `.credentials.json`'s mtime;

@@ -233,7 +233,7 @@
       "src/lib/session-row.snapshot.json",
       "server/session-prompt.ts",
       "src/components/ArchiveCleanup.tsx",
-      "src/components/ChatStorageSetting.tsx",
+      "src/components/GeneralSettings.tsx",
       "src/lib/row-card.ts",
       "src/components/ChatView.tsx",
       "src/lib/drag-archive.ts",
@@ -329,7 +329,7 @@
       "src/app.css",
       "server/session-titles.ts",
       "src/components/SessionView.tsx",
-      "src/components/SessionTitleSettings.tsx",
+      "src/components/SummariesSettings.tsx",
       "server/overseer-tools.ts",
       "server/overseer-tools.test.ts",
       "server/fixed-names.test.ts",
@@ -556,13 +556,28 @@
       "src/lib/profiles.ts",
       "src/lib/row-card-scope.ts",
       "public/icons/check-double.svg",
-      "src/components/ui.tsx"
+      "src/components/ui.tsx",
+      "src/components/ShownLabels.tsx"
     ],
     "agreed": {
       "by": "user",
-      "at": "2026-12-09T22:27Z",
-      "source": "pi-session:17079675-6626-415d-9bcf-cded1c5cca5d#c7258f36"
-    }
+      "at": "2026-12-18T12:46Z",
+      "source": "pi-session:01a284b5-1bdc-7612-ad75-7ad65fc5b09d#2ae280f9"
+    },
+    "decisions": [
+      {
+        "id": "dec_7058d06e-76b8-45c8-b526-6b0fef30f761",
+        "ask": "Should the extra row line appear only in the sessions pane, or in every list that shows session rows?",
+        "at": "2026-12-18T10:36:14.416Z",
+        "recordedBy": "agent",
+        "basis": "stated",
+        "recordedByModel": "claude-opus-5-5",
+        "recommendation": "Sessions pane only",
+        "rationale": "It answers the stated need, telling sessions apart in the session list, and the other lists can follow once this one is proven.",
+        "chosenOption": "Every list of session rows",
+        "statement": "Every list of session rows"
+      }
+    ]
   },
   "§app.session-list/drop-overlay": {
     "kind": "behavior",
@@ -599,6 +614,28 @@
       "at": "2026-12-11T17:35Z",
       "source": "pi-session:65569cf4-13c3-4d90-844d-a2c31be62e09#f4cdd5f5"
     }
+  },
+  "§app.session-list/extension-filter": {
+    "kind": "behavior",
+    "authority": "accepted",
+    "evidence": "verified",
+    "requires": [
+      "§app.extensions/list-top-filter",
+      "§app.session-list/needs-you",
+      "§app.session-list/search",
+      "§app.session-list/spine"
+    ],
+    "code": [
+      "src/components/Sidebar.tsx",
+      "src/components/ListTop.tsx",
+      "src/lib/list-top-words.ts",
+      "src/lib/list-top-words.test.ts",
+      "src/lib/list-top-filter.ts",
+      "src/lib/archived-rows.ts",
+      "src/lib/list-top-filter.test.ts",
+      "src/lib/list-top-page.ts",
+      "server/list-top-browser.integration.test.ts"
+    ]
   },
   "§app.session-list/first-listing": {
     "kind": "behavior",
@@ -993,13 +1030,28 @@
       "§app.session-list/recent",
       "§app.session-list/groups",
       "§app.session-list/spine",
-      "§app.project-runtime/review"
+      "§app.project-runtime/review",
+      "§app.session-list/extension-filter"
     ],
     "agreed": {
       "by": "user",
-      "at": "2026-12-09T19:37Z",
-      "source": "pi-session:17079675-6626-415d-9bcf-cded1c5cca5d#675dba38"
-    }
+      "at": "2026-12-16T10:51Z",
+      "source": "pi-session:01a27ac0-915c-71aa-b6fb-dd30cf24a4cf#91cff40d"
+    },
+    "decisions": [
+      {
+        "id": "dec_a6c9c5ec-3520-4644-82bd-7383daa62ca6",
+        "ask": "When a filter is on, which waiting sessions should Needs you list?",
+        "chosenOption": "Follow the filter, and say how many are left out",
+        "recommendation": "Follow the filter, and say how many are left out",
+        "rationale": "It is one simple rule for every extension, and nothing that is waiting disappears without a word.",
+        "basis": "accepted-recommendation",
+        "recordedBy": "agent",
+        "at": "2026-12-16T10:32:38.517Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Follow the filter, and say how many are left out"
+      }
+    ]
   },
   "§app.session-list/needs-you-dismiss": {
     "kind": "behavior",
@@ -1337,7 +1389,8 @@
       "src/lib/text-entry.ts",
       "src/lib/text-entry.test.ts",
       "src/lib/list-scroll-hold.ts",
-      "server/sidebar-scroll.integration.test.ts"
+      "server/sidebar-scroll.integration.test.ts",
+      "src/lib/format.ts"
     ],
     "agreed": {
       "by": "naomarik",

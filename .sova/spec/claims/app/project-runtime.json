@@ -124,8 +124,8 @@
     ],
     "agreed": {
       "by": "user",
-      "at": "2026-12-13T10:50Z",
-      "source": "pi-session:e975831f-7b6d-4146-ad54-be68cd249a45#faa49af2"
+      "at": "2026-12-21T22:23Z",
+      "source": "pi-session:978bf4b7-787c-4189-ba10-d9dde027d37f#72d2a84a"
     }
   },
   "§app.project-runtime/playbook": {
@@ -195,7 +195,7 @@
       "src/components/PlaybookReview.tsx",
       "src/components/ProjectPage.tsx",
       "src/components/Sidebar.tsx",
-      "src/components/PushSettings.tsx",
+      "src/components/NotificationsSettings.tsx",
       "src/lib/needs-you.ts",
       "shared/playbook-review.ts",
       "shared/playbook-review.test.ts",
@@ -203,7 +203,6 @@
       "server/attention.test.ts",
       "server/push.test.ts",
       "src/app.css",
-      "src/lib/push-draft.test.ts",
       "src/lib/project-software.ts",
       "src/lib/project-software.test.ts",
       "src/components/NeedsYouRow.tsx",
@@ -260,6 +259,7 @@
       "server/project-services/deploy-recipe.ts",
       "server/project-services/deploy-recipe.test.ts",
       "server/projects/release-proposal.ts",
+      "src/components/ReleaseSetupSteps.tsx",
       "src/components/ReleasesTab.tsx",
       "server/project-services/observe.ts",
       "src/components/ProjectServicesTab.tsx"

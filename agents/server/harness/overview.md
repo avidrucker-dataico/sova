@@ -141,15 +141,26 @@ found so far (pi 1.5.2).
 - Provider sign-in: `ModelRuntime.login(provider, "oauth", AuthInteraction)` / `logout(provider)` store and
   remove in `<authPath>` under pi's lockfile lock. Settings → Accounts' OpenAI sign-in runs them on a
   throwaway runtime (`server/harness/pi/sign-in.ts`, the contract's `ProviderSignIn` in
-  `shared/harness-core.ts`, quirk P37) and answers pi's prompts itself. Another runtime's `getAvailable()`
-  re-reads the store, so `/api/models` sees the change at once; its `hasConfiguredAuth` snapshot only after
-  that call, which `server/openai-login.ts`'s caller makes after each change.
+  `shared/harness-core.ts`, quirk P37) and answers pi's prompts itself. Another runtime's whole `getAvailable()`
+  (no provider named) re-reads the store, so `/api/models` sees the change at once; its `hasConfiguredAuth`
+  snapshot only after that call, which `server/openai-login.ts`'s caller makes after each change. In pi a whole
+  read that another refresh overtakes (a refresh of one provider, pi's own sign-in or sign-out, a second whole
+  read) answers the list from before and leaves that snapshot old. `installFireworks` guards every whole read on the
+  shared runtime (quirk P58): it runs them one at a time with its own refreshes, and runs one again when pi's
+  pass count shows another refresh voided it, up to 4 passes.
 - Provider API keys: `ModelRuntime.login(provider, "api_key", …)` answered with the key at its one `secret`
   prompt, and `logout(provider)`, store and remove `{ type: "api_key", key }` the same way. Settings → Accounts'
   keys run them on a throwaway runtime over the agent dir's `models.json` too, so ollama-cloud is known
   (`piProviderKeys` in `server/harness/pi/sign-in.ts`, the contract's `ProviderKeyStore`, quirk P38); pi
   exports no `AuthStorage`, and `setRuntimeApiKey` stores nothing. `server/provider-keys.ts` checks a key
   before it calls them and refreshes the shared runtime after.
+- Fireworks is Sova's own native provider over pi's built-in one, in every process that builds the shared runtime
+  (server, chats, pi workers): `installFireworks` (`server/harness/pi/fireworks.ts`, quirk P55). It lists only the
+  models the server's last check found this process's key can call (`server/fireworks/`, saved in
+  `<state root>/fireworks-models.json` under the key's fingerprint), and picks one of two constant addresses at each
+  request from the key that request carries. Never register `fireworks` through `registerProvider`: it replaces this
+  one, fixes addresses and drops the user's `models.json` entries. The provider-limits and model-levels extensions do
+  just that for the providers they cover, so Sova's provider answers those two calls itself (quirk P57).
 - The user's own `!` commands (shell mode, §chat.shell-mode/running) are `HarnessSession.shell` (`run`, any
   number at once, each with its own stop signal and output limit), pi's in `server/harness/pi/shell.ts` (quirk
   P40; `ownStop` aborts that run's own controller in pi's `_bashAbortControllers`): `executeBash` emits no `user_bash`, so the adapter

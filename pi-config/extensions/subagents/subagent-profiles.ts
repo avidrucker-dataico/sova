@@ -31,6 +31,7 @@ import {
 	type DelegateSettings,
 	type WorkerChoice,
 } from "../mode/delegate.ts";
+import { defaultAgentDir } from "../claude-code/accounts.ts";
 import { claudeName, latestClaude } from "../claude-code/catalog.ts";
 import { writeJsonStore } from "../state-file/state-file.ts";
 import { parseAlignOverride, type AlignOverride } from "../mode/align-settings.ts";
@@ -280,6 +281,30 @@ export function readSubagentProfiles(agentDir: string): ProfilesState {
 	return parsed.ok ? { state: "ok", file, value: parsed.value } : { state: "malformed", file, errors: parsed.errors };
 }
 
+/** Settings → Profiles' read point answer for the helper library: its profiles in force, what is stored and why. */
+export interface SubagentProfilesInForce {
+	"profiles.helpers": {
+		value: SubagentProfile[];
+		why: "stored" | "default" | "inherited";
+		stored: SubagentProfile[] | undefined;
+		from?: string;
+	};
+}
+
+/**
+ * The one read point of Settings → Profiles' helper library (rule R3): profiles.helpers in force from
+ * <agent dir>/subagent-profiles.json, read afresh at every call through readSubagentProfiles. A valid version 1 file is
+ * stored (an empty library included); a missing file is the empty library (default []); a file that is there and can't
+ * be read or parsed is the older helper files as one profile (inherited, from "the older helper files"), the same
+ * fallback resolveSubagents takes. pi-config stays self-contained (built-ins and its own siblings only).
+ */
+export function subagentProfilesInForce(agentDir: string = defaultAgentDir()): SubagentProfilesInForce {
+	const state = readSubagentProfiles(agentDir);
+	if (state.state === "ok") return { "profiles.helpers": { value: state.value.profiles, why: "stored", stored: state.value.profiles } };
+	if (state.state === "absent") return { "profiles.helpers": { value: [], why: "default", stored: undefined } };
+	return { "profiles.helpers": { value: [legacyProfile(agentDir)], why: "inherited", stored: undefined, from: "the older helper files" } };
+}
+
 /** Strict validation of the default file (or its raw text). */
 export function parseProfilesDefault(input: unknown): DefaultParse {
 	let json = input;
@@ -502,15 +527,17 @@ export function legacyResolved(agentDir: string, note?: string): ResolvedSubagen
 
 /**
  * The helper profile an id names for a reader: the library's own (named as screens show it), else a
- * built-in one, or the profile of the user's that takes its place. Undefined: none here.
+ * built-in one, or the profile of the user's that takes its place. Undefined: none here. `accounts`: what the
+ * accounts connected here say, which a built-in one's planner follows (read from this process's agent dir when
+ * left out); a profile of the user's never does.
  */
-export function helperProfileOf(id: string, profiles: readonly SubagentProfile[]): SubagentProfile | undefined {
+export function helperProfileOf(id: string, profiles: readonly SubagentProfile[], accounts?: ConnectedAccounts): SubagentProfile | undefined {
 	const own = profiles.find((p) => p.id === id) ?? (isBuiltinProfileId(id) ? shadowOf(id, profiles) : undefined);
 	if (own) {
 		const name = displayNameOf(own, profiles);
 		return name === own.name ? own : { ...own, name };
 	}
-	return isBuiltinProfileId(id) ? builtinHelpers(id) : undefined;
+	return isBuiltinProfileId(id) ? builtinHelpers(id, accounts ?? readConnectedAccounts(defaultAgentDir())) : undefined;
 }
 
 /**
@@ -561,13 +588,13 @@ export function resolveSubagents(
 	const profiles = state.state === "ok" ? state.value.profiles : [];
 	let note: string | undefined;
 	if (pick !== undefined && pick !== OFF_PROFILE_ID) {
-		const picked = helperProfileOf(pick, profiles);
+		const picked = helperProfileOf(pick, profiles, readConnectedAccounts(agentDir));
 		if (picked) return fromProfile(file, picked, "pick");
 		note = `this chat's subagent profile "${pick}" no longer exists; using the default`;
 	}
 	const d = profilesDefaultOf(state, def, fallback);
 	if (d.note) note = note ? `${note} (${d.note})` : d.note;
-	const chosen = d.id === null ? undefined : helperProfileOf(d.id, profiles);
+	const chosen = d.id === null ? undefined : helperProfileOf(d.id, profiles, readConnectedAccounts(agentDir));
 	return chosen ? fromProfile(file, chosen, "default", note) : noHelpers(file, "default", note);
 }
 
@@ -585,7 +612,7 @@ export function profilesDefaultOf(
 	if (def.state === "ok") {
 		const id = def.value.default;
 		if (id === OFF_PROFILE_ID) return { id: fallback };
-		if (state.state !== "malformed" && helperProfileOf(id, profiles)) return { id };
+		if (state.state !== "malformed" && (isBuiltinProfileId(id) || profiles.some((p) => p.id === id))) return { id };
 		return { id: fallback, note: `the default "${id}" names no profile in the library; using ${instead}` };
 	}
 	if (def.state === "malformed") return { id: fallback, note: `the default file ${def.file} is malformed (${def.errors.join("; ")}); using ${instead}` };
@@ -619,7 +646,7 @@ export function profilesReader(agentDir: string): () => { profiles: ProfilesStat
 
 // ── Footprints ───────────────────────────────────────────────────────────────
 
-/** A model's shortest readable form: a Claude model's catalog name (`opus[1m]` → Opus 5.5), else the id: `zai/glm-5.3` → glm-5.3. */
+/** A model's shortest readable form: a Claude model's catalog name (`opus[1m]` → Opus 5.6), else the id: `zai/glm-5.3` → glm-5.3. */
 export function shortModel(model: string): string {
 	const name = claudeName(model);
 	if (name) return name;

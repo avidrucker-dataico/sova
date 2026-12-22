@@ -259,7 +259,9 @@ host's sender secret never leaves it. The peer's own routes and refusals apply.
   it by the same rule as a local Overseer start: its mode and Models part, never its tool changes or
   grants unless the profile is capability-neutral, or marked and approved. When the default can't be
   applied the start still succeeds and the result says why ("Not fully on this computer's default
-  profile: {why}.", or "Not fully on {computer}'s default profile: {why}.").
+  profile: {why}.", or "Not fully on {computer}'s default profile: {why}."). Where what can't be used
+  is the default's model, its mode and add-on modes still hold (§chat.profiles/default), but for any
+  the call names.
   `profile` with `subagent_profile` is refused before
   anything ("Give profile or subagent_profile, not both: a profile brings its own helpers.").
   `sova_set_session` takes `profile` too, and switches only that chat's Models part, all at once
@@ -1667,7 +1669,7 @@ own transcript.
 A server-side digest, built with no model call from live records, summaries, held-chat state, the
 seen store and — when attention signals are on — the signals store (§app.decisions/attention-signals),
 which it reads and never fills. It is memoised for about 3 seconds and never includes the Overseer
-itself. The session feed builds it from each comparison's own list and pushes it when it changed
+itself; a save of Decisions drops the memo, so the next read follows the attention switch at once. The session feed builds it from each comparison's own list and pushes it when it changed
 (§app.decisions/push), so its rows read no list of their own, and the next request within those
 3 seconds gets the same value. Any other read (a request, the Overseer's background loop) takes the
 feed's last list while nothing has changed since it was built, and builds a list only otherwise.
@@ -2436,7 +2438,7 @@ for that idea that plans with the user and edits nothing.
 
 - **Launch** (`sova_idea explore`) only in a user turn, at most `explorePerTurn` per turn (default 2,
   §app.overseer/caps). Backend, model and effort come from Settings → Overseer → Advanced → Idea explorer
-  (default Claude Code, `claude-opus-5-5` (Opus 5.5), effort medium). The explorer is seeded with the idea's text and
+  (default Claude Code, `claude-opus-5-6` (Opus 5.6), effort medium). The explorer is seeded with the idea's text and
   its scope (linked ideas), and has read-only tools and a prompt that forbids changing files. Its
   worker id and the Overseer conversation are recorded on the idea, and the status becomes
   `exploring`. An idea whose explorer is live refuses a second launch, and a done or dropped idea

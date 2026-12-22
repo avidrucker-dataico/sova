@@ -34,16 +34,17 @@ import type { ClaudeLoginIdentity as WireIdentity } from "../shared/protocol";
 import type { ClaudeAccountsInfo, ClaudeLoginFlowState, ClaudeLoginRow } from "../shared/protocol";
 import { ownClaudeLoginUnreadable } from "./auth-status";
 import { deleteKeychainItem, type KeychainOptions } from "../pi-config/extensions/claude-code/keychain.ts";
-import { readPeers } from "./mesh/peers";
+import { meshInForce, peersFileIn, readPeers, type PeerEntry } from "./mesh/peers";
 import { poolAgent } from "./claude-pool";
 import type { PoolAgent } from "./claude-pool/agent";
 import { deleteLoginFiles } from "./claude-pool/creds";
 import { clearLoginAssignments, loginUsedBy } from "./claude-login-store";
+import { CLAUDE_INSTALL_COMMAND, CLAUDE_MISSING } from "../shared/account-setup";
 import { LOGIN_NAME_RULE } from "../shared/account-limits";
 import { problemOf } from "../shared/form-rules";
 import { dropLoginReservation, listedGroup, registerLoginReservationRoutes, reservedForOf, reservationsUnreadable, setLoginReservation } from "./login-reservations";
 import { readReservations } from "../pi-config/extensions/claude-code/login-reservations.ts";
-import { readHandedOver } from "./claude-handover";
+import { handedOverRows } from "./claude-handover";
 
 // Settings → Accounts (§app.claude-logins): this host's Claude logins, their order, and adding
 // one by driving Claude Code's own `claude auth login` for a new directory, with no terminal.
@@ -145,8 +146,9 @@ export class ClaudeAccountsService {
 
   private deviceLabel(device: string): string {
     if (device === LOCAL_DEVICE_ID) return "This device";
-    const peers = readPeers(join(this.agentDir, "sova", "peers.json"));
-    return peers.ok && peers.config.self.id === device ? peers.config.self.label : device;
+    const file = peersFileIn(join(this.agentDir, "sova"));
+    const peers = readPeers(file);
+    return peers.ok && peers.config.self.id === device ? (meshInForce(file)["mesh.host-name"].value ?? device) : device;
   }
 
   private row(id: string, accounts: ClaudeAccountsFile): ClaudeLoginRow {
@@ -406,6 +408,14 @@ export class ClaudeAccountsService {
       const known = isLoginId(target) && (!!this.pool()?.doc().logins[target] || readAccounts(this.agentDir).value.logins.some((l) => l.id === target));
       if (!known) return { status: 404, body: { error: "No such login" } };
     }
+    // No Claude program: said before anything is made, with what to do about it (Settings shows the command too).
+    if (!this.executableOption) {
+      try {
+        claudeExecutable();
+      } catch {
+        return { status: 409, body: { error: `${CLAUDE_MISSING} Run this in a terminal, then try again: ${CLAUDE_INSTALL_COMMAND}` } };
+      }
+    }
     const inPlace = typeof target === "string" && (this.keychain.platform ?? process.platform) === "darwin";
     const id = inPlace ? target : newLoginId();
     let dir: string;
@@ -585,11 +595,12 @@ async function json(c: { req: { json(): Promise<unknown> } }): Promise<unknown> 
   }
 }
 
-export function registerClaudeAccountRoutes(app: Hono, service = new ClaudeAccountsService()): ClaudeAccountsService {
+/** `peers`: the computers linked here now, so a login moved to one no longer linked says so. */
+export function registerClaudeAccountRoutes(app: Hono, service = new ClaudeAccountsService(), peers: () => PeerEntry[] = () => []): ClaudeAccountsService {
   const send = (c: any, r: ServiceResult) => c.json(r.body, r.status, { "Cache-Control": "no-store" });
   // macOS only: Claude Code's own login in neither its file nor a readable keychain (§app.claude-logins/macos-keychain).
   app.get("/api/claude/accounts", async (c) => {
-    const handed = Object.values(readHandedOver());
+    const handed = handedOverRows(peers());
     // Logins moved to a linked Sova (§app.claude-logins/move-to-linked); a warning while the reservations can't be read.
     const info = { ...service.info(), ...(handed.length ? { handedOver: handed } : {}), ...(reservationsUnreadable(service.agentDirPath) ? { reservationsUnreadable: true as const } : {}) };
     return c.json(await ownClaudeLoginUnreadable() ? { ...info, claudeOwnLoginUnreadable: true as const } : info, 200, { "Cache-Control": "no-store" });

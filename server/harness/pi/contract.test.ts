@@ -1615,6 +1615,137 @@ describe("pi contract", () => {
     assert.ok(other.retries >= 1 && other.compaction, `any other provider keeps both: ${JSON.stringify(other)}`);
   });
 
+  test("P55 native-provider-over-builtin: a native provider registered over a built-in one replaces its list, hears each request's resolved key, and has models.json laid over it, whose entries take a missing api and address from its list and are all dropped when it is empty", async () => {
+    const at = join(dir, "p55");
+    mkdirSync(at, { recursive: true });
+    writeFileSync(join(at, "auth.json"), JSON.stringify({ fireworks: { type: "api_key", key: "key-1" } }));
+    const own = Symbol("own");
+    /** A runtime whose fireworks provider lists `list(pi's own)`, with `entries` in models.json. */
+    const over = async (entries: object[], list: (pi: any[]) => any[]) => {
+      writeFileSync(join(at, "models.json"), entries.length ? JSON.stringify({ providers: { fireworks: { models: entries } } }) : "{}");
+      const runtime = await ModelRuntime.create({ authPath: join(at, "auth.json"), modelsPath: join(at, "models.json") });
+      const base = runtime.getProvider("fireworks") as any;
+      const heard: [string, string, boolean][] = [];
+      const listed = () => list(base.getModels());
+      const kept = (models: any[]) => models.filter((m) => m[own] !== "hidden");
+      runtime.registerNativeProvider({ ...base, getModels: listed, getAllModels: listed, filterModels: kept, filterAllModels: kept, streamSimple: (model: any, _c: unknown, options: any) => (heard.push([model.id, options.apiKey, own in model]), (() => { throw new Error("heard"); })()) });
+      const snapshot = runtime.getAvailableSnapshot().filter((m) => m.provider === "fireworks").length;
+      await runtime.refresh({ allowNetwork: false, providers: ["fireworks"] });
+      return { runtime, heard, snapshot, available: (await runtime.getAvailable("fireworks")) as any[] };
+    };
+    assert.deepEqual((await over([], () => [])).available, [], "an empty list offers nothing");
+
+    const first = (pi: any[]) => [{ ...pi.find((m) => m.api === "openai-completions"), id: "a", [own]: "shown" }, { ...pi[0], id: "b", [own]: "hidden" }];
+    const two = await over([], first);
+    assert.deepEqual(two.available.map((m) => m.id), ["a"]);
+    assert.equal(two.snapshot, 2, "fixed?: the snapshot is filtered from the registration on; a hidden model could stay listed");
+    assert.ok(two.runtime.getModel("fireworks", "b"), "a filtered model still resolves");
+    const ask = () => two.runtime.completeSimple(two.runtime.getModel("fireworks", "a")!, { messages: [] } as never);
+    await ask();
+    writeFileSync(join(at, "auth.json"), JSON.stringify({ fireworks: { type: "api_key", key: "key-two" } }));
+    await ask();
+    assert.deepEqual(two.heard, [["a", "key-1", true], ["a", "key-two", true]]);
+
+    // A provider that says it is set up with no key to give: the request still reaches it, carrying none.
+    writeFileSync(join(at, "auth.json"), "{}");
+    const unkeyed = await ModelRuntime.create({ authPath: join(at, "auth.json"), modelsPath: join(at, "models.json") });
+    const builtin = unkeyed.getProvider("fireworks") as any;
+    const keys: unknown[] = [];
+    unkeyed.registerNativeProvider({ ...builtin, auth: { apiKey: { name: "none", check: async () => ({ type: "api_key", source: "none" }), resolve: async () => ({ auth: {}, source: "none" }) } }, streamSimple: (_m: any, _c: unknown, options: any) => (keys.push(options.apiKey), (() => { throw new Error("heard"); })()) });
+    await unkeyed.refresh({ allowNetwork: false, providers: ["fireworks"] });
+    assert.ok(unkeyed.hasConfiguredAuth("fireworks"), "so pi sends the message on, and restores a chat's model");
+    await unkeyed.completeSimple(unkeyed.getModels("fireworks")[0]!, { messages: [] } as never);
+    assert.deepEqual(keys, [undefined]);
+    writeFileSync(join(at, "auth.json"), JSON.stringify({ fireworks: { type: "api_key", key: "key-1" } }));
+
+    const entries = [{ id: "bare" }, { id: "a", name: "Mine" }];
+    const laid = await over(entries, first);
+    const a = laid.available.find((m) => m.id === "a"), bare = laid.available.find((m) => m.id === "bare");
+    assert.deepEqual([a.name, own in a, bare.api, bare.baseUrl], ["Mine", false, "openai-completions", a.baseUrl], "an entry wins on its id, and inherits from the list");
+    const dropped = await over(entries, () => []);
+    assert.deepEqual(dropped.available, [], "fixed?: models.json entries survive an empty list; the stand-ins may go");
+    assert.match(dropped.runtime.getError() ?? "", /no "api" specified/);
+  });
+
+  test("P56 available-list-wrap: getAvailableSnapshot keeps an earlier key's models after the key in auth.json changed, ModelRegistry.getAvailable looks that method up on its runtime at each call, and an own property put in its place answers both", async () => {
+    const at = join(dir, "p56");
+    mkdirSync(at, { recursive: true });
+    const save = (auth: object) => writeFileSync(join(at, "auth.json"), JSON.stringify(auth));
+    save({ fireworks: { type: "api_key", key: "key-1" } });
+    const runtime = await ModelRuntime.create({ authPath: join(at, "auth.json"), modelsPath: join(at, "models.json") });
+    const registry = new ModelRegistry(runtime);
+    const listed = (l: readonly { provider: string }[]) => l.some((m) => m.provider === "fireworks");
+    assert.ok(listed(registry.getAvailable()));
+    save({});
+    assert.ok(listed(runtime.getAvailableSnapshot()), "fixed?: pi's list follows auth.json by itself; the wrap may go");
+    const snapshot = runtime.getAvailableSnapshot.bind(runtime);
+    runtime.getAvailableSnapshot = () => snapshot().filter((m) => m.provider !== "fireworks");
+    assert.ok(!listed(registry.getAvailable()), "the registry made before asks the runtime anew");
+  });
+
+  test("P57 provider-registration-wrap: registering a stream alone under a native provider's id drops that provider and brings the built-in list back, and an extension's registerProvider and its registry's getRegisteredProviderConfig look both methods up on the runtime at each call, so own properties put in their place answer both", async () => {
+    const at = join(dir, "p57");
+    mkdirSync(at, { recursive: true });
+    const gated = { api: "openai-completions", streamSimple: () => { throw new Error("not called"); } };
+    let api: any, ctx: any;
+    const { session, runtime } = await quirkSession({ extensions: [(pi: any) => ((api = pi), pi.on("session_start", (_e: unknown, c: any) => void (ctx = c)))] });
+    try {
+      await session.bindExtensions({});
+      const native = { ...(runtime.getProvider("fireworks") as any), getModels: () => [], getAllModels: () => [] };
+      runtime.registerNativeProvider(native);
+      assert.equal(runtime.getRegisteredNativeProvider("fireworks"), native);
+      assert.equal(ctx.modelRegistry.getRegisteredProviderConfig("fireworks"), undefined, "a native provider has no config to wrap");
+
+      const taken: unknown[] = [];
+      const [register, registered] = [runtime.registerProvider.bind(runtime), runtime.getRegisteredProviderConfig.bind(runtime)];
+      runtime.registerProvider = (id: string, config: any) => (id === "fireworks" ? void taken.push(config) : register(id, config));
+      runtime.getRegisteredProviderConfig = (id: string) => (id === "fireworks" ? (gated as never) : registered(id));
+      api.registerProvider("fireworks", gated);
+      assert.deepEqual([taken.length, ctx.modelRegistry.getRegisteredProviderConfig("fireworks")], [1, gated]);
+      assert.equal(runtime.getRegisteredNativeProvider("fireworks"), native, "kept, as pi never heard of it");
+
+      Object.assign(runtime, { registerProvider: register, getRegisteredProviderConfig: registered });
+      api.registerProvider("fireworks", gated);
+      assert.equal(runtime.getRegisteredNativeProvider("fireworks"), undefined, "fixed?: pi keeps a native provider under a stream registered for it; the wraps may go");
+      assert.ok(runtime.getModels("fireworks").length > 0, "pi's built-in models are back");
+    } finally {
+      session.dispose();
+    }
+  });
+
+  test("P58 whole-read-overtaken: a whole getAvailable() that a refresh of one provider overtakes answers the list from before, a sign-in saved before the read began left out", async () => {
+    const at = join(dir, "p58");
+    mkdirSync(at, { recursive: true });
+    const save = (auth: object) => writeFileSync(join(at, "auth.json"), JSON.stringify(auth));
+    save({});
+    const runtime = await ModelRuntime.create({ authPath: join(at, "auth.json"), modelsPath: join(at, "models.json") });
+    // Held midway, so the refresh lands inside the whole pass every time.
+    const inner = (runtime as any).models;
+    const pass = inner.getAvailable.bind(inner);
+    let open = (): void => undefined;
+    inner.getAvailable = async (p?: string, o?: object) => {
+      if (p === undefined) await new Promise<void>((r) => (open = r));
+      return pass(p, o);
+    };
+    const signedIn = (l: readonly { provider: string }[]) => l.some((m) => m.provider === "deepseek");
+    save({ deepseek: { type: "api_key", key: "k" } });
+    const read = runtime.getAvailable();
+    await runtime.refresh({ allowNetwork: false, providers: ["fireworks"] });
+    open();
+    assert.ok(!signedIn(await read), "fixed?: a whole read another refresh overtakes answers its own pass; installFireworks' queue and its passes run again may go");
+    // What installFireworks reads to tell a voided pass: pi's pass count, a field TypeScript marks private.
+    const count = () => (runtime as any).availabilityRefreshSeq as unknown;
+    assert.equal(typeof count(), "number", "pi counts its passes in availabilityRefreshSeq");
+    const before = count() as number;
+    const again = runtime.getAvailable();
+    assert.equal(count(), before + 1, "a whole read bumps the count by one as it starts, before its first wait");
+    open();
+    assert.ok(signedIn(await again), "a whole read nothing overtakes has the sign-in");
+    assert.equal(count(), before + 1, "and nothing else moved it");
+    await runtime.refresh({ allowNetwork: false, providers: ["fireworks"] });
+    assert.notEqual(count(), before + 1, "a refresh of one provider moves the count");
+  });
+
   test("P49 session-id-in-file-name: create, an id minted in memory, and forkFrom name the file <timestamp>_<id>.jsonl in the folder given, the id being the header's, and touch no other folder", () => {
     const home = join(dir, "p49-home", "sessions");
     const id = SessionManager.inMemory(dir).getSessionId();
@@ -2147,6 +2278,34 @@ describe("pi contract", () => {
     assert.deepEqual(pi.agent.readStoredCredential("openrouter", authPath), { type: "api_key", key: "!false" }, "read as stored: the command isn't run");
     await runtime.logout("zai").catch((e: unknown) => { if (!(e instanceof pi.agent.CredentialSynchronizationError)) throw e; });
     assert.deepEqual(Object.keys(file()).sort(), ["deepseek", "ollama-cloud", "openrouter"], "logout removes only its entry");
+  });
+
+  test("P59 auth-json-shape: pi's AuthStorage writes an api_key and an oauth entry into a JSON object keyed by provider id, and Sova's owner reads the api-keys map and the sign-in's facts from it, skipping the oauth entry for the key map", async () => {
+    const authPath = join(dir, "p58-auth.json");
+    const { AuthStorage } = await import(pathToFileURL(join(pi.dir, "dist", "core", "auth-storage.js")).href);
+    const storage = AuthStorage.create(authPath);
+    const profile = Buffer.from(JSON.stringify({ "https://api.openai.com/profile": { email: "p58@example.com" } })).toString("base64url");
+    await storage.modify("deepseek", async () => ({ type: "api_key", key: "p58-literal-key" }));
+    await storage.modify("openai-codex", async () => ({ type: "oauth", access: `p58.${profile}.sig`, refresh: "p58-refresh", expires: 1_234_567_890, accountId: "p58-acct" }));
+    const doc = JSON.parse(readFileSync(authPath, "utf8")) as Record<string, unknown>;
+    assert.deepEqual(Object.keys(doc).sort(), ["deepseek", "openai-codex"], "one JSON object keyed by provider id");
+    assert.deepEqual(doc.deepseek, { type: "api_key", key: "p58-literal-key" }, "an api_key entry's shape");
+    assert.equal((doc["openai-codex"] as { type?: unknown }).type, "oauth", "an oauth entry's shape");
+    const { apiKeyInForce, authInForce, piAuthFacts } = await import("./sign-in.ts");
+    const keys = authInForce(authPath)["accounts.api-keys"];
+    assert.equal(keys.why, "stored");
+    assert.deepEqual(keys.stored, { deepseek: "p58-literal-key" }, "the owner's map holds api_key entries only; an oauth sign-in is not an API key");
+    assert.equal(apiKeyInForce("openai-codex", { file: authPath, env: {} })["accounts.api-keys"].why, "default", "an oauth entry is no API key for its provider either");
+    const facts = piAuthFacts(authPath);
+    assert.equal(facts?.openai?.email, "p58@example.com");
+    assert.equal(facts?.openai?.expiresAt, 1_234_567_890);
+    assert.deepEqual(facts?.apiKeys, ["deepseek"]);
+    // A leading byte-order mark: pi strips it before parsing, and so does Sova's owner.
+    writeFileSync(authPath, `\uFEFF${readFileSync(authPath, "utf8")}`);
+    assert.deepEqual(pi.agent.readStoredCredential("deepseek", authPath), { type: "api_key", key: "p58-literal-key" }, "pi reads a file that starts with a byte-order mark");
+    assert.deepEqual(authInForce(authPath)["accounts.api-keys"].stored, { deepseek: "p58-literal-key" }, "Sova's owner strips a byte-order mark as pi does");
+    assert.equal(piAuthFacts(authPath)?.openai?.email, "p58@example.com", "the sign-in's facts read the same with a byte-order mark");
+    assert.equal(apiKeyInForce("deepseek", { file: authPath, env: {} })["accounts.api-keys"].why, "stored", "the key map reads the same with a byte-order mark");
   });
 
   test("T1 scripted-model: the members the test double replaces exist, and it runs a turn", async () => {

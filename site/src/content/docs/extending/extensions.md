@@ -68,6 +68,13 @@ folder of its own and a key of its own; Sova's token isn't given to it. A progra
 started again, at most 5 times in a minute, then it stays Stopped until you press **Start**.
 **View Log** shows its last lines.
 
+Sova notes what it started the program with: its folder and command, and the port, address, key,
+data folder and Chats folder it handed it. When one of those changes (a new folder or command in a
+named list, a new address for Sova, a moved Chats folder), Sova stops the program and starts it again,
+counting toward the 5 starts a minute. Files replaced inside the same folder restart nothing: the row
+reads **Changed**, or, in a named list, **Restart Program** picks them up. If the new command can't be
+found, the old program still stops, and the row reads **Stopped** with the reason.
+
 The program keeps running when Sova restarts or stops. One that stopped at a crash or a reboot comes
 back when Sova starts, not by itself at login.
 
@@ -77,6 +84,39 @@ An extension can hear what happens, show things, ask you with a card and say thi
 under its own name. A message it sends shows **From an extension** with its name, and it can never act
 as you: it can't send your messages, answer your alignment questions, approve anything or turn a
 project mode on.
+
+## At the top of the session list
+
+An extension can put tabs, menus, buttons, a line of status and a small drawing of its own between the
+search field and the session list: a tab per client, say, or Mine and Team. The review names it among
+the places the extension adds to.
+
+A tab or menu can leave sessions out of the list, and Sova always says so. A line under the controls
+says how many are hidden, with **Show All**. Search and Needs you say how many are outside the filter,
+the session you have open stays listed, and a dot shows on the list when it is folded. The Overview and
+the Agents board always show everything. Sova remembers what you chose in this browser.
+
+Two extensions at most show there. If one stops or is turned off, its controls and its filter go and
+every session shows again. The extension's page has **Hide at Top of Session List**, kept in this
+browser. A drawing shows in Chrome and other Chromium browsers only; the rest works everywhere.
+
+## Labels on sessions
+
+An extension can have Sova show up to 4 of the labels it keeps on chats, such as a client or a
+ticket: one muted line on each session row that carries one (the session list, the Agents board, a
+project's Sessions tab), and one line along the bottom of the open session's head (`Project web-shop ·
+Branch fix-rounding`). Sova draws them itself, as plain text that does nothing when pressed; the
+extension only says which labels and where. Hovering a row shows each value with its name and the
+extension it's from, and the details card lists them as facts.
+
+However many extensions do this, a row gets one such line and a head one, at most 4 values on a row
+and 6 in a head. A row that shows labels leaves out Sova's own "No project" and "No branch". A helper
+session with none of its own shows the labels of the session that started it. Sessions from a linked
+computer show them too, but only this computer's extensions choose what shows.
+
+The extension's page has **Hide Labels on Sessions**, kept in this browser. An extension whose answers
+break Sova's rules 3 times in a row is muted until you reload, and its page says so. The review names
+it: "Shows its labels on sessions".
 
 ## A tab in New Session
 

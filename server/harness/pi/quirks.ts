@@ -533,6 +533,8 @@ export const PI_QUIRKS: readonly PiQuirk[] = [
     where: [
       { file: "server/harness/pi/sign-in.ts", symbol: "piProviderKeys" },
       { file: "server/harness/pi/sign-in.ts", symbol: "storedKeyOf" },
+      { file: "server/harness/pi/sign-in.ts", symbol: "authInForce" },
+      { file: "server/harness/pi/sign-in.ts", symbol: "apiKeyInForce" },
     ],
     canary: "P38 api-key-login: the api-key login asks one secret prompt and stores the key under the provider, logout removes only that entry, and the key providers carry an api-key login",
     retireWhen: "pi exports a store-a-key call (AuthStorage or a ModelRuntime method that persists)",
@@ -766,6 +768,69 @@ export const PI_QUIRKS: readonly PiQuirk[] = [
     ],
     canary: "P54 no-retry-no-compaction: pi auto-retries a retryable error after asking getRetrySettings and compacts by getCompactionSettings(model); with both getters answering off for an antigravity-cli session there is one request, no auto_retry_start, and other providers keep both",
     retireWhen: "pi takes retry and compaction settings per provider or per session, or Antigravity chats get a replay-free retry and compaction of their own",
+  },
+  {
+    id: "P55",
+    name: "native-provider-over-builtin",
+    kind: "semantic",
+    relies:
+      "ModelRuntime.registerNativeProvider under a built-in provider's id replaces that provider: its getModels is the whole list (an empty one offers nothing, pi's built-in models don't come back), getAvailable drops what its filterModels drops while getModel still finds it, and each request reaches its streamSimple with the model the session holds and the key resolved for that request in options.apiKey (none, when its auth says it is set up and gives no key). pi lays models.json's entries for the provider over that list, an entry winning on the same id and taking an `api` or `baseUrl` it lacks from the list's model of that id, else from one of its API, else the first openai-completions one; with nothing to take them from, pi drops every entry. An own symbol on a listed model survives that composition, and the list getAvailableSnapshot answers is unfiltered from any registration until pi's next refresh (P56 answers instead). Sova's Fireworks provider is one: only offered models are listed, a chat on another is handed that model itself, each models.json entry gets a stand-in to inherit from, and the address is chosen per request from that request's key.",
+    pi: ["ModelRuntime.registerNativeProvider", "ModelRuntime.getProvider", "ModelRuntime.refresh", "ModelRuntime.getAvailable", "ModelRuntime.getAvailableSnapshot", "Provider.filterModels", "composeModelProvider", "SimpleStreamOptions.apiKey", "ApiKeyAuth.check", "ApiKeyAuth.resolve", "ModelRuntime.hasConfiguredAuth", "stripJsonComments"],
+    where: [
+      { file: "server/harness/pi/fireworks.ts", symbol: "installFireworks" },
+      { file: "server/harness/pi/fireworks.ts", symbol: "plainJson" },
+      { file: OPEN, symbol: "getModelRuntime" },
+    ],
+    canary: "P55 native-provider-over-builtin: a native provider registered over a built-in one replaces its list, hears each request's resolved key, and has models.json laid over it, whose entries take a missing api and address from its list and are all dropped when it is empty",
+    retireWhen: "pi's built-in Fireworks provider lists what the key can call and picks its region's address itself",
+  },
+  {
+    id: "P56",
+    name: "available-list-wrap",
+    kind: "monkey-patch",
+    relies:
+      "pi answers what is available from a list it made at its last refresh: getAvailableSnapshot always, getAvailable when another refresh overtook its own. That list follows neither a key changed in auth.json nor a finished check, and is unfiltered for a moment. installFireworks puts own properties over both methods of the live ModelRuntime that call the original and make its Fireworks part anew from the key and the saved check of that moment, synchronously. It relies on the methods being replaceable on the instance, and on ModelRegistry.getAvailable (an extension's ctx.modelRegistry, so the agents' model list) and pi's choice of a first model calling getAvailableSnapshot on the runtime at each call.",
+    pi: ["ModelRuntime.getAvailable", "ModelRuntime.getAvailableSnapshot", "ModelRuntime.getModels", "ModelRegistry.getAvailable"],
+    where: [{ file: "server/harness/pi/fireworks.ts", symbol: "installFireworks" }],
+    canary: "P56 available-list-wrap: getAvailableSnapshot keeps an earlier key's models after the key in auth.json changed, ModelRegistry.getAvailable looks that method up on its runtime at each call, and an own property put in its place answers both",
+    retireWhen: "pi makes its available list when it is asked for, or tells a process that its credentials changed and lets a provider announce a new list",
+  },
+  {
+    id: "P57",
+    name: "provider-registration-wrap",
+    kind: "monkey-patch",
+    relies:
+      "An extension's registerProvider under a native provider's id deletes that provider, and what is under it (for a built-in id, pi's own list and addresses) comes back, even when the call carries only a stream. Two of Sova's extensions make that call at each session's start and before each turn: provider-limits for every provider with a request limit, and model-levels for a provider whose listed models are all in models.json, which Fireworks is while no checked model is offered. installFireworks puts own properties over two methods of the live ModelRuntime, for the id fireworks alone and only while Sova's provider is the one registered: getRegisteredProviderConfig gives the extension a stream of Sova's to wrap, and registerProvider takes the wrapped one, told by the extension's mark and having no models, without passing it on. It also lets go a list whose every model has model-levels' mark. It relies on the methods being replaceable on the instance, on AgentSession (pi.registerProvider) and ModelRegistry (ctx.modelRegistry) calling them on the runtime at each call, and on the extension wrapping a registered stream whose api is the one registered with it. Any other registration goes to pi, which then has it in Sova's place.",
+    pi: ["ModelRuntime.registerProvider", "ModelRuntime.getRegisteredProviderConfig", "ModelRuntime.getRegisteredNativeProvider", "ModelRegistry.getRegisteredProviderConfig", "ExtensionAPI.registerProvider"],
+    where: [{ file: "server/harness/pi/fireworks.ts", symbol: "installFireworks" }],
+    canary: "P57 provider-registration-wrap: registering a stream alone under a native provider's id drops that provider and brings the built-in list back, and an extension's registerProvider and its registry's getRegisteredProviderConfig look both methods up on the runtime at each call, so own properties put in their place answer both",
+    retireWhen: "pi lays a registered stream over a native provider instead of dropping it, or neither extension registers providers any more",
+  },
+  {
+    id: "P58",
+    name: "whole-read-overtaken",
+    kind: "ordering",
+    relies:
+      "A whole getAvailable() (no provider named) runs a pass over every provider and answers the list it leaves. A refresh of one provider started while that pass runs (refresh with providers, and a sign-in or sign-out, through refreshProviderAvailability) voids the pass, which then answers the list from before, without a sign-in or sign-out saved before the read began; so does a second whole read started meanwhile, for the first. installFireworks refreshes fireworks at each tick of its watch on the stored keys and sign-ins, so for up to a second after a change the model list could answer the old one. It runs every whole read on the queue all its own refreshes take (a sync, a chat opening on a model not offered, a key named by a variable asked for), one at a time, so none of them lands inside one and two whole reads never overlap. A refresh outside that queue still can (pi's own sign-in and sign-out, a provider an extension registers, Sova's refresh of the Claude Code provider), so a whole read in its turn reads pi's pass count, availabilityRefreshSeq, a field TypeScript marks private that a whole read bumps by one as it starts and each refresh of one provider bumps too, right after it starts and again when it ends: a read whose count moved runs again, up to 4 passes, then answers what pi has. With no such field, one pass.",
+    pi: ["ModelRuntime.getAvailable", "ModelRuntime.refresh", "ModelRuntime.refreshProviderAvailability", "ModelRuntime.queueAvailabilityRefresh", "ModelRuntime.availabilityRefreshSeq"],
+    where: [{ file: "server/harness/pi/fireworks.ts", symbol: "installFireworks" }],
+    canary: "P58 whole-read-overtaken: a whole getAvailable() that a refresh of one provider overtakes answers the list from before, a sign-in saved before the read began left out",
+    retireWhen: "pi runs a whole pass again when a refresh voided it, or answers its own pass",
+  },
+  {
+    id: "P59",
+    name: "auth-json-shape",
+    kind: "private-read",
+    relies:
+      "pi's auth store is a plain JSON object in the agent dir keyed by provider id, each entry an api_key's `{ type: \"api_key\", key }` (a leading `!` is a command pi runs; Sova reads its text and never runs it; a leading byte-order mark is stripped before parsing, as pi does) or an OAuth sign-in's own shape (`{ type: \"oauth\", access, refresh, expires }` for openai-codex). Sova's Settings → Accounts owner lists the object's own provider ids to answer the stored API-key map (each entry read with pi's readStoredCredential, never resolving a key, oauth entries left out), and the usage status reads the openai-codex sign-in's expiry and email claim and which providers have a key stored. pi itself rewrites the file in place and chats and workers read it on their own.",
+    pi: ["readStoredCredential", "pi auth store's object shape"],
+    where: [
+      { file: "server/harness/pi/sign-in.ts", symbol: "authInForce" },
+      { file: "server/harness/pi/sign-in.ts", symbol: "apiKeyInForce" },
+      { file: "server/harness/pi/sign-in.ts", symbol: "piAuthFacts" },
+    ],
+    canary: "P59 auth-json-shape: pi's AuthStorage writes an api_key and an oauth entry into a JSON object keyed by provider id, and Sova's owner reads the api-keys map and the sign-in's facts from it, skipping the oauth entry for the key map",
+    retireWhen: "pi exports a store that lists its stored entries and their kinds, or a read of the oauth sign-in's facts",
   },
   {
     id: "T1",

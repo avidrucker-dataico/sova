@@ -1,4 +1,264 @@
 {
+  "§app.overseer/attention-digest": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "9e07edbdbb122c85c73450a740c0b91569a33fba32b0f2d50b61b869770f9f76",
+    "wordsSha256": "914b1418685c879dd854e410a9f53f99db845a41f32790b9e66ba0ac11b3a012",
+    "files": [
+      {
+        "path": "server/align-state.ts",
+        "state": "present",
+        "sha256": "4735231eb0dee58167b5b5b6443f9dbda93d4f669c4968940be47cb4cb61d2d7"
+      },
+      {
+        "path": "server/app.ts",
+        "state": "present",
+        "sha256": "2d2d4a933313677ffc590b6246f31a78311801d63c7bf48efd0e2abfbc7c80bf"
+      },
+      {
+        "path": "server/attention.test.ts",
+        "state": "present",
+        "sha256": "d073f9bd3765d16b147af781ba6c99c79778d24c227a19a745309e17f935f778"
+      },
+      {
+        "path": "server/attention.ts",
+        "state": "present",
+        "sha256": "4434cd6a31732a4f75c76253afac4279b1ece7cdb32b79b541d3f80e96bc1ecc"
+      },
+      {
+        "path": "server/decide-routes.ts",
+        "state": "present",
+        "sha256": "ce771753f1709d147bdc857dc71d0aad2f71f1d3bdb248f92cfa7b4543251664"
+      },
+      {
+        "path": "server/index.ts",
+        "state": "present",
+        "sha256": "2d683edfa8adb9c709f72a31ecb924d5fa48a507ee4cfcfc6d86839bc2719a59"
+      },
+      {
+        "path": "server/live.test.ts",
+        "state": "present",
+        "sha256": "5d5e52f8ad5712d401ab15817e987d7914abac8c9e8b1ef7532653abf9b57b5f"
+      },
+      {
+        "path": "server/live.ts",
+        "state": "present",
+        "sha256": "a413ce61dffff47becc89417382189c9cc224a792072513c44f6dd98383a0590"
+      },
+      {
+        "path": "server/merge-readiness.test.ts",
+        "state": "present",
+        "sha256": "c4cf2fcbb5d267472d6bcf2e4dce958f33ca5de4b5151d561e71d7e0e5d49c3d"
+      },
+      {
+        "path": "server/merge-readiness.ts",
+        "state": "present",
+        "sha256": "04b95d9a60fa760cf8234d2c6de18cda7c7a714eca4c8eb350952cf2e48e0ff4"
+      },
+      {
+        "path": "server/needs-you-dismissed.ts",
+        "state": "present",
+        "sha256": "d1288e0752f29fd5b38ad4a1ccc15fd5de2537de013130833fbecf3fc8bc36fc"
+      },
+      {
+        "path": "server/outreach-health.test.ts",
+        "state": "present",
+        "sha256": "cdb4aea446178eb0aa3c16e102af3593b8774581dd80b5974ced9669ff53bac9"
+      },
+      {
+        "path": "server/outreach/health.ts",
+        "state": "present",
+        "sha256": "c1d76b5f15aee92852851b4d0c012b7bcc84a9faad1fc0679ffd3193ec722f99"
+      },
+      {
+        "path": "server/outreach/log.ts",
+        "state": "present",
+        "sha256": "08a178df09d1767e23c36b46798c7e9a2ca5d12159dd969f27cac194b0d494c5"
+      },
+      {
+        "path": "server/overseer.ts",
+        "state": "present",
+        "sha256": "84e3e84e45931131868236d83e68323c2faff5914029195b379e7c7f255f6794"
+      },
+      {
+        "path": "server/owner-attention.ts",
+        "state": "present",
+        "sha256": "6c79f7c1ea621711c8a533e50606b185218ee1212491af53787df300dbb127e8"
+      },
+      {
+        "path": "server/project-holds.ts",
+        "state": "present",
+        "sha256": "2d3411e876e3cdfdd3f4584fca95c05b9c7c636a4dd61656f20f59eec8925606"
+      },
+      {
+        "path": "server/project-services/deploy-attention.ts",
+        "state": "present",
+        "sha256": "c8848ef58bb470bb38df124baff92ded5576fb8fff2bb611d7484f4c295257ae"
+      },
+      {
+        "path": "server/project-services/deploy-status.integration.test.ts",
+        "state": "present",
+        "sha256": "e3ac09706924701ac1bfb6fa15b4ca68320949985f82fc651e4947f3d1e712ff"
+      },
+      {
+        "path": "server/project-services/release-wire.ts",
+        "state": "present",
+        "sha256": "f8873ee1bc6e32dcfba0558f36194139a0b8cb26d4f552f82f5479e4730e2857"
+      },
+      {
+        "path": "server/projects/playbook-review.ts",
+        "state": "present",
+        "sha256": "82bb24ddf87653e26a996dea7ed350bf0bef8ab1e53d262394513772b43ec38f"
+      },
+      {
+        "path": "server/projects/setup-chat.ts",
+        "state": "present",
+        "sha256": "f14f205cffa6dd80680700a3a3acc882660ddb0517980374fe01080a975ecf5c"
+      },
+      {
+        "path": "server/signals-store.ts",
+        "state": "present",
+        "sha256": "7cda8f93c71125cf624cea6ea2a476fdea54fd7771714d1772aa716e1aa172de"
+      },
+      {
+        "path": "server/tours/sign-in-notice.test.ts",
+        "state": "present",
+        "sha256": "58db59a566c107db1520f64fbab4376ebf0c13cf20c74ea5346f66f27adfa870"
+      },
+      {
+        "path": "server/tours/sign-in-notice.ts",
+        "state": "present",
+        "sha256": "202680654d7ebbf1b9a9b85d94ab5b38739c7e1b1c24007e70fee583adcd356e"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "7cdf8867493bc5a1026e9a45c005e31bb9fda47c001d66691a3e97dd0e3670a1"
+      },
+      {
+        "path": "src/lib/needs-you.test.ts",
+        "state": "present",
+        "sha256": "95443d02f026d13b1e471a2d04ee0989ac97c3de4a28c0c1e0e58609749b1604"
+      },
+      {
+        "path": "src/lib/needs-you.ts",
+        "state": "present",
+        "sha256": "84c757da8bcd07c8fc177dc112713078024d63971cc6a99baa240d609f90ee7e"
+      },
+      {
+        "path": "src/lib/org-region.test.ts",
+        "state": "present",
+        "sha256": "d0472190619127eba4912024ed886757c61ef91f9029f113f9cd6f7c59a344d7"
+      },
+      {
+        "path": "src/lib/org-region.ts",
+        "state": "present",
+        "sha256": "098c13a924401b2dbda72c12bf05d3947d41404f245793a2052819a202b9f666"
+      }
+    ],
+    "note": "Added that a Decisions save drops the 3 s memo; checked against server/decide-routes.ts and server/overseer.ts at 1c6450662, test server/decisions-attention-memo.test.ts."
+  },
+  "§app.overseer/caps": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "72231507825b840334e943e9b07d9c2220a93b247601f4c244605f3515792b25",
+    "wordsSha256": "af0fd95e03dda8c3b0d87d5aa6e1b13eeddab925aafbca3dda01d434bc08380b",
+    "files": [
+      {
+        "path": "server/overseer-card-apply.test.ts",
+        "state": "present",
+        "sha256": "7657145d61533901e89319af1cc1589dff0db42fa829f5ef877cb1c5da1b8934"
+      },
+      {
+        "path": "server/overseer-ext-counts.test.ts",
+        "state": "present",
+        "sha256": "ee79382a27bf3ac7362ca035062a2c2cc1153c8dc404df1c4e8aae1ee3d902ec"
+      },
+      {
+        "path": "server/overseer-org-tools.test.ts",
+        "state": "present",
+        "sha256": "964dbf44d96d4b6ec1080e3c7f0a8ddecf0848e65925aa4aab125d7a006237be"
+      },
+      {
+        "path": "server/overseer-prompt.md",
+        "state": "present",
+        "sha256": "674ec14c00387c1f35eb47bfa669467e23767cd25dfc39827f67654c8c202826"
+      },
+      {
+        "path": "server/overseer-redact.ts",
+        "state": "present",
+        "sha256": "91719d6b5d64aed25791fa2c3e539d5344bdbc445202af49844f81954669b443"
+      },
+      {
+        "path": "server/overseer-store.test.ts",
+        "state": "present",
+        "sha256": "05ca5a5b660c0baa73c239f09a4c82582b37a3674e5a3bb3a914cb441a201601"
+      },
+      {
+        "path": "server/overseer-store.ts",
+        "state": "present",
+        "sha256": "605c5a7ae180ad14cb73f2cd5151f9f21815f5dbe0da3e4aeae631c69dac9b10"
+      },
+      {
+        "path": "server/overseer-tools.test.ts",
+        "state": "present",
+        "sha256": "b98a46d985a69580ce4bb6685c1ce8d9e9f75e476540e9047e05643157edb2f2"
+      },
+      {
+        "path": "server/overseer-tools.ts",
+        "state": "present",
+        "sha256": "c5ec1da5c58de508b6d1db3074dbd29f63d69d89d08d8b53861ee6ec09139251"
+      },
+      {
+        "path": "server/overseer.ts",
+        "state": "present",
+        "sha256": "84e3e84e45931131868236d83e68323c2faff5914029195b379e7c7f255f6794"
+      },
+      {
+        "path": "server/search-tools-fake.ts",
+        "state": "present",
+        "sha256": "2499c0fadec79c90829bd23059e0a349ab64732bf55bd653365053948db68c8e"
+      },
+      {
+        "path": "shared/overseer-limits.ts",
+        "state": "present",
+        "sha256": "9056acbb331cdbcf13cf50a55716d5eb701afb93bd98e6264270874ed95a8d4c"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "7cdf8867493bc5a1026e9a45c005e31bb9fda47c001d66691a3e97dd0e3670a1"
+      },
+      {
+        "path": "src/components/Composer.tsx",
+        "state": "present",
+        "sha256": "76ca7c3552e492ecddd6234326ec373128e4990c1f9da3ea0d92822c9602c49f"
+      },
+      {
+        "path": "src/components/OverseerSettings.tsx",
+        "state": "present",
+        "sha256": "e20a6e64f232c8fca545148d944aabb14945c0db898d37988ad7e8627e8b9685"
+      },
+      {
+        "path": "src/design/base.css",
+        "state": "present",
+        "sha256": "e158f7b1b89405b87c616ca04b23817eb9457fc71397b2b7127970825760b9a5"
+      },
+      {
+        "path": "src/lib/overseer-draft.ts",
+        "state": "present",
+        "sha256": "50f3ab93444d5406070641758252ff87f2bd186cc9c72c8f230c666ecae76475"
+      },
+      {
+        "path": "src/lib/settings-nav.ts",
+        "state": "present",
+        "sha256": "18df6d0c2395320f3a5327f39ea5d910824b6f8e79a98a8553409675f8ed0c11"
+      }
+    ],
+    "note": "Code list updated to the rebuilt files (removed files replaced by their successors, new screen modules claimed); prose unchanged; quoted copy checked against the code at 1c6450662; master vs branch compared in Chrome in review screen-overseer.md."
+  },
   "§app.overseer/entry-button": {
     "by": "the user (Land)",
     "at": "2026-12-16T09:02:41.482Z",
@@ -64,6 +324,121 @@
     ],
     "note": "Read at 240ca4a52: the title comes from withKey(text, id) in src/commands/keys.ts, which appends ' (key)' from the set in force, or nothing for an unbound row; Sidebar.tsx:1996/2020 use it for overseer.open (Alt+O by default)."
   },
+  "§app.overseer/explorer": {
+    "by": "the user (Land)",
+    "at": "2026-12-22T10:08:35.912Z",
+    "commit": "adfe265ca4d1ebe14de2506f39d179e496977fda",
+    "recordSha": "4eb21611f4637f44ddf43d258c7b90790f5ca4c9b31adacf168959b990dd9fa4",
+    "wordsSha256": "4c391008cc18b36297b52c16662404d416e91a6bb740d3f4bc58d3faaec97d8e",
+    "files": [
+      {
+        "path": "pi-config/extensions/subagents/runner.ts",
+        "state": "present",
+        "sha256": "cdc92bd7f491121f17259ac422a453b89d35decc59729fa0eee6425cf3906a55"
+      },
+      {
+        "path": "pi-config/extensions/subagents/worker-mark.ts",
+        "state": "present",
+        "sha256": "6e4d7b89cf70bfcc1ad9e1ac68ae1ea6712af46764dbf8566a4f706d8cf9c117"
+      },
+      {
+        "path": "server/overseer-idea-tools.ts",
+        "state": "present",
+        "sha256": "de038eafb413bcc293aabad834a53f12cc17786f8def6767455476e7f3dec61f"
+      },
+      {
+        "path": "server/overseer-prompt.md",
+        "state": "present",
+        "sha256": "674ec14c00387c1f35eb47bfa669467e23767cd25dfc39827f67654c8c202826"
+      },
+      {
+        "path": "server/overseer-store.ts",
+        "state": "present",
+        "sha256": "605c5a7ae180ad14cb73f2cd5151f9f21815f5dbe0da3e4aeae631c69dac9b10"
+      },
+      {
+        "path": "server/overseer-tools.ts",
+        "state": "present",
+        "sha256": "c5ec1da5c58de508b6d1db3074dbd29f63d69d89d08d8b53861ee6ec09139251"
+      },
+      {
+        "path": "server/overseer.ts",
+        "state": "present",
+        "sha256": "84e3e84e45931131868236d83e68323c2faff5914029195b379e7c7f255f6794"
+      }
+    ],
+    "note": "At 5cc7262ac: pnpm test 23426 pass 0 fail, test:int --changed 2358/0, typecheck and build pass; claude-code, mode, subagents and topic-outline extension suites and the ab-cycle and context-audit playbook tests pass. The default follows the catalog's current Opus (latestClaude), now claude-opus-5-6, and Opus 5.5 where the installed Claude Code lacks 5.6; the Overseer, onboard, delegate, team-defaults and alignment reviewer tests that read it pass."
+  },
+  "§app.overseer/quick-actions": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "9d45840fad8b28d8a80941406cc78dde9b257f03f0e0a33358c0712a14e853aa",
+    "wordsSha256": "c2584b9d8daf2f7ed1583e9bc43f5a4bca76405728b9781c9fe54b11934003c8",
+    "files": [
+      {
+        "path": "server/overseer-store.ts",
+        "state": "present",
+        "sha256": "605c5a7ae180ad14cb73f2cd5151f9f21815f5dbe0da3e4aeae631c69dac9b10"
+      },
+      {
+        "path": "src/app.css",
+        "state": "present",
+        "sha256": "5175b28f6f2cf4e4c6dc536367b661d2914aff50120e0dc62276438263283fb5"
+      },
+      {
+        "path": "src/components/ActionMenu.tsx",
+        "state": "present",
+        "sha256": "e6502fd7af1fa7265a181cf07af537455a3f4b258cb3be07632779c2ccd11bb0"
+      },
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "41e1d5e2237364ce52d0e2908d50e5bb396da6c1a41532465f4913883187a853"
+      },
+      {
+        "path": "src/components/Composer.tsx",
+        "state": "present",
+        "sha256": "76ca7c3552e492ecddd6234326ec373128e4990c1f9da3ea0d92822c9602c49f"
+      },
+      {
+        "path": "src/components/OverseerCards.tsx",
+        "state": "present",
+        "sha256": "5f8405afcf2126c0856e3d05329052432e13a853551faacaebf62837bedb7693"
+      },
+      {
+        "path": "src/components/overseer-quick-actions.tsx",
+        "state": "present",
+        "sha256": "8ea60a16c2f389d8f83665337780df15e3ad5e2eb5f9ec45a615e1f29e6c0c28"
+      },
+      {
+        "path": "src/design/base.css",
+        "state": "present",
+        "sha256": "e158f7b1b89405b87c616ca04b23817eb9457fc71397b2b7127970825760b9a5"
+      },
+      {
+        "path": "src/lib/input-mode.ts",
+        "state": "present",
+        "sha256": "65fc6a9f9ddcdd692153072331a11ef9247e44a8dfbd3881c307ad3979fcdd3f"
+      },
+      {
+        "path": "src/lib/overseer-quick-actions-form.ts",
+        "state": "present",
+        "sha256": "9c6196941a8270694af9ff2c6e5abff85dfd42400646b4fab74ff86ba83ab2a6"
+      },
+      {
+        "path": "src/lib/overseer-quick-actions.browser.test.ts",
+        "state": "present",
+        "sha256": "aea1d13335ed650f49ca5f88351855322f9a4a5d77851aef5590405b17a7b616"
+      },
+      {
+        "path": "src/lib/overseer-quick-actions.ts",
+        "state": "present",
+        "sha256": "3915ade6687a0b565c382be24dac4b79e21abf827d8e5b7e9ce2d1421f5ab998"
+      }
+    ],
+    "note": "Code list updated to the rebuilt files (removed files replaced by their successors, new screen modules claimed); prose unchanged; quoted copy checked against the code at 1c6450662; master vs branch compared in Chrome in review screen-overseer.md."
+  },
   "§app.overseer/session-search": {
     "by": "the user (Land)",
     "at": "2026-12-14T23:53:28.206Z",
@@ -103,5 +478,235 @@
       }
     ],
     "note": "Index-backed search of archived/compressed chats, whole-archive default, labels, damaged copies counted not searched (overseer-search-index.test.ts notIndexed cases); at 72a9b90ba: typecheck clean, pnpm test 18,801 pass (main chat run); test:int --changed 2,509 pass at e867ca556 (team); checker and deepseek-verifier-2 pass"
+  },
+  "§app.overseer/tools": {
+    "by": "the user (Land)",
+    "at": "2026-12-17T14:03:18.624Z",
+    "commit": "029cc811a75620406a5ba6bf538d7634d57282ac",
+    "recordSha": "5fcd9e6999417afe2b0fb005adf36aff2465f29280b36846645f7c28e9135636",
+    "wordsSha256": "ce4cbe6e78bd1132fa9a01833ce0395984a9a3912b9b8ac4bcd65014decb33ab",
+    "files": [
+      {
+        "path": "server/agent-loadouts.snapshot.json",
+        "state": "present",
+        "sha256": "50399a6ac9c193068c920bb055b756bac8297f52e4c2f1577134a44282718b28"
+      },
+      {
+        "path": "server/agent-loadouts.test.ts",
+        "state": "present",
+        "sha256": "08a14bb73d80aefce882b126745edff42e3eccc59fddf71419eb0a043173f82d"
+      },
+      {
+        "path": "server/app.ts",
+        "state": "present",
+        "sha256": "8626a90aab9058d8aa9f28c61b5c04f3a27c23256caf79c4b6ac5e7372953348"
+      },
+      {
+        "path": "server/archive-worktrees.test.ts",
+        "state": "present",
+        "sha256": "e8e52630b5936ab881dd7be1ac4b9c1afe6d08c3213636a226c6cc74d0b90a6f"
+      },
+      {
+        "path": "server/archive-worktrees.ts",
+        "state": "present",
+        "sha256": "d80c24b4c204109eae8fa4400bc9be47334856a6a088981d4de1e7f24d1bc4ff"
+      },
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "44998677292634df021fc59165fb3af2e5ec774d321537378d026b5c68c25a28"
+      },
+      {
+        "path": "server/default-start.ts",
+        "state": "present",
+        "sha256": "27f68ce37191f10326b6fced4682207e1332dd2c9fc78910a4986d9559138bda"
+      },
+      {
+        "path": "server/harness/pi/golden/special-model-view.json",
+        "state": "present",
+        "sha256": "8dfb71e076ab90affbcdc874ae6bb1facfe69d955e910807d8a1dcd47e579d07"
+      },
+      {
+        "path": "server/index.ts",
+        "state": "present",
+        "sha256": "df3b3ecb6da5c4197d6874d662582ec192b024b437f104c6e01d1381d41342b1"
+      },
+      {
+        "path": "server/outreach/unit.ts",
+        "state": "present",
+        "sha256": "6c5a6976afb07d4cf90bac8e5d14f9ed60455248ea63a10f828daec16be55681"
+      },
+      {
+        "path": "server/overseer-code-history.ts",
+        "state": "present",
+        "sha256": "40f3baa320aaf72508c2bd9bca2a395e5e21b53142b3fa8a2e9f8329ba98da90"
+      },
+      {
+        "path": "server/overseer-copies.test.ts",
+        "state": "present",
+        "sha256": "653700a5fd533c20f4ffa7f5f39435545fbfa05659b090d976fc7adb0ab6ad60"
+      },
+      {
+        "path": "server/overseer-deny.ts",
+        "state": "present",
+        "sha256": "d664f56d1dc8f53451ab8739590ac7817861d4f86ecdcea83bd77261a9909d9a"
+      },
+      {
+        "path": "server/overseer-file-tools.ts",
+        "state": "present",
+        "sha256": "28f7dd1b90e1d62414d1e1d1ccb33e5ec0390d60bc54255a85238dce2f569cab"
+      },
+      {
+        "path": "server/overseer-link-tools.ts",
+        "state": "present",
+        "sha256": "3eea443afa90fc5fdef341b6cd69b26150316322e4844b6ace59c559757b6bd3"
+      },
+      {
+        "path": "server/overseer-markers.test.ts",
+        "state": "present",
+        "sha256": "3ac3531c405da6c2300ea13650e5d79de34289bb3da9ece9dbbb7722694803ea"
+      },
+      {
+        "path": "server/overseer-org-tools.test.ts",
+        "state": "present",
+        "sha256": "964dbf44d96d4b6ec1080e3c7f0a8ddecf0848e65925aa4aab125d7a006237be"
+      },
+      {
+        "path": "server/overseer-pair-tools.test.ts",
+        "state": "present",
+        "sha256": "d8ecb2d34be24a5af4f64a115a099d768ab63e7c15f3e7000eb546beb6101138"
+      },
+      {
+        "path": "server/overseer-pair-tools.ts",
+        "state": "present",
+        "sha256": "173a23887dcb8ab8be3f78650b106f7805575cd016f5ea5bdda84a8d705441bf"
+      },
+      {
+        "path": "server/overseer-profiles.ts",
+        "state": "present",
+        "sha256": "504a90fa770a55ec056268826b9c5730ae6d486d6330b5c3986f602fa0a6ac29"
+      },
+      {
+        "path": "server/overseer-prompt.md",
+        "state": "present",
+        "sha256": "674ec14c00387c1f35eb47bfa669467e23767cd25dfc39827f67654c8c202826"
+      },
+      {
+        "path": "server/overseer-redact.test.ts",
+        "state": "present",
+        "sha256": "406eec2a22c86bf28161417eac25e2195a2673c9c4b4079d9dab1b707ee9ff7f"
+      },
+      {
+        "path": "server/overseer-redact.ts",
+        "state": "present",
+        "sha256": "91719d6b5d64aed25791fa2c3e539d5344bdbc445202af49844f81954669b443"
+      },
+      {
+        "path": "server/overseer-roundup.ts",
+        "state": "present",
+        "sha256": "56fa14e6e1b4afa2511a7ba1988906068e0027f82b8faed1f99dbad23a62719b"
+      },
+      {
+        "path": "server/overseer-runtime.test.ts",
+        "state": "present",
+        "sha256": "a041a93fe031e098b815efe379b5ba665bb9ce7c0d47d24d2dec5e1c7828dcd5"
+      },
+      {
+        "path": "server/overseer-store.ts",
+        "state": "present",
+        "sha256": "6a14892cd83a92df26dd1dc223116d5cca914f52a623b8b5ba23da03a249b636"
+      },
+      {
+        "path": "server/overseer-todo-tools.ts",
+        "state": "present",
+        "sha256": "186a5bd75b9561d62fa3bfbcc1c2c25e1b4fc5f6f66d9be8a541f257f79cfd30"
+      },
+      {
+        "path": "server/overseer-tools.test.ts",
+        "state": "present",
+        "sha256": "3575c4c58bd97bea9b7b29f862d943f9e756887a736b0b04e736e9950e39b908"
+      },
+      {
+        "path": "server/overseer-tools.ts",
+        "state": "present",
+        "sha256": "2b4da6f946eccdc7eb251f091ebd553fdf8f64ef3c490086af2f8876325c298a"
+      },
+      {
+        "path": "server/overseer-whatsapp.ts",
+        "state": "present",
+        "sha256": "e9a9f2b35dae46f7c4b041c5aa489f66e5f86a46c552bf2836e6171ddb7c40fa"
+      },
+      {
+        "path": "server/overseer.ts",
+        "state": "present",
+        "sha256": "2c480b9f173a851cc182a018b559324e8002021dc70d1215d0d7262e5bb39a48"
+      },
+      {
+        "path": "server/profile-sources.ts",
+        "state": "present",
+        "sha256": "83a2d37ab97007509d68e644cf750ca8d276455b18e249cfb9f5b0609e7f0b5d"
+      },
+      {
+        "path": "server/project-previews.ts",
+        "state": "present",
+        "sha256": "64ac904bf9fe4df31ea58134ae25a5d61d5cea6428cf1726abbcbb1b22c6dd34"
+      },
+      {
+        "path": "server/project-services/checkout-teardown.ts",
+        "state": "present",
+        "sha256": "3632475c07f765cbc14245eeae8123ce00fa2e61b6f54b2bdefd0a1c8c4a0d4c"
+      },
+      {
+        "path": "server/project-services/tools.ts",
+        "state": "present",
+        "sha256": "4b71c87eda8839e3fe6b231b3d5662a85319092127930b69af839d5603ccb2cd"
+      },
+      {
+        "path": "server/scratch-delete.test.ts",
+        "state": "present",
+        "sha256": "158b835f38fee9eed839a15fbc8770320b9f1e1ef8091305e5a6a9622c30f35c"
+      },
+      {
+        "path": "server/search-tools-fake.ts",
+        "state": "present",
+        "sha256": "2499c0fadec79c90829bd23059e0a349ab64732bf55bd653365053948db68c8e"
+      },
+      {
+        "path": "server/session-profiles-runtime.test.ts",
+        "state": "present",
+        "sha256": "0521f9d4a8672155d3ffc17004ea43f207c4f58fabcec2c717d2e30dd7efbab2"
+      },
+      {
+        "path": "server/sessions-index.ts",
+        "state": "present",
+        "sha256": "f5add2e9e285d03ac70491ee6a310953ccae150a9cf6031328496c7a921bf275"
+      },
+      {
+        "path": "server/share/tunnel/account-token.test.ts",
+        "state": "present",
+        "sha256": "867d49199432c42fec09a6ef4a363ba2b94ea5626c9d5c3528f59ebcd8ff8e3c"
+      },
+      {
+        "path": "server/test-wait.ts",
+        "state": "present",
+        "sha256": "64480ab1e196ea811922acf85a71850fb2d85b1e2bf8c27961e769ea8a43fa2c"
+      },
+      {
+        "path": "shared/preview-links.ts",
+        "state": "present",
+        "sha256": "0715fc3ab1b9d50662bd4b8aee3ccb5dcd5a9526174f88cd77380a26c67a6217"
+      },
+      {
+        "path": "shared/protocol.ts",
+        "state": "present",
+        "sha256": "cd57fd3a11722a0807f487d2d7048f33a221504fe98b2c91aea5b51dcf6c986f"
+      },
+      {
+        "path": "src/components/ProfileCards.tsx",
+        "state": "present",
+        "sha256": "6353c74a63a0e2ce32a9166ecadc6ef89446d48977a3939d7651e211c502d199"
+      }
+    ],
+    "note": "Read and compared at 26f726e88. Compared only the added sentence, with startOn in default-start.ts: an Overseer's start never sends ownProfile. Run by me at 26f726e88, passing: automation-default-refused.test.ts (10, one of them an Overseer's start on a refused default), overseer-runtime.test.ts (47). The rest of this long promise was not checked again. Not verified: macOS, real logins, linked computers."
   }
 }

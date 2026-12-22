@@ -1,4 +1,199 @@
 {
+  "§app.server-runtime/choice": {
+    "by": "the user (Land)",
+    "at": "2026-12-17T21:49:45.586Z",
+    "commit": "2f69a8ff2eb3e6a1f74f6d24dc1113b114bb2dcc",
+    "recordSha": "a3e0c4deb1cb9f3a37863f2029dd4a79f5a2b139515b787b0000c5eaff401b8c",
+    "wordsSha256": "8d36b5ba1315297e449025880b181f2b35e63eefa85a7df93630f8cdeafce496",
+    "files": [
+      {
+        "path": ".sova/project.json",
+        "state": "present",
+        "sha256": "1124d692d4c1be5d470fa9055a604c57f2ece9a65dc3c35f29f6018f920e6433"
+      },
+      {
+        "path": "AGENTS.md",
+        "state": "present",
+        "sha256": "d570136640167973a9b2ae6c9991e8cfcbd617c157ccbbda5331070ff5000c2c"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "state": "present",
+        "sha256": "0319bb5dd630c3d16d7cfbf80cd40a54321774f125b472e2c2dbb4c09da9ce1f"
+      },
+      {
+        "path": "README.md",
+        "state": "present",
+        "sha256": "759dd0ed3f7a9e13eacb62c7b5e088478f830746e95ca4bbcb7150f81a380865"
+      },
+      {
+        "path": "agents/server/overview.md",
+        "state": "present",
+        "sha256": "59a46d2b6efc491295575f61b0885c34b0b65feec8f1fb4974dee77b2300db6e"
+      },
+      {
+        "path": "agents/testing/overview.md",
+        "state": "present",
+        "sha256": "a4e2ea766afe5440793d78360ce11cd157f7200b48b608a426f7e2c8868f8de3"
+      },
+      {
+        "path": "docs/running-as-a-service.md",
+        "state": "present",
+        "sha256": "d13abe795c62c75d460c7a1349391541ffdd6bd6a07147b6c7e1c0462d6bc335"
+      },
+      {
+        "path": "package.json",
+        "state": "present",
+        "sha256": "060994ec34986dcb1bd57e38391be5a105afb375fc8437588fe5f82b57ff06cc"
+      },
+      {
+        "path": "scripts/dev-server.integration.test.ts",
+        "state": "present",
+        "sha256": "bfbd6e244ed306a5cb8dd8969e4b886a05d4f595784c0e22b193f8fa50e650e2"
+      },
+      {
+        "path": "scripts/dev-server.mjs",
+        "state": "present",
+        "sha256": "69c73b00e5c168d9aa01bc41909c9a91221e57cb269bf3919680b3a86141fb85"
+      },
+      {
+        "path": "scripts/run-tests.mjs",
+        "state": "present",
+        "sha256": "f400ed5995fee1b32805ee1e41239cfd330eb90c41ae936938a86ecf983f3048"
+      },
+      {
+        "path": "scripts/start-server.sh",
+        "state": "present",
+        "sha256": "f8aecd9e5a624d47c6210130bbfcd56246bb7333f9fef59b671d1d59a19ccffe"
+      },
+      {
+        "path": "server/chat-host.ts",
+        "state": "present",
+        "sha256": "8aa1d6f3b76989d184bb211f5f81291633965ba143e14a84ee3d6af642c706eb"
+      },
+      {
+        "path": "server/chat-runtime/bun.ts",
+        "state": "present",
+        "sha256": "1561133a3ffe54131638aedce2407173637ef51e4777d65fbc8d4eea206f1db6"
+      },
+      {
+        "path": "server/runtime-choice.integration.test.ts",
+        "state": "present",
+        "sha256": "1d303a5214860ce44ccfd463947d30153e95e72a6e29c64eacbf712765ed793c"
+      },
+      {
+        "path": "server/runtime-choice.test.ts",
+        "state": "present",
+        "sha256": "f520733df27269de076974106d9a43da03b74c4e0e06ac726ebfbfde6d421bcb"
+      },
+      {
+        "path": "server/runtime-choice.ts",
+        "state": "present",
+        "sha256": "3c5884f7208fc015587a3ad5aa7c3847cbcbb4b6de8b6d6a52d091703afb6466"
+      }
+    ],
+    "note": "scripts/start-server.sh at 5cd508670: SOVA_BUN, else .bun/bin/bun, else first bun on PATH that runs, else mise which bun; Bun runs server/runtime-choice.ts launch first. Not run by me."
+  },
+  "§app.server-runtime/fallback": {
+    "by": "the user (Land)",
+    "at": "2026-12-17T21:49:45.586Z",
+    "commit": "2f69a8ff2eb3e6a1f74f6d24dc1113b114bb2dcc",
+    "recordSha": "bd6fbc76c0f87c028fcfa97d1430693d8288aa02a82a8dab23123e3a29f1d303",
+    "wordsSha256": "4cd568986d2be31c659449d70395b48cad523774f5142eb07cd99b6213927462",
+    "files": [
+      {
+        "path": "scripts/dev-server.mjs",
+        "state": "present",
+        "sha256": "69c73b00e5c168d9aa01bc41909c9a91221e57cb269bf3919680b3a86141fb85"
+      },
+      {
+        "path": "scripts/run-tests.mjs",
+        "state": "present",
+        "sha256": "f400ed5995fee1b32805ee1e41239cfd330eb90c41ae936938a86ecf983f3048"
+      },
+      {
+        "path": "scripts/start-server.sh",
+        "state": "present",
+        "sha256": "f8aecd9e5a624d47c6210130bbfcd56246bb7333f9fef59b671d1d59a19ccffe"
+      },
+      {
+        "path": "server/runtime-choice.integration.test.ts",
+        "state": "present",
+        "sha256": "1d303a5214860ce44ccfd463947d30153e95e72a6e29c64eacbf712765ed793c"
+      },
+      {
+        "path": "server/runtime-choice.test.ts",
+        "state": "present",
+        "sha256": "f520733df27269de076974106d9a43da03b74c4e0e06ac726ebfbfde6d421bcb"
+      },
+      {
+        "path": "server/runtime-choice.ts",
+        "state": "present",
+        "sha256": "3c5884f7208fc015587a3ad5aa7c3847cbcbb4b6de8b6d6a52d091703afb6466"
+      }
+    ],
+    "note": "scripts/start-server.sh at 5cd508670: the 'doesn't run (its start check ended with an error)' line and exit 1. Not run by me."
+  },
+  "§app.server-runtime/slow-groups": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "6eebdb7fb87709802710b2065863dad70b8ce77e7bd7f47dec283cd02969be5d",
+    "wordsSha256": "60c60ad7c413e568b563530451d9543c33094464d5701570ba0f6f2edf49c033",
+    "files": [
+      {
+        "path": "agents/testing/overview.md",
+        "state": "present",
+        "sha256": "77eab7d56c58184dc1be6c9e4b566975d9dd158f9f4915d2c0ed890c7251ddca"
+      },
+      {
+        "path": "scripts/bench-chat-homes/bench.ts",
+        "state": "present",
+        "sha256": "5111ca9dcf8fab4c02b7be2bb974b888c7cd0f59774de313a0297ecc21d2a07c"
+      },
+      {
+        "path": "scripts/test-groups.mjs",
+        "state": "present",
+        "sha256": "ec9635ff8272481522ecd6c1cbe059ea178dc1ee0a1f5acc703d7e010e1926d1"
+      },
+      {
+        "path": "server/chat-homes/scale.integration.test.ts",
+        "state": "present",
+        "sha256": "3bf112bfab692dba2f76cda344ebf1dc930fc715ff18f1bbaf342873e08be950"
+      },
+      {
+        "path": "server/forms-browser.test.helper.ts",
+        "state": "present",
+        "sha256": "a2baf0633918c4185d53af54cf929ed2d0d7fb0ffe1bf77c029fa39696069662"
+      },
+      {
+        "path": "server/settings-browser-temp.test.helper.ts",
+        "state": "present",
+        "sha256": "c0c9e68c5694e69e7e7decfd403ca7c06ead451cbe901c0b79e2c526965c7937"
+      },
+      {
+        "path": "server/settings-browser-temp.test.ts",
+        "state": "present",
+        "sha256": "caaa28dbd5e16cab723449ab1e0bf8428b5f16dc3bab027044704d5b92e5f6c9"
+      },
+      {
+        "path": "server/settings-browser.integration.test.ts",
+        "state": "present",
+        "sha256": "be35d5a2ec334b8f7fe7bf79338f548ace5440c07a4e258c9ca4e6355701d025"
+      },
+      {
+        "path": "server/test-groups.test.ts",
+        "state": "present",
+        "sha256": "fb9d4598f9cc17e71317d486c556559a06344dfba23f1a4621aa15d6e8721ee0"
+      },
+      {
+        "path": "server/test-helpers.test.ts",
+        "state": "present",
+        "sha256": "c4df32250b6b540a1565097acce5fcd115ca014a0cada5520bee94a23ffa295c"
+      }
+    ],
+    "note": "Foundation team prose: the Chat processes group holds the Settings proof's real-process checks; checked against scripts/test-groups.mjs at 1c6450662."
+  },
   "§app.server-runtime/test-coverage": {
     "by": "the user (Land)",
     "at": "2026-12-14T23:10:44.838Z",
@@ -138,5 +333,95 @@
       }
     ],
     "note": "HEAD 73b15b3b5, clean; the unit gate at 657ab0290 found the test-helper glob issue, fixed at 73b15b3b5, whose full unit run is green: 19,043 passed, 0 failed, 7 skipped, with typecheck and build passing; 22 coverage/guard tests pass, including scripts/suite-entries.test.ts and scripts/suite-evidence.test.ts. Sova's project test verb at e1a081e16: 305 passed across all five extension suites, 0 skipped, 0 failed, no reuse, 12 Chromium - 13 links through the 3 import-only integration entries, 4 through the 2 direct unit files, 28 previously covered, each of the 45 named identities exactly once. Changed integration suites and the final isolated rehearsal were not run for this note."
+  },
+  "§app.server-runtime/test-reuse": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "91dc355251de11b05e88b817513ff61dc57692ff019ec25649db11de63a14d16",
+    "wordsSha256": "d7404250a61e48eba0b3b8b81f08089f59c24cfb3cb6d5ba394f7282bf26c495",
+    "files": [
+      {
+        "path": "agents/testing/overview.md",
+        "state": "present",
+        "sha256": "77eab7d56c58184dc1be6c9e4b566975d9dd158f9f4915d2c0ed890c7251ddca"
+      },
+      {
+        "path": "package.json",
+        "state": "present",
+        "sha256": "060994ec34986dcb1bd57e38391be5a105afb375fc8437588fe5f82b57ff06cc"
+      },
+      {
+        "path": "scripts/run-tests.mjs",
+        "state": "present",
+        "sha256": "befdb971a3a9237c93c17552acca02005603c1895d2f1d6efdac8fbe13aa88df"
+      },
+      {
+        "path": "scripts/test-cache-guard.integration.test.ts",
+        "state": "present",
+        "sha256": "f3f28734e4ddf9c4d9d0068cabe84b420b8cf7eb241639dd35038a088b52a9a4"
+      },
+      {
+        "path": "scripts/test-cache-guard.test.ts",
+        "state": "present",
+        "sha256": "a19dcd99db8bbfdf4ffc3cdc95eaa472b255462b9ee6d9a00b4441decdb2ed2d"
+      },
+      {
+        "path": "scripts/test-cache.mjs",
+        "state": "present",
+        "sha256": "4d5dc50cc1f50671203d14b11ec3621b365c4dd18c9249865af9779fb20ae0b0"
+      },
+      {
+        "path": "scripts/test-cache.test.ts",
+        "state": "present",
+        "sha256": "f65356e3f685b415fba2511aab0227d8773d13c3e3614ee401dd3076439c2345"
+      },
+      {
+        "path": "scripts/test-tier-guard.mjs",
+        "state": "present",
+        "sha256": "6c1357196f498fb121889188fe504ffc3bc450a695c87750e92796bf0a73cbac"
+      },
+      {
+        "path": "server/test-cache-guard.integration.test.ts",
+        "state": "present",
+        "sha256": "e827d15e94bfe86c9777a95a8bcb8e974a93dc2029137c2e6e5fcd3163f831c5"
+      },
+      {
+        "path": "server/test-cache-guard.test.ts",
+        "state": "present",
+        "sha256": "6dda14bfcaaf8556b5a1ca86d5018d5027a1baa1664e56a2f25ae14d12082efe"
+      }
+    ],
+    "note": "Frame team prose: a copy inside another checkout or given outside test files says nothing; checked at 1c6450662."
+  },
+  "§app/server-runtime": {
+    "by": "the user (Land)",
+    "at": "2026-12-17T21:49:45.586Z",
+    "commit": "2f69a8ff2eb3e6a1f74f6d24dc1113b114bb2dcc",
+    "recordSha": "7cb60ca42001acc5f2b5e78832cdb7d083072d2d2343b5d8b76bf3721752e99e",
+    "wordsSha256": "0496159095a8cb33462bfe5975f246a9e8be5304bd85cbd05b74fdb531887a30",
+    "files": [
+      {
+        "path": "scripts/start-server.sh",
+        "state": "present",
+        "sha256": "f8aecd9e5a624d47c6210130bbfcd56246bb7333f9fef59b671d1d59a19ccffe"
+      },
+      {
+        "path": "server/runtime-choice.integration.test.ts",
+        "state": "present",
+        "sha256": "1d303a5214860ce44ccfd463947d30153e95e72a6e29c64eacbf712765ed793c"
+      },
+      {
+        "path": "server/runtime-choice.test.ts",
+        "state": "present",
+        "sha256": "f520733df27269de076974106d9a43da03b74c4e0e06ac726ebfbfde6d421bcb"
+      },
+      {
+        "path": "server/runtime-choice.ts",
+        "state": "present",
+        "sha256": "3c5884f7208fc015587a3ad5aa7c3847cbcbb4b6de8b6d6a52d091703afb6466"
+      }
+    ],
+    "note": "scripts/start-server.sh at 5cd508670 runs node only for --node or SOVA_RUNTIME=node. Not run by me; server/runtime-choice.integration.test.ts covers the start (installer's commit)."
   }
 }

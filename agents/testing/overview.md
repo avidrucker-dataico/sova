@@ -116,7 +116,11 @@ environment every runner starts in, and the hermetic dev server.
   whose triggers the change touches. The data-file rule is `--changed` only; `--landing` keeps the
   whole everyday set. `pnpm test:all` runs both tiers. Named files run whatever their tier.
 - **Slow groups** (`scripts/test-groups.mjs`, one list for landing and `--changed`): **Chat
-  processes** (`trial`, `server/chat-runtime/trial-*.integration.test.ts`) and **Tours** (`tours`,
+  processes** (`trial`, `server/chat-runtime/trial-*.integration.test.ts`, and the Settings proof's two
+  real-process checks, `server/settings-proof/project-session-modes.integration.test.ts` and
+  `team-role-fallback.integration.test.ts`, also triggered by the Profiles declarations, the default profile,
+  mode.json's store, a coding session's mode, a verb run's start, the profile editor, provider-limits and the
+  team events' words) and **Tours** (`tours`,
   the `server/tours/*.integration.test.ts` files that drive Chrome), **Merge queue** (`merge-queue`) and
   **Forms in a browser** (`forms`, `server/settings-browser.integration.test.ts` and one
   forms-<area>-browser integration file per later area, helpers in `server/forms-browser.test.helper.ts`:
@@ -208,8 +212,9 @@ environment every runner starts in, and the hermetic dev server.
 - `pnpm test -- --fresh` (or `SOVA_FRESH=1`) runs everything and still remembers the passes. Only a
   full pass is kept (no failing or skipped test, the guard refused nothing, not killed at its limit,
   no edit of the tree while it ran); a narrowed run (`-t`, another `--timeout`, `SOVA_TEST_GUARD`
-  other than enforce) reuses and keeps nothing; nor does `--runtime node` or a run started from
-  inside a test.
+  other than enforce) reuses and keeps nothing; nor does `--runtime node`, a run started from
+  inside a test, or one in a copy inside another repository's checkout (a worktree's `.cache`: Git's
+  fingerprint of the parent doesn't hold the copy's files).
 - **A test that runs git on this checkout's own repository** (its commits, index, branches, master:
   `git show HEAD:…`, `ls-files`, `merge-base HEAD master`, `status`) always runs: the tier guard
   notes it (`history` in `.cache/test-audit.json`) and its pass is never kept. Only `rev-parse` asking
@@ -234,6 +239,14 @@ environment every runner starts in, and the hermetic dev server.
   dir links none, so under the knob nothing but Sova's mode engine is added and a test loads only what it
   links or lists. It never turns off the remap to Sova's own copy nor the mode engine. Nothing outside the
   runner sets it, so a live server's chats never have it; `own-extensions.test.ts` runs without it.
+
+- **New chats start in normal in tests**: a test's agent dir is always fresh, which a real first start takes for a
+  new user's (server/first-start.ts: Delegate, align and vis). `testEnv`, `startHermeticServer`, `dev:hermetic`
+  and the scripts that start throwaway servers set `SOVA_NEW_USER_MODES=off`, which skips that decision. To drive
+  a new user's computer, pass `env: {SOVA_NEW_USER_MODES: "on"}` to `startHermeticServer` and remove the
+  `subagent-profiles.json` and `subagent-profiles-default.json` it seeds in `prepare` (they mark an existing
+  user), or run `SOVA_NEW_USER_MODES=on pnpm run dev:hermetic` on an `.agent` no server ran on yet. A
+  `mode-first.json` a test writes itself counts whatever the switch says.
 
 - Every test runner starts in a throwaway home (`hermetic-env.mjs`: `pnpm test` loads it with
   `--import`, the extension runners import it first). A session that itself runs on an added Claude
@@ -261,8 +274,13 @@ environment every runner starts in, and the hermetic dev server.
   dialogs): browser tests fail saying so, and the confined cases in `sandbox.integration.test.ts` and
   `sandbox-runtime.integration.test.ts` skip (`macConfinedBrowserSkip`). A test that only needs the
   server's choice stands in a file of its own (`runner.test.ts`).
-- `scripts/install.test.sh` sets `SOVA_APP_SYSTEM_APPS` to an empty folder of its own, so its Darwin
-  cases never pick the Mac's `/Applications` browsers; keep it exported for any new Darwin case.
+- The installer (`scripts/install.sh`) has no test in the suite: `scripts/install-check/run.mjs`,
+  run by hand before a release or after a change to the installer, installs a commit on bare Arch,
+  Debian, Ubuntu and Fedora containers (by hand at a terminal, unattended, unattended with
+  something missing, and an upgrade from v0.22.1 as Settings does it); see its README. It needs
+  Docker or Podman and the network, so it isn't in run-tests' patterns or the merge checks. The
+  suite keeps only what checks Sova's own code against what the installer leaves:
+  `server/updates/install-kind.test.ts` and `server/runtime-choice.integration.test.ts`.
 - Chrome puts named Unix sockets under `TMPDIR`, and `assertTourBrowserTempPath`
   (`server/tours/browser.ts`) refuses a base whose socket path would pass 100 bytes. Run them with a
   short temp dir outside any repository, e.g. `TMPDIR=/dev/shm/q` (create it first); a sandboxed

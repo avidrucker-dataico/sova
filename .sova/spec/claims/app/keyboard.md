@@ -109,7 +109,8 @@ What each default key of the table does, where no other claim owns it:
   Option+↓/↑ then switch session instead of moving the caret by a paragraph, and Settings → Keyboard
   says so on their rows; `j` / `k` open them too once the person binds them) open the next or previous session in the sessions list as it is drawn: its regions and
   groups in their order, folded ones skipped. With the pane not drawn (folded to the spine, or a
-  phone's other page), the list's own order. It stops at either end (a held key doesn't wrap).
+  phone's other page), the list's own order, without any session the list would leave out: by
+  the host filter, the person menu, a search, or an extension's filter (§app.session-list/extension-filter). It stops at either end (a held key doesn't wrap).
   From no session, next opens the first and previous the last. The new row is scrolled into view,
   and focus moves with it when a session row had focus.
 - **Pages:** `Alt+G` then `s` Settings, `p` Projects, `o` the Overseer, `u` Usage, `a` Agents. On a
@@ -242,7 +243,7 @@ Sova's defaults can change from one release to the next; the keys in the saved s
 
 ## §app.keyboard/settings-tab — Settings → Keyboard
 
-A Settings tab, **Keyboard**, right after Themes in the rail (§app/settings-dialog). It saves each
+A Settings tab, **Keyboard**, whose place in the rail is the screen list's (§app/settings-dialog). It saves each
 change as it is made, with no Save Changes (§app.settings-dialog/save-bar). Ways in: the rail, the
 palette's Edit keys and its "Settings → Keyboard" view, a palette row's **Change key…**
 (§app.command-palette/row-menu), and the shortcut sheet's **Edit Keys**.
@@ -270,7 +271,9 @@ palette's Edit keys and its "Settings → Keyboard" view, a palette row's **Chan
     sets. Delete one first." `Esc` in the name field closes it.
 - **The rows:** every action the table lets the person change, grouped **Navigation**, **Pages**,
   **Chat**, **Session details**, **Settings**, in the table's order: the action's name, what it
-  does, and its key in the set as a button ("Alt+D", "Alt+G then s", "No key"). On a Mac, a row whose
+  does, and its key in the set as a button ("Alt+D", "Alt+G then s", "No key"). The list is compact:
+  where there is room, the key sits beside the name and description rather than between them.
+  On a Mac, a row whose
   key is Alt with a key that types (a letter, a digit or punctuation; §app.keyboard/table) adds "Not
   while typing in a text box." to what it does. A row that fires in text boxes, whose key moves the
   caret there on this system, adds "In a text box it no longer moves the caret.": on a Mac, Next and
@@ -278,8 +281,8 @@ palette's Edit keys and its "Settings → Keyboard" view, a palette row's **Chan
   kept default has moved adds "Sova's default is now {key}." (or "… is now no key."), dismissed or not.
   **Find an action** ("Find an action or a key") narrows them: every word must be in the name, what
   it does, its group or its key. With none left: "{n} actions. None matches "{query}".", {n} being
-  the rows searched. On a narrow screen a row's words wrap and its key goes under them, so nothing a
-  row says is cut off.
+  the rows searched. On a narrow screen the key sits beside the name, with the description wrapping
+  underneath, so nothing a row says is cut off.
 - **Changing a key:** clicking it records a new one (§app.keyboard/recording). **Reset** on a row,
   **Reset All Keys** at the foot and the line about changed defaults are §app.keyboard/new-defaults.
 - **A clash already there:** a set made on another system can hold one here (a key it gave an
@@ -422,7 +425,6 @@ that Sova's defaults have changed and takes them, one row or a whole set at a ti
 
 | Button | Hover text |
 |---|---|
-| The composer's `plus` (§chat.composer/composer-flyout) | More Actions (Ctrl+K) |
 | The model indicator | {model} · thinking {level} · Change model & thinking (Ctrl+P) |
 | The Overseer button, toolbar and spine (§app.overseer/entry-button) | Overseer (Alt+O) |
 | The sessions pane's Collapse / Expand (§app.session-list/spine) | Collapse sessions pane (Ctrl+B) |
@@ -437,6 +439,8 @@ that Sova's defaults have changed and takes them, one row or a whole set at a ti
   The key is never part of an accessible name: the spine's New Session is named "New Session", and
   its key, as the set in force has it, is in `aria-keyshortcuts` in the standard form (`Alt+N`;
   `Meta` for ⌘ and `Control` for Ctrl; none for a two-key sequence).
-  A Mac shows `⌘` for Ctrl ("More Actions (⌘K)"). Off a Mac, Session details and its tabs read
+  The composer's `plus` (§chat.composer/composer-flyout) reads "More Actions", with no key: the
+  short menu it opens has none, and the command palette's key is not the plus's.
+  A Mac shows `⌘` for Ctrl ("Collapse sessions pane (⌘B)"). Off a Mac, Session details and its tabs read
   their default there ("Session details (Alt+Shift+D)", "Timeline (Alt+Shift+2)";
   §app.keyboard/table).

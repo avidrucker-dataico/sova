@@ -68,6 +68,19 @@ const freshAgentDir = () => {
 	return dir;
 };
 
+/** A Claude sign-in on this computer (a throwaway Claude Code directory, named by CLAUDE_CONFIG_DIR) until the returned call. */
+function signInClaude(): () => void {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "subagents-tests-claude-"));
+	fs.writeFileSync(path.join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: { accessToken: "t" } }));
+	const held = process.env.CLAUDE_CONFIG_DIR;
+	process.env.CLAUDE_CONFIG_DIR = dir;
+	return () => {
+		if (held === undefined) delete process.env.CLAUDE_CONFIG_DIR;
+		else process.env.CLAUDE_CONFIG_DIR = held;
+		fs.rmSync(dir, { recursive: true, force: true });
+	};
+}
+
 /** Every work kind on the harness chat's own model (pi/test/model at high), as mode-delegate.json. */
 const OWN_MODEL_ROUTES = { version: 1, profiles: Object.fromEntries(["planning", "investigation", "routine", "complex"].map((k) => [k, { primary: { backend: "pi", model: "test/model", effort: "high" }, fallback: null }])) };
 /**
@@ -443,6 +456,7 @@ test("agent_models discovers active Pi and native backend models with explicit e
 	h.ctx.modelRegistry.getAvailable = () => [{ provider: "ollama-cloud", id: "deepseek-v4.1-flash", name: "DeepSeek" }];
 	const backend = { ...fakeBackend([]), listModels: async () => { cliCalls++; return [{ id: "claude-opus-5-5", name: "Opus", efforts: ["low", "medium"] }]; } };
 	registerBackend(h.bus as any, backend);
+	const signedOut = signInClaude();
 	try {
 		const pi = await h.call("agent_models", { query: "deepseek 4.1 flash", backend: "pi" });
 		assert.equal(pi.details.models[0].id, "ollama-cloud/deepseek-v4.1-flash");
@@ -457,7 +471,52 @@ test("agent_models discovers active Pi and native backend models with explicit e
 		const limited = await h.call("agent_models", { limit: 1 });
 		assert.equal(limited.details.models.length, 1);
 		assert.equal(limited.details.totalMatches, 2 + claudeOffer().length);
+	} finally { signedOut(); await h.close(); }
+});
+
+test("agent_models leaves Claude out, on either backend, where no Claude login is connected, and says why when asked for it; a chat already on Claude keeps it", async () => {
+	const h = harness();
+	h.ctx.modelRegistry.getAvailable = () => [
+		{ provider: "ollama-cloud", id: "deepseek-v4.1-flash", name: "DeepSeek" },
+		{ provider: "claude-code-cli", id: "claude-opus-5-5", name: "Opus 5.5" },
+	];
+	const ids = async (params: Record<string, unknown> = {}) => {
+		const r = await h.call("agent_models", params);
+		return { ids: r.details.models.map((m: any) => `${m.backend}:${m.id}`).sort(), backends: r.details.backends, errors: r.details.errors, text: r.content[0].text as string };
+	};
+	const WHY = /no Claude login is connected on this computer/;
+	try {
+		const none = await ids();
+		assert.deepEqual(none.ids, ["pi:ollama-cloud/deepseek-v4.1-flash"]);
+		assert.deepEqual(none.backends, ["pi"]);
+		assert.doesNotMatch(none.text, /claude/i, "a plain list says nothing of Claude");
+		for (const params of [{ query: "opus" }, { backend: "claude-code" }]) {
+			const asked = await ids(params);
+			assert.deepEqual(asked.ids, [], JSON.stringify(params));
+			assert.match(asked.text, WHY, JSON.stringify(params));
+		}
+		assert.doesNotMatch((await ids({ query: "no such model" })).text, WHY, "a search Claude wouldn't have matched either");
+		const signedOut = signInClaude();
+		try {
+			const on = await ids();
+			assert.deepEqual(on.ids, [...claudeOffer().map((m) => `claude-code:${m.id}`), "pi:claude-code-cli/claude-opus-5-5", "pi:ollama-cloud/deepseek-v4.1-flash"].sort(), "signed in meanwhile: no reload needed");
+			assert.deepEqual(on.backends, ["pi", "claude-code"]);
+		} finally { signedOut(); }
+		h.ctx.model = { provider: "claude-code-cli", id: "claude-opus-5-5" };
+		assert.ok((await ids()).ids.includes("claude-code:claude-opus-5-5"), "the chat itself runs on Claude, whatever the files say");
 	} finally { await h.close(); }
+});
+
+test("a spawn that names no backend, model or effort runs on the chat's own, a Claude Code chat's included", async () => {
+	for (const [provider, id] of [["test", "model"], ["claude-code-cli", "claude-opus-5-5"]] as const) {
+		const h = harness();
+		h.ctx.model = { provider, id };
+		try {
+			await h.call("agent_spawn", { prompt: "go", wake: false });
+			const w = h.workers.at(-1);
+			assert.deepEqual([w.model, w.effort], [`${provider}/${id}`, "high"]);
+		} finally { await h.close(); }
+	}
 });
 
 test("/subagents and /agents only open the monitor: arguments are ignored, no model picker or editor text", async () => {
@@ -494,7 +553,7 @@ test("a claude-code team member is a pi worker on the Claude Code provider: its 
 		});
 		const w = h.workers[1]; // after Sova's coordinator
 		assert.equal(w.backend, "pi");
-		assert.equal(w.model, "claude-code-cli/claude-sonnet-5-5");
+		assert.equal(w.model, "claude-code-cli/claude-sonnet-5-6");
 		assert.equal(w.effort, "xhigh");
 		assert.deepEqual(w.tools, ["read", "find", "bash"]);
 		assert.ok(w.extensions.includes(MEMBER_EXTENSION));
@@ -510,7 +569,7 @@ test("claude-code spawns: catalog ids, Claude tool names, effort and backendOpti
 	try {
 		h.ctx.modelRegistry.find = () => undefined; // the child registers the provider itself
 		await h.call("agent_spawn", { prompt: "old id", backend: "claude-code", model: "opus[1m]", wake: false });
-		assert.equal(h.workers[0].model, "claude-code-cli/claude-opus-5-5", "an old id runs as its catalog id");
+		assert.equal(h.workers[0].model, "claude-code-cli/claude-opus-5-6", "an old id runs as its catalog id");
 		assert.equal(h.workers[0].effort, "medium");
 		assert.deepEqual(h.workers[0].tools, ["read", "bash", "edit", "write", "grep", "find", "ls"]);
 		await h.call("agent_spawn", { prompt: "plan", backend: "claude-code", backendOptions: { permissionMode: "plan" }, wake: false });
@@ -772,6 +831,7 @@ test("model policy disables providers and models for spawns, teams and discovery
 	const writePolicy = (providers: string[], models: string[]) =>
 		fs.writeFileSync(policyFile, JSON.stringify({ version: 1, disabledProviders: providers, disabledModels: models }));
 	const h = harness(eventBus(), { policyFile });
+	const signedOut = signInClaude();
 	h.ctx.modelRegistry.getAvailable = () => [
 		{ provider: "test", id: "model", name: "Test Model" },
 		{ provider: "zai", id: "glm-5.3", name: "GLM" },
@@ -825,6 +885,7 @@ test("model policy disables providers and models for spawns, teams and discovery
 		// Nothing but the two allowed controls ever started.
 		assert.equal(h.workers.length, 2);
 	} finally {
+		signedOut();
 		fs.rmSync(dir, { recursive: true, force: true });
 		await h.close();
 	}
@@ -2702,7 +2763,7 @@ test("team members get a parent-issued identity, private mailbox and only the me
 		// A Claude member is a pi worker on the Claude Code provider: the member extension, the identity in its env.
 		assert.equal(created.length, 0, "no native Claude process");
 		const claude = h.workers.find((w: any) => w.id === "ag_04");
-		assert.equal(claude.model, "claude-code-cli/claude-sonnet-5-5");
+		assert.equal(claude.model, "claude-code-cli/claude-sonnet-5-6");
 		assert.deepEqual(claude.extensions, [MARKER_EXTENSION, PROVIDER_LIMITS_EXTENSION, MODEL_LEVELS_EXTENSION, MEMBER_EXTENSION, CLAUDE_CODE_EXTENSION]);
 		assert.equal(claude.mcpServers, undefined);
 		const writer = h.memberOf("ag_04")!;
@@ -3034,7 +3095,7 @@ test("a remote session's workers run on the target: pi and claude-code workers l
 		await h.call("agent_spawn", { prompt: "claude task", backend: "claude-code", tools: ["Read"], systemPrompt: "be terse", cwd: "sub/dir" });
 		const claude = h.workers[1];
 		assert.equal(created.length, 0, "no native Claude process");
-		assert.equal(claude.model, "claude-code-cli/claude-sonnet-5-5");
+		assert.equal(claude.model, "claude-code-cli/claude-sonnet-5-6");
 		assert.deepEqual(claude.tools, ["read"], "Claude's names map to Sova's, which run on the target");
 		assert.deepEqual(claude.extensions, [MARKER_EXTENSION, PROVIDER_LIMITS_EXTENSION, MODEL_LEVELS_EXTENSION, REMOTE_EXTENSION, CLAUDE_CODE_EXTENSION]);
 		assert.deepEqual(claude.flags, { target: "box", [CLAUDE_CODE_PROVIDER_FLAG]: true });
@@ -3268,7 +3329,7 @@ test("pin: with the sandbox off and no worktree, a claude-code worker's launch o
 		h.bus.emit(SANDBOX_STATE_EVENT, SANDBOX_OFF);
 		await h.call("agent_spawn", { prompt: "claude task", backend: "claude-code", systemPrompt: "be terse", wake: false });
 		const want = {
-			model: "claude-code-cli/claude-sonnet-5-5", effort: "medium", tools: ["read", "bash", "edit", "write", "grep", "find", "ls"], systemPrompt: "be terse",
+			model: "claude-code-cli/claude-sonnet-5-6", effort: "medium", tools: ["read", "bash", "edit", "write", "grep", "find", "ls"], systemPrompt: "be terse",
 			extensions: [MARKER_EXTENSION, PROVIDER_LIMITS_EXTENSION, MODEL_LEVELS_EXTENSION, CLAUDE_CODE_EXTENSION], forkSession: undefined,
 			backendOptions: undefined, flags: { [CLAUDE_CODE_PROVIDER_FLAG]: true }, backend: "pi", groupId: "run_01", name: "agent", task: "claude task", cwd: h.ctx.cwd, wake: false,
 		};
@@ -3656,7 +3717,7 @@ test("a host's own chats (the no-helper-profile flag): with no default chosen, t
 		process.env.CLAUDE_CONFIG_DIR = claudeDir;
 		try {
 			const user = await run({});
-			assert.match(user.text, /\n {2}Coordinator: role "coordinator", primary claude-code · claude-opus-5-5 · medium, fallback none\n/, "the built-in Claude profile");
+			assert.match(user.text, /\n {2}Coordinator: role "coordinator", primary claude-code · claude-opus-5-6 · medium, fallback none\n/, "the built-in Claude profile");
 			const ownSignedIn = await run({ "no-helper-profile": true });
 			assert.match(ownSignedIn.text, /^Team defaults: [^\n]*no helper profile/, "Sova's own chats: still none");
 		} finally {
@@ -5257,6 +5318,39 @@ test("mode: pi and another backend's workers get the parent's worker prompt last
 		assert.equal(h.workers[1].systemPrompt, `BRIEF\n\n${WORKER_BLOCK}`, "a switch never reaches a running worker");
 		assert.deepEqual(manifestOf(h, "ag_07")[0].modes, []);
 	} finally { await h.close(); }
+});
+
+test("mode: each spawn asks for the worker modes again, so what changed since the last announcement reaches the next worker; with no one answering, the last announcement stands", async () => {
+	// What the engine would answer now: a setting saved since load (the plan hand-off's file) changes it, with no announcement.
+	const bus = eventBus();
+	let now: ModeWorkerEvent = SPEC_OFF;
+	let asked = 0;
+	bus.on(MODE_WORKER_DISCOVER_EVENT, (d: any) => { if (d?.version === 1) { asked++; bus.emit(MODE_WORKER_EVENT, now); } });
+	const h = harness(bus);
+	try {
+		await h.call("agent_spawn", { prompt: "pi task", systemPrompt: "BRIEF" });
+		assert.equal(h.workers[0].systemPrompt, "BRIEF", "as announced at load");
+		now = SPEC_ON;
+		const before = asked;
+		await h.call("agent_spawn", { prompt: "pi task", systemPrompt: "BRIEF" });
+		assert.equal(asked, before + 1, "asked once more, at the spawn");
+		assert.equal(h.workers[1].systemPrompt, `BRIEF\n\n${WORKER_BLOCK}`, "the answer given at the spawn, read before the batch takes its snapshot");
+		assert.equal(h.workers[0].systemPrompt, "BRIEF", "a running worker keeps what it started with");
+	} finally { await h.close(); }
+
+	// A plain pi terminal: nothing answers the ask, and each spawn takes the newest announcement, exactly as before.
+	const quiet = eventBus();
+	const asks: unknown[] = [];
+	quiet.on(MODE_WORKER_DISCOVER_EVENT, (d) => asks.push(d));
+	const q = harness(quiet);
+	try {
+		await q.call("agent_spawn", { prompt: "pi task", systemPrompt: "BRIEF" });
+		assert.equal(q.workers[0].systemPrompt, "BRIEF", "no announcement: the brief alone");
+		quiet.emit(MODE_WORKER_EVENT, SPEC_ON);
+		await q.call("agent_spawn", { prompt: "pi task", systemPrompt: "BRIEF" });
+		assert.equal(q.workers[1].systemPrompt, `BRIEF\n\n${WORKER_BLOCK}`, "the newest announcement");
+		assert.deepEqual(asks, [{ version: 1 }, { version: 1 }, { version: 1 }], "the same ask as at load, once per spawn: no new event or payload");
+	} finally { await q.close(); }
 });
 
 test("mode: the worker modes are asked for at load; a remote claude-code worker gets its brief, then the block", async () => {

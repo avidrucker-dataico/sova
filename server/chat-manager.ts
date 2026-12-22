@@ -1,5 +1,6 @@
 import { CREATE_SETTINGS_TOOL, createSettingsTool } from "./create-settings-tool";
 import { ANTIGRAVITY_COMPACT_REFUSAL, ANTIGRAVITY_REWIND_REASON, modelCapabilities } from "../shared/antigravity";
+import { fireworksModelName, namedModel, providerWord } from "../shared/fireworks";
 import { randomUUID } from "node:crypto";
 import { closeSync, existsSync, openSync, readFileSync, readSync } from "node:fs";
 import { homedir } from "node:os";
@@ -27,7 +28,7 @@ import { appliesAfter, type BranchEntries, chatModeOf, CREATE_NOT_TAKEN, default
 import { loadDefaults } from "./web-defaults";
 import { subagentProfilesInfo, requireSubagentProfile, saveSubagentProfileDefault } from "./subagent-profiles";
 import { restorePick, pickEntryFor, shortModel } from "../pi-config/extensions/subagents/subagent-profiles.ts";
-import { isBuiltinProfileId } from "../pi-config/extensions/subagents/builtin-profiles.ts";
+import { isBuiltinProfileId, shippedChatModel } from "../pi-config/extensions/subagents/builtin-profiles.ts";
 /** The profile a chat is on when it names none: Off (§chat.subagent-profiles/off). */
 /** No profile to name: a chat whose helpers can't be named (Sova's own chats, which show no picker, or a library that
     can't be read), or one with no helper profile at all (nothing chosen, no account connected). An older build's Off
@@ -41,7 +42,7 @@ import { claudeSpawnModels, WorkerContextReader, withWorkerContext } from "./wor
 import { resumeWorker, type ResumeOutcome } from "./worker-resume";
 import { applySandbox, onSandboxAppend, sandboxInfo, sandboxMessage, type SandboxHost } from "./sandbox-state";
 import type { SandboxState } from "../pi-config/extensions/sandbox/state.ts";
-import { chatClaudeLogin, chooseLogin, claudeLoginAfterHello, claudeLoginMessage, hostLoginPool, isClaudeLoginEntry, LoginPick, loginName, loginReservationRefusal, pullStep, type LoginPool } from "./claude-login-state";
+import { chatClaudeLogin, chooseLogin, claudeLoginAfterHello, claudeLoginMessage, followClaudeLogins, hostLoginPool, isClaudeLoginEntry, LoginPick, loginName, loginReservationRefusal, pullStep, type LoginPool } from "./claude-login-state";
 
 import { rowsOfEntry } from "./transcript";
 import { encodedRows, rowsOfBranch } from "./transcript-rows";
@@ -156,9 +157,9 @@ const playbookCardNoteHere = async (sessionId: string): Promise<string | null> =
 const cardNoteHere = async (sessionId: string, since: string | null): Promise<string | null> =>
   (await import("./merge-queue/card-note")).withMergeCardNote((await import("./transcript-cards")).cardNoteFor(sessionId, since), sessionId, since);
 import { noteUsageSession, registerUsageSession, resolveUsageAttribution } from "../pi-config/extensions/llm-inflight/attribution.ts";
-import { reviewSaved } from "./web-settings";
+import { webInForce } from "./web-settings";
 import { visToolsWanted } from "../pi-config/extensions/mode/minor.ts";
-import { alignForPick } from "./align-settings";
+import { alignInForcePick } from "./align-settings";
 import { agentRoot, stateRoot } from "./state-root";
 import { ARCHIVED_REFUSAL } from "./archived-sessions";
 import { SendKeys } from "./send-keys";
@@ -295,11 +296,22 @@ function sessionFlags(cwd: string, outline = true, linkTools: "member" | "legacy
   const target = targetOfCwd(cwd);
   if (target) flags.target = target;
   flags.claudeCode = true;
-  if (launch ? launch.review : reviewSaved()) flags.review = true;
+  if (launch ? launch.review : webInForce()["alignment.review"].value) flags.review = true;
   if (launch) flags.alignVisuals = launch.visuals;
   flags.slimTools = true;
   if (linkOrigin) flags.link = { origin: linkOrigin, token: linkToken ?? sovaToken(), tools: linkTools };
   return flags;
+}
+
+/**
+ * The launch flags a chat's runtime is built with (its build's `flags`): sessionFlags, then what its kind adds. A special
+ * loadout (the Overseer's own chat) keeps the long tool forms; the merge thread its sandbox (MERGE_THREAD_FLAGS); a
+ * Transport agent's chat its scope (`agent`, read last, as agentLaunchFlags answers); Sova's machine-facing chats no reply
+ * shape; those and the special loadouts no built-in helper profile. The one builder of a chat's launch flags, and its
+ * hand-off record's.
+ */
+export function launchFlagsOf(i: { cwd: string; outline: boolean; linkTools: "member" | "legacy"; launch?: AlignLaunchData; special: boolean; named: ReturnType<typeof sovaNamedKind>; agent: () => Partial<OpenFlags> | null }): OpenFlags {
+  return { ...sessionFlags(i.cwd, i.outline, i.linkTools, i.launch), ...(i.special ? { slimTools: false } : {}), ...(i.named === "merge-thread" ? MERGE_THREAD_FLAGS : {}), ...(i.agent() ?? {}), ...(i.named ? { replyShapeOff: true } : {}), ...(i.special || i.named ? { noHelperProfile: true } : {}) };
 }
 
 /** The extension flags a runtime is handed: none for a loadout that loads no extension (a flag
@@ -324,7 +336,7 @@ export function alignLaunchOf(state: Pick<SessionState, "branch" | "file">): Ali
   const recorded = state.file().first(ALIGN_LAUNCH)?.data;
   if (recorded) return { data: recorded, recorded: true };
   const pick = state.branch().latest(SUBAGENT_PROFILE)?.data.profile;
-  return { data: { v: 1, review: reviewSaved(), visuals: alignForPick(pick).visuals }, recorded: false };
+  return { data: { v: 1, review: webInForce()["alignment.review"].value, visuals: alignInForcePick(pick)["alignment.visuals"].value }, recorded: false };
 }
 
 /** The extensions every ordinary session loads beyond pi-config's: resource monitoring, inherited
@@ -1444,6 +1456,8 @@ class ChatSession {
   /** What this chat's align mode started with (review, Visuals), set by openSession; null in a chat built
       without it (tests), which then reads the vis tools from its mode alone and sends no `alignReview`. */
   alignLaunch: AlignLaunch | null = null;
+  /** The launch flags its runtime's last build handed pi (read only by the chat's hand-off record): null until one is read. */
+  handedFlags: () => OpenFlags | null = () => null;
   /** The `sova-loadout` entry this runtime was built with, and the loader's unfiltered lists
       (§chat.transcript/setup-card-toggles). Null for a special session, which keeps its own loadout. */
   loadoutState: LoadoutState | null = null;
@@ -2497,6 +2511,8 @@ class ChatSession {
     return {
       type: "profile",
       profile: data?.profile ?? null,
+      ...(data?.profile?.custom && data.base !== undefined ? { base: data.base } : {}),
+      ...(data?.workers ? { workers: data.workers } : {}),
       ...(data?.by ? { by: data.by } : {}),
       locked: !this.isPristine(),
       pickable: !this.special && !live,
@@ -2884,6 +2900,7 @@ class ChatSession {
     // helpers alone is named by the helpers it runs, so its label follows.
     if (entry) this.harness.state.append(SUBAGENT_PROFILE, entry.data);
     markOwned(this.path);
+    if (entry) this.broadcastChatProfile();
     return { ...this.subagentProfileInfo(), applies: this.harness.isRunning() ? "after-turn" as const : "now" as const };
   }
 
@@ -2933,6 +2950,7 @@ class ChatSession {
   chatProfileState(): ChatProfileState {
     const on = this.chatProfileOn();
     const model = this.harness.model()?.ref;
+    const helpers = this.hasModeOwner() ? this.subagentProfileInfo().current.id : null;
     const p = this.pendingSwitch;
     return {
       current: {
@@ -2943,6 +2961,7 @@ class ChatSession {
         ...(model ? { model } : {}),
         ...(on.model ? { profileModel: on.model } : {}),
         ...("libraryId" in on && on.libraryId ? { libraryId: on.libraryId } : {}),
+        ...(helpers && helpers !== "off" ? { helpers } : {}),
       },
       ...(p ? { pending: { id: p.id, ...(p.key ? { key: p.key } : {}), name: p.name, helpers: p.helpers, setsModel: !!p.model } } : {}),
       ...this.switchOutcome,
@@ -2983,10 +3002,12 @@ class ChatSession {
       return { ok: false, status: 400, error: err instanceof Error ? err.message : String(err) };
     }
     if (!t.model) return { ok: true };
-    const denial = modelDenial(readModelPolicy(), t.model);
+    // A built-in profile's own chat model runs as this Claude Code can run it (Opus 5.5 where it lacks Opus 5.6).
+    const ref = shippedChatModel(t.model);
+    const denial = modelDenial(readModelPolicy(), ref);
     if (denial) return { ok: false, status: 400, error: denial };
-    const found = await this.harness.findModel(t.model).catch(() => null);
-    if (!found?.ok) return { ok: false, status: 400, error: `No credentials here for ${shortModel(t.model)}.` };
+    const found = await this.harness.findModel(ref).catch(() => null);
+    if (!found?.ok) return { ok: false, status: 400, error: `No credentials here for ${fireworksModelName(t.model) ?? shortModel(t.model)}.` };
     // The lookup was async: a TUI or another writer may have appeared meanwhile.
     const again = this.profileSwitchRefusal();
     if (again) return { ok: false, status: 409, error: again };
@@ -3053,7 +3074,11 @@ class ChatSession {
     const pick = this.switchPickOf(t);
     // Helpers it already runs: its own pick, or the default's it follows (pinning them would change nothing now).
     const samePick = pick === undefined || pick === this.subagentPick || (this.subagentPick === undefined && pick === this.subagentProfileInfo().current.id);
-    return on.id === t.id && !edited && samePick;
+    // On it by its helpers alone (no switch or start named it whole: a chat made while no default was chosen): its
+    // model and effort are still the chat's own, so a target that sets others changes them.
+    const helpersOnly = on.libraryId !== undefined && on.model === undefined;
+    const ownModels = helpersOnly && ((!!t.model && shippedChatModel(t.model) !== ref) || (!!t.thinking && t.thinking !== this.harness.thinking()));
+    return on.id === t.id && !edited && samePick && !ownModels;
   }
 
   private async applyProfileSwitch(t: ProfileSwitchTarget, model: HarnessModel | undefined): Promise<{ ok: true } | { ok: false; status: 409; error: string }> {
@@ -3069,7 +3094,8 @@ class ChatSession {
       if (t.thinking && t.thinking !== this.harness.thinking()) this.harness.setThinking(t.thinking);
       const entry = pick !== undefined ? pickEntryFor(this.extensionBranch(), pick) : null;
       if (entry) this.harness.state.append(SUBAGENT_PROFILE, entry.data);
-      const named: ChatProfileEntryData = { v: 1, id: t.id, ...(t.key ? { key: t.key } : {}), name: t.name, ...(t.model ? { model: t.model } : {}), ...(t.thinking ? { thinking: t.thinking } : {}) };
+      // The model it set the chat to (a built-in's runs as this Claude Code can run it), so the chat isn't "edited".
+      const named: ChatProfileEntryData = { v: 1, id: t.id, ...(t.key ? { key: t.key } : {}), name: t.name, ...(t.model ? { model: shippedChatModel(t.model) } : {}), ...(t.thinking ? { thinking: t.thinking } : {}) };
       this.harness.state.append(CHAT_PROFILE, named);
     } catch (err) {
       // All or nothing: never the new model with the old helpers. Put the model and effort back.
@@ -4914,6 +4940,24 @@ const sessions = new Map<string, Promise<ChatSession>>();
 /** Fully opened runtimes by canonical path (pending opens are not here), for sync busy lookups. */
 const held = new Map<string, ChatSession>();
 
+/**
+ * The Claude logins file, followed from the first chat this process holds (server/claude-login-state.ts
+ * followClaudeLogins): when it changes (a login renamed, its Use switched, the order, a login added or removed), every
+ * held chat tells its tabs its login again, as a login entry does, so a page already open shows the new one.
+ */
+let loginsFollow: { dir: string; stop: () => void } | null = null;
+function followLogins(): void {
+  const dir = agentRoot();
+  if (loginsFollow?.dir === dir) return;
+  loginsFollow?.stop();
+  loginsFollow = {
+    dir,
+    stop: followClaudeLogins(() => {
+      for (const chat of heldChats()) chat.broadcast(chat.loginMessage());
+    }),
+  };
+}
+
 /** Close a held runtime for good (archive/close): any open tab is told to reconnect, and the
     session reopens on demand. A running turn is aborted and its workers die with it. */
 export async function disposeHeldChat(path: string, message: string): Promise<boolean> {
@@ -5383,7 +5427,7 @@ async function openLocked(path: string, onDisposed: () => void, onStep: (step: s
       // Those and the special loadouts (the Overseer's own chat): no built-in helper profile while no default is chosen.
       // A Transport agent's chat (§app.transport/agent): its sandbox On from its first tool call, confined to its scope.
       // A special loadout (the Overseer's own chat) keeps the long tool forms: no slim tools flag.
-      flags: () => ({ ...sessionFlags(cwd, outline, linkTools, launch.data ?? undefined), ...(special ? { slimTools: false } : {}), ...(sovaNamedKind(snap) === "merge-thread" ? MERGE_THREAD_FLAGS : {}), ...(agentLaunchFlags(stateRoot(), read.id, path) ?? {}), ...(sovaNamedKind(snap) ? { replyShapeOff: true } : {}), ...(special || sovaNamedKind(snap) ? { noHelperProfile: true } : {}) }),
+      flags: () => launchFlagsOf({ cwd, outline, linkTools, launch: launch.data ?? undefined, special: !!special, named: sovaNamedKind(snap), agent: () => agentLaunchFlags(stateRoot(), read.id, path) }),
       // Removals: the SDK's excludeTools, a filter on the registry itself, so no extension's
       // setActiveTools or re-registration brings a removed tool back.
       // The look-alikes join them, never the profile's own list (what the profile card says it removed).
@@ -5400,7 +5444,9 @@ async function openLocked(path: string, onDisposed: () => void, onStep: (step: s
         if (read.branch().some((h) => h.kind === "user")) return null;
         const opening = openingChoices.get(path);
         openingChoices.delete(path);
-        const defaults = spec ? { model: spec.model ?? undefined, thinking: spec.thinking ?? undefined } : { ...loadDefaults(), ...opening };
+        const saved = spec ? { model: spec.model ?? undefined, thinking: spec.thinking ?? undefined } : { ...loadDefaults(), ...opening };
+        // A saved built-in profile's chat model opens as this Claude Code can run it.
+        const defaults = { ...saved, ...(saved.model ? { model: shippedChatModel(saved.model) } : {}) };
         return {
           // A stored default the user has since turned off is stale like any other: skipped here, so
           // the session opens on pi's own default rather than on a model it would refuse to send with.
@@ -5459,7 +5505,14 @@ async function openLocked(path: string, onDisposed: () => void, onStep: (step: s
       }
     : build;
   try {
-    const host = new PiChatHost(await file.start(openCwd, placed));
+    // What pi is handed as the flags, kept as it reads them (the chat's hand-off record reads them back).
+    const handed: { flags: OpenFlags | null } = { flags: null };
+    const host = new PiChatHost(
+      await file.start(openCwd, async (o) => {
+        const b = await placed(o);
+        return { ...b, flags: () => (handed.flags = b.flags()) };
+      }),
+    );
     let unregisterUsage: (() => void) | undefined;
     const chat = new ChatSession(path, host, () => {
       unregisterUsage?.();
@@ -5467,6 +5520,7 @@ async function openLocked(path: string, onDisposed: () => void, onStep: (step: s
       onDisposed();
     });
     chat.sendKeys = sendKeys;
+    chat.handedFlags = () => handed.flags;
     chat.cwdFallback = fallback;
     chat.modesApply = modes.applies;
     chat.modesSource = () => modes.handle;
@@ -5498,6 +5552,7 @@ async function openLocked(path: string, onDisposed: () => void, onStep: (step: s
         throw err;
       }
       held.set(path, chat);
+      followLogins();
       sessionsChanged();
       return chat;
     }
@@ -5540,6 +5595,7 @@ async function openLocked(path: string, onDisposed: () => void, onStep: (step: s
       if (local) await localSpecials?.opened?.(kind, chat);
     }
     held.set(path, chat);
+    followLogins();
     sessionsChanged(); // its row now carries `chat` (heldChatState)
     return chat;
   } catch (err) {
@@ -5556,6 +5612,10 @@ async function openLocked(path: string, onDisposed: () => void, onStep: (step: s
   }
 }
 
+/** Why a worker didn't start on `model`, as its row and the chat that started it read it. */
+export const workerModelNotSet = (model: string, err: unknown): string =>
+  `Model ${namedModel(model)} could not be set on the worker (${err instanceof Error ? err.message : String(err)}); the task was not started. The ${providerWord(model.slice(0, model.indexOf("/")))} provider must be registered in the worker (the claude-code extension with --claude-code-provider).`;
+
 /**
  * A worker's model when the open could not take it (a `claude-code-cli` id the catalog lacks: its
  * provider registers it at session_start, after the build), and its thinking again on that model, set
@@ -5566,10 +5626,7 @@ async function bringWorkerModel(chat: ChatSession, w: WorkerSpec): Promise<void>
   try {
     await chat.setModelRef(w.model);
   } catch (err) {
-    const provider = w.model.slice(0, w.model.indexOf("/"));
-    throw new Error(
-      `Model ${w.model} could not be set on the worker (${err instanceof Error ? err.message : String(err)}); the task was not started. The ${provider} provider must be registered in the worker (the claude-code extension with --claude-code-provider).`,
-    );
+    throw new Error(workerModelNotSet(w.model, err));
   }
   if (w.thinking) chat.setThinking(w.thinking);
 }

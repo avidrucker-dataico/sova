@@ -3,6 +3,7 @@
 import "./log-time-boot"; // before anything logs: each line carries its time where the journal doesn't stamp it
 import "./stall-recorder-boot"; // first, so it sees the rest load
 import "./own-folder-guard-boot";
+import "./first-start-boot"; // before anything else writes the state root: is whoever starts Sova here new to it?
 import { installSpawnCounter } from "./idle-readout";
 import { rmSync } from "node:fs";
 import type { Server } from "node:http";
@@ -12,6 +13,7 @@ import { buildApp, SERVER_HEAD, SERVER_RUNTIME } from "./app";
 import { statingOwnNumber } from "./wire-gate";
 import { readBranch } from "./harness/pi/reader";
 import { extensionEntries } from "./harness/pi/state";
+import { startFireworks } from "./harness/pi/fireworks";
 import { startModelCheck } from "./harness/pi/model-sync";
 import { onClaudeModelsChanged } from "./claude-models-sync";
 import { startClaudeTableCheck } from "./claude-table";
@@ -46,16 +48,17 @@ import { acquireChatHandle, chatHandle, chatHandles, chatsReady, disposeAllChats
 import { receiverSpecial, startTopicDelivery } from "./topic-delivery";
 import { projectOverseerOfPath } from "./project-overseer-store";
 import { agentRoot, stateRoot } from "./state-root";
+import { seedSandboxPolicy } from "./sandbox-seed";
 import { noteStallHead, noteStallShutdown, stallGauge } from "./stall-recorder";
 import { cappedWebSocket } from "./runtime-quirks";
-import { decodeWorkers, teamDuties, invalidateUsageMemo, recordUsage, usageRefreshBusy } from "./insights";
+import { invalidateUsageMemo, recordUsage, usageRefreshBusy } from "./insights";
 import { startUsagePoller } from "./usage-poll";
 import { startAntigravityUsagePoller } from "./antigravity/status";
 import { usageHistory } from "./usage-history";
 import { readCache } from "../pi-config/extensions/usage-status/fetch.ts";
 import { startSharedUsageHelper, stopSharedUsageHelper } from "./usage-helper/client";
 import { wireRequestChats } from "./owner-request-chat";
-import { cachedTitleOf, getSessionSummary, idOf, indexedSessionPaths, lastListedRows, lastReplyOf, listedSessionAt, listSessions, onRowsBuilt, listSessionsTracked, listStamps, monitorFixedOf, onSessionArchived, onSummaryLineChanged, saveSummariesOnStop, savedListing, setWorkerStopper, startSavedListing, trackSessionFiles } from "./sessions-index";
+import { cachedTitleOf, getSessionSummary, idOf, indexedSessionPaths, lastListedRows, listSessions, onRowsBuilt, listSessionsTracked, listStamps, monitorFixedOf, onSessionArchived, onSummaryLineChanged, saveSummariesOnStop, savedListing, setWorkerStopper, startSavedListing, trackSessionFiles } from "./sessions-index";
 import { hotFolders } from "./session-watch-scope";
 import { startArchiveCompression } from "./archive-compress/start";
 import { serverStart } from "./project-services/self-host";
@@ -71,7 +74,6 @@ import { startTrustedListeners, stopTrustedListeners } from "./networks/listener
 import { startLinkReach, stopLinkReach } from "./link-reach/carry";
 import { setTailscaleAsk } from "./networks/probe";
 import { detachChatHost, startChatHost, stopWorkersOf, wakeOwnerOf, workerChatsOf } from "./chat-host";
-import { sliceTree } from "./agent-slices";
 import { agentCpu } from "./agent-cpu";
 import { macCpu } from "./agent-cpu-mac";
 import { expectChatRouter } from "./chat-handle";
@@ -87,12 +89,14 @@ import { setSovaPort } from "./extensions";
 import { startExtensionKeys } from "./extension-keys";
 import { startExtensionLoader } from "./extension-loader";
 import { startUpdates } from "./updates/routes";
-import { decisionRuntime, decisions, decisionSettings, decisionsReady, redactForOutside } from "./decide-runtime";
+import { decisionRuntime } from "./decide-runtime";
 import { watchDecisionProviders } from "./decide-availability";
 import { AttentionSignals } from "./attention-signals";
-import { sessionOwnMessages } from "./message-input";
+import { attentionSignalsDeps, mergeFollowUpDeps } from "./attention-signals-wiring";
+import { meshAuthNames } from "./auth-hosts-wiring";
+import { applyAgentCpuAtStart, monitorChecksSlice } from "./agent-cpu-wiring";
 import { MessageLabeller } from "./message-labeller";
-import { messageLabelStore } from "./message-labels";
+import { messageLabellerDeps } from "./message-labeller-wiring";
 import { configureSessionFeed, nudgeMarks, publishFeed, sessionFeed } from "./session-feed";
 import { startEvents } from "./events";
 import { onChatNews } from "./chat-home-events";
@@ -122,6 +126,11 @@ if (scrubbed.length) console.log(`[chat-host] ignoring a chat process's own vari
 const PORT = process.env.PORT ? Number(process.env.PORT) : 4800; // PORT=0: an ephemeral port (tests)
 // Loopback by default; set HOST=0.0.0.0 to deliberately expose on the LAN.
 const HOST = process.env.HOST || "127.0.0.1";
+
+// Before any chat asks for it: the standard sandbox policy, where this person has none.
+const seeded = seedSandboxPolicy(join(import.meta.dirname, "..", "pi-config", "sandbox-policy"), agentRoot());
+if (seeded.put.length) console.log(`[sandbox] there was no policy yet: put the standard one in ${join(agentRoot(), "sandbox-policy")}`);
+if (seeded.error) console.warn(`[sandbox] the standard policy couldn't be put in place (${seeded.error}): chats with the sandbox on refuse to run commands until there is one`);
 
 // Embedded pi runtimes / extensions must never take the server down.
 process.on("uncaughtException", (err) => console.error("[uncaughtException]", err));
@@ -189,10 +198,7 @@ if (process.env.SOVA_AUTH === "off")
   console.warn(serverAuthEnabled() ? `[auth] SOVA_AUTH=off ignored: ${HOST} is not a loopback bind` : "[auth] SOVA_AUTH=off: the token is not asked for (while no trusted network's listener is open)");
 // What the gate knows from the mesh (server/auth.ts): this host's MagicDNS name, its front door and
 // serve URL (names it answers to, and pages it is served from), and the peers' serve URLs.
-setAuthHosts(() => {
-  const config = meshApi.config();
-  return { magicDns: meshApi.selfNode().dnsName, own: [config?.self.serveUrl, config?.frontDoor], peers: config?.peers.map((p) => p.serveUrl) ?? [] };
-});
+setAuthHosts(meshAuthNames);
 
 // The chat processes a previous server left running are this server's own before anything reads the
 // live records: never a terminal holding their file while the chat host takes them back (§app.chat-processes/survives-restart).
@@ -285,6 +291,8 @@ export const server = serve({ fetch: app.fetch, port: PORT, hostname: HOST }, (i
   startUpdates(info.port, HOST);
   // Ollama Cloud's model list: the daily check, and the model list re-applied whenever its file changes (§app.model-levels/server-check).
   startModelCheck();
+  // Fireworks' models: checked with the key in use when it changed, daily, and an hour after a failure (§app.fireworks-provider/refresh).
+  void startFireworks().catch((err) => console.error("[fireworks] start failed:", err instanceof Error ? err.message : err));
   // A new Claude model reaches every open page with no restart (§app.claude-code-provider/catalog).
   onClaudeModelsChanged(() => publishFeed({ type: "claude_models_changed" }));
   // Claude Code's own model table: read when its program file changes, and remembered for every process.
@@ -303,7 +311,7 @@ if (process.platform === "darwin" && agentCpu().saved() !== null) macCpu().resum
 // connect waits for that (bounded) rather than open a chat its process still holds (§app/chat-processes).
 startChatHost();
 // The agents' slice (sova.slice) below the server's side in CPU weight, and the user's optional ceiling on it (server/agent-cpu.ts).
-void agentCpu().applyAtStart();
+void applyAgentCpuAtStart();
 // An archived chat's workers stop with it (§app.chat-processes/workers).
 onSessionArchived((sessionId) => void stopWorkersOf(sessionId, "its parent was archived").catch(() => {}));
 // A scratch session's Delete stops its workers and waits for them before its home goes.
@@ -338,19 +346,8 @@ startWakeKeeper();
 startJobKeeper();
 noteStallHead(SERVER_HEAD);
 stallGauge("chat processes", () => chatHandles().length);
-// The merge queue's checks run in the agents' tree's checks slice (`sova-checks.slice`) only while the agents' CPU
-// limit is on and can apply here: only then does the monitor measure that slice (its "Merge queue checks" group). Off
-// asks nothing (Linux only).
-let checksApply: boolean | null = null;
-const checksSlice = (): string | null => {
-  // The setting as this server knows it (no file read per tick).
-  if (process.platform !== "linux" || agentCpu().savedKnown() === null) return null;
-  if (checksApply === null) {
-    checksApply = false;
-    void agentCpu().obstacle().then((why) => void (checksApply = !why), () => {});
-  }
-  return checksApply ? sliceTree().checks : null;
-};
+// The slice the monitor measures as its "Merge queue checks" group, or none (server/agent-cpu-wiring.ts).
+const checksSlice = monitorChecksSlice();
 // Samples CPU and memory in the background from startup, open modal or not (§app.resource-monitor/sampling-and-history).
 startResourceMonitor({
   checksSlice,
@@ -494,31 +491,10 @@ configureLlmInflight({
     },
   },
 });
-const attentionSignals = new AttentionSignals({
-  settings: decisionSettings,
-  provider: () => (decisionsReady() ? decisions() : null),
-  list: listSessions,
-  row: listedSessionAt,
-  summary: (path) => getSessionSummary(path),
-  lastReply: lastReplyOf,
-  held: (path) => !!chatHandle(path),
-  liveRecords: () => readLiveRecords({ includeOwn: true }),
-  decodeWorkers: (presence) => decodeWorkers(presence),
-  duties: teamDuties,
-  redact: (value) => redactForOutside(value),
-  changed: nudgeMarks,
-});
+const attentionSignals = new AttentionSignals(attentionSignalsDeps());
 attentionSignals.start();
 // Labelling each typed message (§app.message-labels/labelling): the same seam and privacy gate, its own switch.
-const messageLabeller = new MessageLabeller({
-  settings: decisionSettings,
-  provider: () => (decisionsReady() ? decisions() : null),
-  list: listSessions,
-  row: listedSessionAt,
-  held: (path) => !!chatHandle(path),
-  read: sessionOwnMessages,
-  store: messageLabelStore,
-});
+const messageLabeller = new MessageLabeller(messageLabellerDeps());
 messageLabeller.start();
 // Both read a session again only when something tells of a change (§app.decisions/attention-signals,
 // §app.message-labels/labelling): a file the watch named, a row a listing built again, the live records moving.
@@ -554,7 +530,7 @@ onTagsChanged(() => nudgeMarks());
 // Merge readiness (§chat.worktrees/readiness) is git and the file; its one follow-up check per
 // merge (§app.decisions/merge-followup) goes through the same seam, only with attention signals on.
 configureReadiness({
-  followUps: new MergeFollowUps({ provider: decisions, settings: decisionSettings, ready: decisionsReady }),
+  followUps: new MergeFollowUps(mergeFollowUpDeps()),
   terminal: (s) => terminalSession(s, !!chatHandle(s.path)),
 });
 

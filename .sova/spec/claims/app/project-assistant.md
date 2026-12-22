@@ -85,14 +85,14 @@ The owner is never the operator: nothing an owner writes is operator identity, w
 ## §app.project-assistant/photos — The owner's photos
 
 - **When.** The owner can send photos and screenshots only while photos are on (the outsider photo
-  settings, Settings → Organizations, §app.settings-dialog/organizations) and the assistant is ready
+  settings, Settings → Hand-off defaults, §app.settings-dialog/organizations) and the assistant is ready
   on a resolved reply model (the org's pick or the default, §app.project-assistant/models) that sees
   images (its `input` lists `image`). Only then does the chat's view (`GET
   /api/i/<token>/assistant`) carry `photos {perMessage, maxBytes}` and the composer show its
   paperclip; otherwise it shows none, a pasted or dropped picture is not attached, and the upload
   and message routes refuse a photo (409, code `no-photos`). The Owner card's reply row then
   says "This model can't see photos: {first} won't get an attach button.", and Settings →
-  Organizations says "This model can't see photos: owners who follow it won't get an attach
+  Hand-off defaults says "This model can't see photos: owners who follow it won't get an attach
   button." under a default that can't.
 - **The hand-off page's composer** (§app.baton/images) with photos only, never files: the
   `Attach Photos` paperclip, paste and drop, the same on-device processing (orientation, 2000 px,
@@ -563,7 +563,7 @@ The owner is never the operator: nothing an owner writes is operator identity, w
   Owner card shows all three kinds as rows (§app.owner-page/controls), the gathering kind as
   "Feature request chats it starts".
 - **One default for every organization**: the host's Project Assistant default, one model and
-  thinking level for all three kinds, set in Settings → Organizations
+  thinking level for all three kinds, set in Settings → Hand-off defaults
   (§app.settings-dialog/organizations). Host state (`<stateRoot>/baton-settings.json`, `assistant`),
   never the workspace, and never the new-chat default (§chat.model-menu/saved-default). It is set
   only through `PUT /api/settings/project-assistant {assistant}` (`null` clears it; command
@@ -663,7 +663,8 @@ The owner is never the operator: nothing an owner writes is operator identity, w
   confirm) lets the owner drop it.
 - **The plan card** (§app.baton/outsider-view): each plan the chat keeps shows once, at its latest
   change, with its title, summary, what we found, the plan (the steps), what was ruled out, its
-  drawings and its questions. An open question shows its options with the recommended one marked;
+  drawings and its questions. An open question shows its options, with the one its recommendation
+  names (§chat.alignment/document) marked;
   the owner taps an option per question and presses `Send My Answers`, or `Go With
   Recommendations`, or types; each sends an ordinary message in the alignment card's own words
   (§chat.alignment/card: "al_1: take your recommendation on q1. My answers: 2b — {option}.";
@@ -694,7 +695,8 @@ The owner is never the operator: nothing an owner writes is operator identity, w
   no built-in, file, shell or subagent tool.
 - **`align`, served by Sova**: the align tool's operations on the same documents (§chat.alignment/tool)
   except `import`, `status`, `exempt` and the review operations; its schema has no `technical`
-  field, and a call that carries one is refused; visuals are on (§chat.alignment/visuals). Its
+  field, and a call that carries one is refused; a question's recommendation is one of its options,
+  checked and refused as there; visuals are on (§chat.alignment/visuals). Its
   results are the plans the plan card shows.
 - **Others, when the owner names them.** `hand_to` works as in every gathering (§app.baton/hand-off):
   the person talking chooses who answers next, and the operator is always reachable. A hand-off to

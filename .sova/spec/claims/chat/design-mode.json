@@ -66,7 +66,8 @@
       "src/lib/design-handover.ts",
       "src/lib/design-handover.test.ts",
       "src/lib/design-material.ts",
-      "server/design/material.test.ts"
+      "server/design/material.test.ts",
+      "src/components/DesignSetupControls.tsx"
     ],
     "requires": [
       "§chat.design-mode/brief-layers",
@@ -155,13 +156,17 @@
       "server/design/coordinator.ts",
       "server/design/coordinator-routes.ts",
       "src/components/DesignBrief.tsx",
-      "pi-config/extensions/mode/align.ts"
+      "pi-config/extensions/mode/align.ts",
+      "server/design/brief.test.ts",
+      "pi-config/extensions/mode/design/coordinator.md"
     ],
-    "requires": [],
+    "requires": [
+      "§chat.alignment/document"
+    ],
     "agreed": {
       "by": "user",
-      "at": "2026-11-12T10:39Z",
-      "source": "pi-session:c6e7f9da-6608-46f4-a4d9-6db219882520#b5acf41a"
+      "at": "2026-12-16T18:43Z",
+      "source": "pi-session:a21cb5ea-2caf-483d-a993-cad4aed58b71#fc18c66f"
     }
   },
   "§chat.design-mode/brief-start": {
@@ -187,7 +192,8 @@
       "pi-config/extensions/mode/design/session/task-pictures.md",
       "server/design/batch.test.ts",
       "server/design/store.ts",
-      "server/design/material.test.ts"
+      "server/design/material.test.ts",
+      "src/lib/design-ui.ts"
     ],
     "requires": [
       "§chat.design-mode/launch-limits",
@@ -288,7 +294,9 @@
       "src/lib/design-setup-view.browser.test.ts",
       "src/lib/pinned-bar.ts",
       "src/lib/design-waits.ts",
-      "src/lib/design-waits.browser.test.ts"
+      "src/lib/design-waits.browser.test.ts",
+      "src/components/DesignOpen.tsx",
+      "src/components/DesignSetupControls.tsx"
     ],
     "requires": [
       "§app.tours/one-card",
@@ -432,7 +440,8 @@
       "server/design/coordinator.test.ts",
       "src/components/DesignCard.tsx",
       "src/components/DesignBrief.tsx",
-      "src/lib/design-ui.ts"
+      "src/lib/design-ui.ts",
+      "src/components/DesignCard.css"
     ],
     "requires": [
       "§chat.design-mode/delivery",
@@ -576,7 +585,10 @@
       "src/lib/design-ui.ts",
       "pi-config/extensions/mode/vis/lookbook-directions.md",
       "pi-config/extensions/mode/design-guide.ts",
-      "server/design-layouts.test.ts"
+      "server/design-layouts.test.ts",
+      "server/design/setup.test.ts",
+      "src/components/DesignCard.tsx",
+      "src/components/DesignBrief.tsx"
     ],
     "requires": [
       "§chat.design-mode/model-picker",
@@ -603,7 +615,8 @@
       "src/lib/design-ui.test.ts",
       "src/components/DesignCard.tsx",
       "src/components/DesignOpen.tsx",
-      "server/design/live.ts"
+      "server/design/live.ts",
+      "server/models.ts"
     ],
     "requires": [
       "§chat.design-mode/landing-checks",
@@ -611,9 +624,22 @@
     ],
     "agreed": {
       "by": "user",
-      "at": "2026-12-15T09:48Z",
-      "source": "pi-session:75708f32-1feb-40e6-bb67-aae606d2cc62#af5bbd1d"
-    }
+      "at": "2026-12-20T12:20Z",
+      "source": "pi-session:17c4d984-b812-4892-9565-2ad528655a2b#2c429658"
+    },
+    "decisions": [
+      {
+        "id": "dec_8839665b-fc18-414e-becf-7f3d7a36b9de",
+        "ask": "When a designer runs out of output before its page lands, what should Sova do next?",
+        "recommendation": "Retry one level lower, and say so",
+        "rationale": "A Lookbook is for getting pages to compare, and the 2 tries exist already; this makes them able to succeed. Nothing is hidden: the tile and the card show the effort really used. It doesn't undo \"nothing picked for you\", which is about what a new card starts with, not about recovering from a failure.",
+        "basis": "stated",
+        "recordedBy": "agent",
+        "at": "2026-12-20T12:05:19.248Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Sova never changes the effort you picked; fix the root cause (the wrong output limit) instead of stepping effort down on retries"
+      }
+    ]
   },
   "§chat.design-mode/gallery": {
     "kind": "behavior",
@@ -884,7 +910,9 @@
       "src/lib/design-ui.test.ts",
       "src/lib/design-api.ts",
       "src/lib/design-setup-view.ts",
-      "src/lib/design-setup-view.browser.test.ts"
+      "src/lib/design-setup-view.browser.test.ts",
+      "src/components/DesignBrief.tsx",
+      "src/components/DesignCard.tsx"
     ],
     "requires": [
       "§chat.design-mode/refine",
@@ -896,7 +924,44 @@
       "by": "user",
       "at": "2026-12-13T10:50Z",
       "source": "pi-session:e975831f-7b6d-4146-ad54-be68cd249a45#faa49af2"
-    }
+    },
+    "decisions": [
+      {
+        "id": "dec_7f4a0e16-c960-4080-9d67-e77b9c226ad7",
+        "ask": "Should Setup warn you when the effort you pick is likely to run out of output on that model?",
+        "recommendation": "A caution line on the row",
+        "rationale": "It costs one line on the rare row it applies to, sits exactly where you now pick the effort, and covers the day or so a new model runs on Sova's stand-in limit before the catalog knows it.",
+        "basis": "stated",
+        "recordedBy": "agent",
+        "at": "2026-12-20T12:06:02.363Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "No caution at Setup; with the real output limits it is not needed"
+      },
+      {
+        "id": "dec_07fbc19a-414d-4246-ae26-ce5d8ed7f200",
+        "ask": "When a designer is ticked and you haven't picked its effort, what should the card do?",
+        "chosenOption": "Must pick, with a set-all menu",
+        "recommendation": "Must pick, with a set-all menu",
+        "rationale": "It keeps effort something you always click, as asked, without turning a 12-model run into 12 clicks.",
+        "basis": "accepted-recommendation",
+        "recordedBy": "agent",
+        "at": "2026-12-20T11:50:25.360Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Must pick, with a set-all menu"
+      },
+      {
+        "id": "dec_6453c18e-d05b-44ef-997f-2086eba6962c",
+        "ask": "Should the Creative Director's model also start empty until you pick one, or stay filled in?",
+        "chosenOption": "Keep filling it in",
+        "recommendation": "Keep filling it in",
+        "rationale": "Exactly one is always needed, you didn't name it in the ask, and its line on the closed Models row already shows which model it is.",
+        "basis": "accepted-recommendation",
+        "recordedBy": "agent",
+        "at": "2026-12-20T11:50:25.360Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Keep filling it in"
+      }
+    ]
   },
   "§chat.design-mode/new-from-parents": {
     "kind": "behavior",
@@ -1255,7 +1320,10 @@
       "src/components/DesignMaterial.tsx",
       "src/lib/design-skills.ts",
       "server/design/material.test.ts",
-      "src/lib/design-material.ts"
+      "src/lib/design-material.ts",
+      "src/components/DesignBrief.tsx",
+      "src/lib/design-ui.ts",
+      "src/lib/design-ui.test.ts"
     ],
     "requires": [
       "§chat.design-mode/model-picker",
@@ -1267,8 +1335,8 @@
     ],
     "agreed": {
       "by": "user",
-      "at": "2026-12-15T09:45Z",
-      "source": "pi-session:01d25e33-d90f-4247-8ed8-f2b1e11d1f60#fae92d2b"
+      "at": "2026-12-20T11:54Z",
+      "source": "pi-session:17c4d984-b812-4892-9565-2ad528655a2b#a0a09ab9"
     },
     "decisions": [
       {
@@ -1287,6 +1355,17 @@
         "recordedBy": "agent",
         "at": "2026-12-15T09:39:58.555Z",
         "statement": "It stays out of the run; the chat passes a note in words"
+      },
+      {
+        "id": "dec_83e7d6ed-d989-4d19-b2e0-580034b10cf9",
+        "ask": "Once you press Start on the brief and the designs are running, should the Models and Directions rows stay on the card?",
+        "recommendation": "Remove them, as today",
+        "rationale": "You asked for them to stay clickable; after the designs start they can't be, and a dead control reads as broken.",
+        "basis": "stated",
+        "recordedBy": "agent",
+        "at": "2026-12-20T11:50:25.360Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Keep the Models and Directions rows on the card after the designs start, read only"
       }
     ]
   },

@@ -7,8 +7,8 @@ In Focus (§chat.transcript/focus-view) it is hidden but kept, draft and all.
 
 Owns: its markup, the textarea's keys and placeholder, a character typed outside a text field
 (§chat.composer/type-anywhere), sending, steering and stopping, drafts, how big a message may be
-(§chat.composer/message-limit), the disabled reasons, the waiting badge and its dialog, the `plus` button (it opens the command palette, §app/command-palette), the
-flyout that holds the model, login and sandbox panels, the sandbox shield, the worktrees control and its modal
+(§chat.composer/message-limit), the disabled reasons, the waiting badge and its dialog, the `plus` button and its short menu, the
+flyout that holds that menu and the model, login and sandbox panels, the sandbox shield, the worktrees control and its modal
 (§chat.composer/worktrees-control), the @ menu's folder read,
 and what the foot shows from a switch's first frame. Not here: the mode menu (§chat/mode-menu), the
 model picker (§chat/model-menu), the slash menu (§chat/slash-commands), attaching images
@@ -69,12 +69,13 @@ Stop), then the foot.
       <button class="button button-icon button-ghost voice-button" type="button" aria-label="Dictate" title="Dictate">
         <span class="icon" style="--icon: url(/icons/mic.svg)" aria-hidden="true"></span>
       </button>
-      <!-- the plus: opens the command palette on this chat, at Actions (§app.command-palette/opening) -->
+      <!-- the plus: opens the flyout on its short menu, right above itself (§chat.composer/composer-flyout) -->
       <button class="button button-icon button-ghost composer-menu-trigger" type="button" id="composer-menu-trigger"
-              aria-label="More Actions" title="More Actions (Ctrl+K)" aria-haspopup="dialog" aria-expanded="false">
+              aria-label="More Actions" title="More Actions" aria-haspopup="menu" aria-controls="composer-flyout"
+              aria-expanded="false">
         <span class="icon" style="--icon: url(/icons/plus.svg)" aria-hidden="true"></span>
       </button>
-      <!-- the model, login and sandbox panels' popover -->
+      <!-- the popover of the plus's menu and the model, login and sandbox panels -->
       <div class="model-menu composer-flyout" id="composer-flyout" popover="auto">…see "Composer flyout"…</div>
       <input class="visually-hidden" type="file" multiple tabindex="-1" aria-hidden="true"
              accept="image/png,image/jpeg,image/gif,image/webp">
@@ -258,17 +259,18 @@ are kept, and what the foot and its model indicator show.
     not a star). The ring is omitted when the model's ladder has one level or none, exactly as
     the flyout's group is (a model with no effort choice shows no ring); until the model catalog
     brings that ladder, a known level other than "off" shows its ring.
-  - **The name** is the model's existing short name: its Claude catalog name (`Opus 5.5`), else
-    its id without provider, date or `claude-` prefix (`gpt-6.1-sol`), cut with an ellipsis only
+  - **The name** is the model's existing short name: its Claude catalog name (`Opus 5.5`), a
+    Fireworks model's name (§app.fireworks-provider/names), else its id without provider, date or `claude-` prefix (`gpt-6.1-sol`), cut with an ellipsis only
     when the foot is still too tight after its gaps narrow and the mode icons fold (**The foot**,
     above). The backend
     or provider name is not shown, and no provider icon is drawn, here or anywhere.
   - While a switch is pending it shows the **target** with a `.live-dot`, the model's and the
     level's each before their own value (the level's before the ring, the model's before the name); with no model yet it reads "Choose model". Its
-    accessible name and desktop hover text are the complete wording: the full `provider/id`, the
+    accessible name and desktop hover text are the complete wording: the full `provider/id` (a Fireworks
+    model's name in the accessible name), the
     thinking level and what a click does. It carries `aria-haspopup="menu"`,
   `aria-controls="composer-flyout"` and an `aria-expanded` that is true only while the flyout is
-  open **and anchored to it** — clicking it again closes it; the "+" button opens the palette instead. The
+  open **and anchored to it** — clicking it again closes it; the "+" button opens its own panel instead. The
   name is the indicator's one part that shrinks, and the foot's last: a long one ellipsizes rather
   than pushing the mode switch out, once the mode icons have folded; the ring never shrinks.
   While the composer is disabled it still shows the model and is `aria-disabled` with a dead
@@ -418,6 +420,8 @@ one of the rows below: a notice takes the composer's place, Stop included
 | Chat connecting or starting (a new session or a chat this tab opens, on its first connect; a chat this tab woke; until this connection's `hello`) | enabled (typing is fine) | Send and the model, thinking, mode, sandbox and login controls work: a message shows at once as `Sending…` and what each asks goes to the chat in the order asked; Stop is `aria-disabled` until the socket is open, then takes a waiting message back (§chat.transcript/send-while-starting) | none in the composer; the "Connecting to chat…" note floats over the transcript (§chat.transcript/instant-open) |
 | Chat socket dropped, or its chat failed to start for now (until the next `hello`) | enabled | Send `aria-disabled` until the `hello`, Stop until the socket is open | `clock` — "Reconnecting. Your draft is kept." (hidden; shown as the floating note) |
 | New chat whose setup card has a flip made here whose save hasn't settled (before its first message; §chat.context-approval/at-once) | enabled (typing and the draft kept) | Send `aria-disabled` until the server has answered every such save and a read of the card started after the answer has come back, or the save fails or times out (then its items go back as they were); a New item never holds it (§chat.context-approval/held-send) | `clock` — "Saving…" |
+| No account works here (this computer's chat, not over a running turn; §app.claude-logins/setup-card) | enabled (the typed text stays) | Send does nothing; the setup card stands above the message box, scrolling inside itself when the window is short | "Connect an account, then send this. Your message stays here." |
+| A chat on a Claude model while another account works, with no Claude Code here, or Claude Code known not signed in (§app.claude-logins/setup-card) | enabled | an `Open Accounts` action (Settings → Accounts → Claude); no card | "Claude Code isn't installed here, so Claude models can't answer. Pick another model, or add Claude Code in Settings → Accounts." · "Claude isn't signed in here, so Claude models can't answer. Pick another model, or sign in in Settings → Accounts." |
 | Model switch pending (§chat/model-menu) | enabled | Send `aria-disabled` until `{type:"model"}` or an error | `clock` — "Switching model…" |
 | A chat on an Antigravity model on this computer while Settings → Experimental's Antigravity (Google) switch is off (§app.antigravity-provider/switch) | enabled | Send `aria-disabled`; the model picker stays usable | `attention` — "Antigravity is off. Turn it on in Settings → Experimental, or pick another model for this chat.", once the chat has messages "Antigravity is off. Turn it on in Settings → Experimental to send in this chat, or start a new chat on another model." |
 | Session is archived (§chat.transcript/instant-open, "An archived chat"; no socket is held) | not shown: a bar with the reason and one primary `Unarchive` (undo icon) takes its place; no message box, attachments or controls (the draft is kept and comes back on Unarchive) | only `Unarchive` | `archive` — "This session is archived. Unarchive it to send." |
@@ -495,23 +499,52 @@ Everything you do to a session that isn't typing starts at one ghost `plus` butt
 Commands) and took the model trigger and the session's own facts out of the head (§chat/transcript): the
 composer is where the session is acted on, and the head is for reading.
 
-**The `plus` button opens the command palette** (§app.command-palette/opening), at every width,
-on its Actions tab, every chat action acting on the chat the button belongs to: among them Attach
-images, Hide tool calls, Hide thinking and Playbooks (§app.command-palette/rows); undoing the last
-turn is the Timeline's Rewind (§chat.timeline/rewind). The button has no popover of its own:
-`aria-haspopup="dialog"`, and `aria-expanded` true while the dialog it opened is open. Its
-`aria-label` stays "More Actions"; its `title` adds the palette's key, "More Actions (Ctrl+K)"
-(§app.keyboard/hover-text).
+**The `plus` button opens a short menu right above itself**, the flyout's **plus** panel, in any
+chat (a watched one included) and at every width, a bottom sheet on a phone. It holds the four
+things you do to a chat that have no button of their own, and they act on the chat the button
+belongs to, even in a workspace whose focused pane is another: **Attach images** first, then
+**Playbooks**, a divider, then **Hide tool calls** and **Hide thinking**. Everything else you can
+run lives in the command palette, which only `Ctrl/⌘+K` opens (§app.command-palette/opening) and
+which still lists these four among its actions (§app.command-palette/rows); undoing the last turn
+is the Timeline's Rewind (§chat.timeline/rewind). The button is the menu's trigger:
+`aria-haspopup="menu"`, `aria-controls="composer-flyout"`, and `aria-expanded` true while the
+flyout is open on this panel; clicking it again closes it. Its `aria-label` and its `title` are
+both "More Actions", with no key: the menu has none (§app.keyboard/hover-text).
 
-**One popover, up to three triggers and four panels.** The sandbox shield (§chat.composer/sandbox-shield)
+```html
+<!-- the "plus" panel: what the plus opens, in the same popover -->
+<div class="model-menu-list composer-flyout-list composer-flyout-plus" role="menu" aria-label="More actions">
+  <div class="popover-item composer-flyout-item" role="menuitem" tabindex="0">
+    <span class="icon icon-sm" style="--icon: url(/icons/attach.svg)" aria-hidden="true"></span>
+    <span class="composer-flyout-label">Attach images</span>
+  </div>
+  <!-- off: the reason under the label, and the row's description -->
+  <div class="popover-item composer-flyout-item popover-item-detail" role="menuitem" tabindex="-1"
+       aria-disabled="true" aria-describedby="composer-flyout-playbooks-desc">
+    <span class="icon icon-sm" style="--icon: url(/icons/file.svg)" aria-hidden="true"></span>
+    <span class="popover-item-text">
+      <span class="popover-item-label">Playbooks</span>
+      <span class="popover-item-desc" id="composer-flyout-playbooks-desc">Read only while this session is open in the TUI.</span>
+    </span>
+  </div>
+  <div class="popover-sep" role="separator"></div>
+  <div class="popover-item composer-flyout-item" role="menuitemcheckbox" tabindex="-1" aria-checked="false">
+    <span class="icon icon-sm popover-item-check" style="--icon: url(/icons/check.svg)" aria-hidden="true"></span>
+    <span class="composer-flyout-label">Hide tool calls</span>
+  </div>
+  <div class="popover-item composer-flyout-item" role="menuitemcheckbox" tabindex="-1" aria-checked="false">…Hide thinking…</div>
+</div>
+```
+
+**One popover, up to four triggers and five panels.** The `plus` opens the **plus** panel. The sandbox shield (§chat.composer/sandbox-shield)
 opens the **sandbox** panel: the Sandbox group alone, its one place. The model indicator in `.composer-foot` (§chat/composer) opens the **model**
 panel — the Model row and this model's Thinking ladder, the two things the indicator is the label
 for, under a one-line summary at its top that spells the choice out in full: "{model} · {backend} ·
-{effort}" (the model's Claude catalog name, else its id without the provider; its provider; the level; the effort part left out when the model
+{effort}" (the model's Claude catalog name, a Fireworks model's name, else its id without the provider; its provider; the level; the effort part left out when the model
 has no effort choice; the target while a switch is pending). The summary describes the panel's
 menu (`aria-describedby`). The Model row opens the §chat/model-menu **picker** as a third panel, which comes back to the model
 panel it was opened from. Where the Claude login label is shown (§app.claude-logins/active-login),
-it is a third trigger and opens the fourth panel, **login** (§app.claude-logins/switch-login). Each trigger anchors the popover above **itself**: the math is the same,
+it is a fourth trigger and opens the fifth panel, **login** (§app.claude-logins/switch-login). Each trigger anchors the popover above **itself**: the math is the same,
 measured on whichever element opened it, and closing returns focus there. The composer holds the
 flyout's handle (`show(panel, anchor)` · `close()` · `open` · `anchor`, handed over once on
 mount), so the indicator can toggle the menu it opened and mirror its state in `aria-expanded`.
@@ -557,25 +590,42 @@ it.
   **anchored above** whatever opened it, because the composer is pinned to the bottom: on open,
   measure that element and set `--menu-bottom: {innerHeight − rect.top + 4}px` and `--menu-left:
   {rect.left}px`, moved left only as far as keeps the popover 4px inside the window (the sandbox
-  shield sits at the right end). A resize re-anchors it; it closes only when the anchor isn't laid out anymore.
+  shield sits at the right end; the `plus` at the left keeps the menu right above it). A resize re-anchors it; it closes only when the anchor isn't laid out anymore.
   Under 768px it's the same bottom sheet the model menu is.
-- **Panels.** Up to four, one popover: **model** (the indicator's),
+- **Panels.** Up to five, one popover: **plus** (the `plus`'s short menu), **model** (the indicator's),
   the §chat/model-menu **picker**, which the Model row opens on its Providers step and a `Back` button above its search field returns
   from — to the model panel, which is the only way in (on a provider's step, `Back` first returns to Providers); and **login**, the login label's, where it
   is shown; and **sandbox**, the shield's, where it is shown. Only the panel in front is rendered, so it
   is also the whole keyboard order. One popover means no nested light-dismiss to reason about, and
   `Esc` always means "close the flyout".
 - **Keyboard.** `↑`/`↓` move and wrap, `Home`/`End` jump, `Enter`/`Space` activate, `Esc` closes
-  and returns focus to the trigger that opened it, and tabbing out closes it (`focusout` outside
+  and returns focus to the trigger that opened it (the `plus`, for its menu), and tabbing out closes it (`focusout` outside
   the menu). Rows carry real focus with a roving `tabindex`, so they draw the standard
   `:focus-visible` ring. Opening a panel — including arriving back from the picker — focuses its
   first row that isn't disabled. **`Ctrl+P` / `⌘P`** opens the flyout straight on the picker (and
   closes it if the picker is already in front), with `preventDefault()` so print never fires. It's
   bound in chat sessions only; watch sessions print as usual.
-- **Rows.** The panels' rows; §design.copy-deck/composer-flyout is the inventory. Model and
-  Thinking are the model panel's, the Sandbox group the sandbox panel's. Attach images, Playbooks,
-  Hide tool calls and Hide thinking are the command palette's actions
-  (§app.command-palette/rows), not the flyout's.
+- **Rows.** The panels' rows; §design.copy-deck/composer-flyout is the inventory. Attach images,
+  Playbooks, Hide tool calls and Hide thinking are the plus panel's, Model and Thinking the model
+  panel's, the Sandbox group the sandbox panel's.
+  - **Attach images** opens the composer's file picker (§chat.images/composer-attachments) within
+    the same click or key press, before anything else runs, since a phone's browser opens a picker
+    only from the tap that asked for it, then closes the flyout with focus on the `plus`, not the
+    message box, whose keyboard would cover the picker on a phone.
+  - **Playbooks** closes the flyout and opens the Playbooks dialog (§chat.playbooks/entry-point),
+    whose close without sending gives focus back to the `plus`.
+  - **While the chat can't take input** (a watched or TUI-live session, connecting, reconnecting)
+    Attach images and Playbooks stay in the menu, `aria-disabled` with a dead click, the composer's
+    own reason (§chat.composer/disabled-states) shown under the label and named as the row's
+    description; Playbooks in a chat no Sova chat holds, where the composer gives no reason, says
+    "Only a chat open in Sova can send a playbook." The reasons are the palette's for the same rows
+    (§app.command-palette/disabled). Opening the menu then focuses Hide tool calls, its first row
+    that isn't disabled.
+  - **Hide tool calls** and **Hide thinking** are `menuitemcheckbox` rows, checked while this
+    chat's tool calls or thinking are hidden; picking one flips it and ticks in place, and the
+    flyout stays open, so the tick is the feedback. They are a view preference this browser keeps
+    per session, so they are never disabled, a read-only chat included. They are the same switches as the
+    palette's Hide and Show rows and their keys (§app.command-palette/picking).
   - **Model** is the model panel's first row: the current id in mono with its provider, and a
     chevron (in an Antigravity chat with messages, whose model is kept, neither the chevron nor
     `aria-haspopup`: the row still opens to show the picker's reason, which is also its accessible
@@ -641,7 +691,7 @@ While this chat's runtime has the sandbox extension, the composer foot shows a s
 right end, just before the mode switch, in every state (§chat.sandbox/states). It is a control:
 a button that opens the flyout on its **sandbox** panel, anchored above the shield, holding the
 Sandbox group (§chat.composer/composer-flyout). It is the one place to set the sandbox: the
-command palette the `plus` opens has no Sandbox rows. Clicking it again, or
+`plus`'s menu and the command palette have no Sandbox rows. Clicking it again, or
 `Esc`, closes it, and focus returns to the shield.
 
 ```html

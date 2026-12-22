@@ -128,16 +128,17 @@ placeholder must never be read as a local folder.
 
 ## §chat.playbooks/entry-point — Entry point
 
-The command palette has a **Playbooks** action, after Attach images (§app.command-palette/rows);
-`Ctrl/⌘+K` opens the palette, and so does the composer's `plus`, on its Actions tab. The Playbooks
-key (no key by default, §app.keyboard/actions) opens the dialog the same way. It closes the palette and
-opens the dialog on step 1, or on step 2 of the playbook you left text in (below).
+The composer's `plus` menu has a **Playbooks** row, after Attach images
+(§chat.composer/composer-flyout), and so does the command palette (`Ctrl/⌘+K`), among its actions
+(§app.command-palette/rows). The Playbooks key (no key by default, §app.keyboard/actions) opens the
+dialog the same way. Each closes the menu or the palette and opens the dialog on step 1, or on
+step 2 of the playbook you left text in (below).
 
 - **Only a chat open in Sova sends one** (`ChatView` passes `onPlaybooks`). In a watch view (a
   TUI-live session included) the row is there but `aria-disabled`, with the composer's own reason
   as its description, or "Only a chat open in Sova can send a playbook." where it gives none.
-- **Disabled while the composer is blocked.** The row is `aria-disabled`, with the composer's own
-  reason as its description (§app.command-palette/disabled). That covers connecting,
+- **Disabled while the composer is blocked.** The row, in the menu and in the palette, is
+  `aria-disabled`, with the composer's own reason as its description (§app.command-palette/disabled). That covers connecting,
   reconnecting, not connected, an archived pane, saving a turn, and a model switch in flight
   (§chat.composer/disabled-states). It is the same treatment Attach images gets.
 
@@ -321,7 +322,7 @@ ack, and the same restore on refusal as any other message.
 | What happens | Result |
 |---|---|
 | The composer becomes blocked while the modal is open (socket drop, reconnecting, archiving, saving, model switch) | The modal **stays open** with your text and your playbook. On step 2, `Send Playbook` is `aria-disabled`, and the composer's own reason (icon and words) shows beside `Back` as its description. A forced click sends nothing. It re-enables by itself when the reason clears |
-| The chat's model is turned off in Settings → Models | Treated as blocked, with the reason "{ref} is turned off in Settings → Models. Pick another model, then send this again." |
+| The chat's model is turned off in Settings → Models | Treated as blocked, with the reason "{ref} is turned off in Settings → Models. Pick another model, then send this again." (a Fireworks model by its name) |
 | A TUI takes the session, or another program writes to it | `SessionView` swaps `ChatView` for `WatchView`, and **the dialog is removed with it**. The **open playbook's** text (the one on step 2, or `last` on step 1) is moved to the **top of that session's composer draft** (`onOrphan`), above any existing draft with a blank line between, and its entry is removed from the dialog's copy so it exists in one place only. Text kept for other playbooks stays in the dialog's per-session copy |
 
 ## §chat.playbooks/description-file — A playbook may describe its cast, choices and steps
@@ -690,6 +691,11 @@ changed since it was drawn is refused and drawn again.
   chat) is refused before anything changes. Start never changes the chat's model or effort.
   When the send itself is refused (the model has no sign-in), the mode the playbook switched to
   is put back; a chat that followed the default mode then keeps that mode pinned.
+- **The modes of a new chat it starts.** A new chat made for a run starts on this computer's default
+  profile like any new chat, its modes held also when its model can't be used
+  (§chat.profiles/default). One made with the playbook's own powers takes none of that profile's
+  modes: it starts in this computer's starting modes (§chat.mode-menu/starting-modes). Either way, the
+  mode and minor modes the playbook names win.
 - **What Start writes.** In the run's folder, in the conducting chat's shared folder: the plan,
   with each team's goal and your note for the team, and each required member's brief, notes page,
   your note for it, its whole model list and its "only these" mark; your choices fill the goals'

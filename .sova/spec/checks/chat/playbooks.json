@@ -1,10 +1,10 @@
 {
   "§chat.playbooks/entry-point": {
     "by": "the user (Land)",
-    "at": "2026-12-16T09:02:41.482Z",
-    "commit": "6eff2320787138e27c1ad594c94bd1cd6d81c1d5",
-    "recordSha": "fcb3986cafb62c9bb5b9a9b0a0cc3694720ef6e2e321b82d2dea1ff951db341a",
-    "wordsSha256": "f17f1f9b9258be2bbaf87a50e5051d578cf6e12e05065aea2fce603f6a6eb655",
+    "at": "2026-12-20T09:42:23.552Z",
+    "commit": "e5928d4e8065064c9eedc2a39cf0203ad672a813",
+    "recordSha": "d96d2a3d6272cf3322b6e5329a74e36ba3b62a0a6a4e4f9616dd37929c88757a",
+    "wordsSha256": "f5002dfc88eedb6f4454aab2a0115c51cd40295617aa49c5c01041290345609b",
     "files": [
       {
         "path": "src/commands/app-keys.ts",
@@ -19,30 +19,340 @@
       {
         "path": "src/components/ChatView.tsx",
         "state": "present",
-        "sha256": "cdfa97222a06ea2b539490f8257e1e123d0da31819ee1153b6ea09e89764533a"
+        "sha256": "67fcfa5ae2da4e9ca460e462aaedd32f43ec9cd4033f972d3b5c7e335defb8c4"
       },
       {
         "path": "src/components/CommandPalette.tsx",
         "state": "present",
-        "sha256": "09f354d9d5232a6b3be0165510d200176756f9732f815e9cd610fe929a82b18e"
+        "sha256": "a500ec04a50dd7db256f0dabe337db546581d001faac30c98e59c643190b6d24"
       },
       {
         "path": "src/components/Composer.tsx",
         "state": "present",
-        "sha256": "8340547879bc917c7f585c7f7ca04625387f641315957e9444451ed077ac4b4d"
+        "sha256": "85100ec803a08175da2e3bb559a372c53a3a4c3e5fde08031ece28415295dcb4"
       },
       {
         "path": "src/components/ComposerMenu.tsx",
         "state": "present",
-        "sha256": "e4563f19043ce81f1b79d0f628f56416b1e3c9689e37a7b61be30bad8555856c"
+        "sha256": "79b3932a430512e6e70066011b93943a37495ea36887db119edcb9242ef07cfc"
       },
       {
         "path": "src/lib/palette.ts",
         "state": "present",
-        "sha256": "2bbb7470a6116b4aa5ab67db6d4b204d5f5c4151a97ec53bd753761c4ac5e90e"
+        "sha256": "2b5558baa0657d1dbf22a03b71cda1dc3a9b52ffe8b2ca1c936f86f4c569ec4a"
+      },
+      {
+        "path": "src/lib/plus-menu.ts",
+        "state": "present",
+        "sha256": "0edb4a40a6dea190f85fecfaa0d1b57288251863f5ce74cc4bfb6e42c614ee84"
       }
     ],
-    "note": "Read at e4780a75c: Playbooks is the palette action after Attach images and the unbound row chat.playbooks (keys.ts:238), one act in src/commands/composers.ts; the reason 'Only a chat open in Sova can send a playbook.' is in chat-acts."
+    "note": "plusRows puts Playbooks second; its reason is the composer's or CHAT_REASON.noPlaybooks when no onPlaybooks is passed (watch view), as the palette's; ComposerMenu closes the flyout then calls onPlaybooks; ChatView still returns focus to composer-menu-trigger on close. Palette row unchanged."
+  },
+  "§chat.playbooks/model-order": {
+    "by": "the user (Land)",
+    "at": "2026-12-22T10:08:35.912Z",
+    "commit": "adfe265ca4d1ebe14de2506f39d179e496977fda",
+    "recordSha": "7845fb4dbc3af197e764122a9d7716d7e36a4fddd3660037d0dbe67d28a117ee",
+    "wordsSha256": "f7a853e9e4e059506090cd843e4a361c57adda4207fe641c0c70723165036e8a",
+    "files": [
+      {
+        "path": "server/playbook-runs/claude-fallback.ts",
+        "state": "present",
+        "sha256": "90dfc3a7363289a01adb6e27186b8939aa3844320c2af99ecadabb7387e9a8f1"
+      },
+      {
+        "path": "server/playbook-runs/env.ts",
+        "state": "present",
+        "sha256": "93a623a3a0c94c581d3bf8bfc7e8b0cd8fede9f3cb245b6c61b8580c986c6208"
+      },
+      {
+        "path": "shared/playbook-models.test.ts",
+        "state": "present",
+        "sha256": "53ce2f08ea33ad30dc95966bf618bebbf3057f9e2f2d1c810da9a8cf58d9f5b6"
+      },
+      {
+        "path": "shared/playbook-models.ts",
+        "state": "present",
+        "sha256": "4aa8e03937c5a62d753a9d20fedd593525652a8eec1948a61201f0056b43a2a5"
+      }
+    ],
+    "note": "At 5cc7262ac: pnpm test 23426 pass 0 fail, test:int --changed 2358/0, typecheck and build pass; claude-code, mode, subagents and topic-outline extension suites and the ab-cycle and context-audit playbook tests pass. With Claude Code 2.1.346's table read, a playbook role listing claude-opus-5-6 keeps it in its chain and gets Opus 5.5 right after it; the card's reason reads 'Opus 5.6 · Claude Code needs a newer Claude Code, so Opus 5.5 · Claude Code', the run plan keeps the chain; with 2.1.354 or no table read there is no reason and no stand-in."
+  },
+  "§chat.playbooks/playbook-config": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "8d061216a623dbc75e1590ea016e01d57c038f82612269afcad602db862ba456",
+    "wordsSha256": "17579e8c495a1b65c034bb964d2bfea6f43abe2a4ac4da3565966c6a79c447e5",
+    "files": [
+      {
+        "path": ".sova/playbook-config/merge-queue/references/picks.md",
+        "state": "present",
+        "sha256": "e9bf2f161a8cad72ac60884577890f51da1464efcdc821569319274c3fe4a3ac"
+      },
+      {
+        "path": ".sova/project.json",
+        "state": "present",
+        "sha256": "1124d692d4c1be5d470fa9055a604c57f2ece9a65dc3c35f29f6018f920e6433"
+      },
+      {
+        "path": "migrations/manifest.json",
+        "state": "present",
+        "sha256": "60495ae0d5b3b0480e11731b7e05f11dc2e4606b8efd8ca7db78a177b70e5540"
+      },
+      {
+        "path": "migrations/playbook-config-old-place/index.d.mts",
+        "state": "present",
+        "sha256": "706108ff1baa7702e894a6be3aa1b864201ec685057bd2b5b945a909956c2bd9"
+      },
+      {
+        "path": "migrations/playbook-config-old-place/index.mjs",
+        "state": "present",
+        "sha256": "76a16e2e387c51b9d28c0dbd83673d90f9b698e4cb93650b8665219e3b385410"
+      },
+      {
+        "path": "pi-config/extensions/worktrees/setup-rule.ts",
+        "state": "present",
+        "sha256": "5030a20285a4313b53a311cc6c91e33acd6e44e9b3efa9247722baca71809ed3"
+      },
+      {
+        "path": "server/merge-queue/queue.ts",
+        "state": "present",
+        "sha256": "9e8ae77d2608d60551441e0e1cd0b3658028c241272dd9e5380227ba72c99a33"
+      },
+      {
+        "path": "server/merge-queue/settings-edit.test.ts",
+        "state": "present",
+        "sha256": "605a89c78a6dd7ee39468a8c1f0bc478b43b15227f1a50f5fb102b14422110c2"
+      },
+      {
+        "path": "server/merge-queue/settings-edit.ts",
+        "state": "present",
+        "sha256": "26cbb661e57a0fb9609cba6d5f939c7f540af93aa91fecf55fdab0b061b7996d"
+      },
+      {
+        "path": "server/merge-queue/settings.ts",
+        "state": "present",
+        "sha256": "fb3d5c4584123b8628ef284b9eacf6427414b76e77301ca5f7431203377d8770"
+      },
+      {
+        "path": "server/merge-queue/thread.test.ts",
+        "state": "present",
+        "sha256": "ef21f166ed8388c00901122a5c01c02e17a9cb19095ac9097deba6adad1c0150"
+      },
+      {
+        "path": "server/merge-queue/thread.ts",
+        "state": "present",
+        "sha256": "a4e751973de5db1b42d1f6bc459a877e780ecef079ad9d5d444e0c452ba23f82"
+      },
+      {
+        "path": "server/migrations.test.ts",
+        "state": "present",
+        "sha256": "e2ca52a924ff0c0b96fde2d5dffbf83065ea74492d3daa3ec3d1516a3cb1aa00"
+      },
+      {
+        "path": "server/playbooks.test.ts",
+        "state": "present",
+        "sha256": "0a2457854c76ae5848f17fdef1f0ff19d6ff811c9f48d95cb7e72a2055db9fbe"
+      },
+      {
+        "path": "server/playbooks.ts",
+        "state": "present",
+        "sha256": "411bea45e8efdb2890ff06f48e513a9fe741ab87625cb82ff66fec0ed0f21874"
+      },
+      {
+        "path": "server/project-settings.ts",
+        "state": "present",
+        "sha256": "e29090a9b4719ffcb6b38f875031d473d79b3affe8e316df1734fb0dc4ca2d0c"
+      },
+      {
+        "path": "src/components/MergeQueueSettings.tsx",
+        "state": "present",
+        "sha256": "eb46b89942bd1f6a497abe9d154e289e0d469009fa7990986ab049e3a6338bef"
+      },
+      {
+        "path": "system-playbooks/project-setup/PLAYBOOK.md",
+        "state": "present",
+        "sha256": "4a0560f2611807efb2c0d9b9032514687959149362cb78029f786fdfe734ebd4"
+      },
+      {
+        "path": "system-playbooks/project-setup/scripts/project-setup.mjs",
+        "state": "present",
+        "sha256": "0a2c8b52e88555d67ba2ec54aae056474d8eed98d042d4ac19af8839233b6180"
+      },
+      {
+        "path": "system-playbooks/release-maker/scripts/release-maker.mjs",
+        "state": "present",
+        "sha256": "4ff0fec4783de610fd737e31fbce46736f5b596de204eedbae1555e59db87e1b"
+      }
+    ],
+    "note": "Code list updated to the rebuilt files (removed files replaced by their successors, new screen modules claimed); prose unchanged; quoted copy checked against the code at 1c6450662; master vs branch compared in Chrome in review screen-merge-queue.md."
+  },
+  "§chat.playbooks/start": {
+    "by": "the user (Land)",
+    "at": "2026-12-17T14:03:18.624Z",
+    "commit": "029cc811a75620406a5ba6bf538d7634d57282ac",
+    "recordSha": "8158a39e4d70626946daa111b16baaccbf2e2fbfd628437a42f6909e7bf5b59d",
+    "wordsSha256": "156501421b4641ddbe09d047e4d9f8c922367b4b9ba6323be4c6a22c15fbd91d",
+    "files": [
+      {
+        "path": "server/app.ts",
+        "state": "present",
+        "sha256": "8626a90aab9058d8aa9f28c61b5c04f3a27c23256caf79c4b6ac5e7372953348"
+      },
+      {
+        "path": "server/default-start.ts",
+        "state": "present",
+        "sha256": "27f68ce37191f10326b6fced4682207e1332dd2c9fc78910a4986d9559138bda"
+      },
+      {
+        "path": "server/harness/state-kinds.test.ts",
+        "state": "present",
+        "sha256": "de396139b0d3e4b70488a43e6f492bd6fb1be81aabb2fa798b3695f1ebd919f1"
+      },
+      {
+        "path": "server/harness/state-kinds.ts",
+        "state": "present",
+        "sha256": "109d223ff70be2831f2776c808ce22c1246a443670d08eb4faa9dae4aa78613e"
+      },
+      {
+        "path": "server/page-only.ts",
+        "state": "present",
+        "sha256": "01d325de2a1933410fd04f1a6c9937ed8e206723c50bdf137b9fbb872ab93f3f"
+      },
+      {
+        "path": "server/playbook-host.ts",
+        "state": "present",
+        "sha256": "296c0a73f5ca33ea3074733622a08960f6111cbe64e5fabb2b4f63e4cf4bd220"
+      },
+      {
+        "path": "server/playbook-runs/message.ts",
+        "state": "present",
+        "sha256": "41cb29b693fade1f27bf2c13ae602bc1a548dedbdbc1ac330b31da9e83559d9b"
+      },
+      {
+        "path": "server/playbook-runs/plan.test.ts",
+        "state": "present",
+        "sha256": "a31318196c606ffddaba109664cd24d2f799c99d28aa4b48ff7dc52d789cd616"
+      },
+      {
+        "path": "server/playbook-runs/plan.ts",
+        "state": "present",
+        "sha256": "693fad808436e9b6563d169bef45fafca55843aeaff37a0fceb7378ba569b75d"
+      },
+      {
+        "path": "server/playbook-runs/routes.test.ts",
+        "state": "present",
+        "sha256": "bd1a479623695d4d952389ab3cc01a669ce9f49f5b7704749fd915904aa690d7"
+      },
+      {
+        "path": "server/playbook-runs/routes.ts",
+        "state": "present",
+        "sha256": "2f5ec08575fa08b3835ad966819fc57e8acb92d413cb5fc65340af7ff674227a"
+      },
+      {
+        "path": "server/playbook-runs/start.test.ts",
+        "state": "present",
+        "sha256": "c917a9d0b2245cd74c6af3295ddbf8b04d5dc1e8a51136a5acbd6951a182ab56"
+      },
+      {
+        "path": "server/playbook-runs/start.ts",
+        "state": "present",
+        "sha256": "514f2e427d43fa5cc33cbe4257deb0ab2ff7e671128db490607ebf57a7a973f4"
+      },
+      {
+        "path": "server/playbook-runs/store.ts",
+        "state": "present",
+        "sha256": "c514de6268bac26b8360f0e10349afcd2006057751da1223e60e162d84447171"
+      },
+      {
+        "path": "server/run-starters.test.ts",
+        "state": "present",
+        "sha256": "caa5dafa4780530dd0e7d56b21b3856f6fe56fd25e1ea6125cd8c03837c690a3"
+      },
+      {
+        "path": "shared/playbook-run.ts",
+        "state": "present",
+        "sha256": "4f5647d866b869dd8eda1326896dffaccce6cc3f4aa3aed49fa3854901ff9c2c"
+      },
+      {
+        "path": "src/components/BuiltinKinds.tsx",
+        "state": "present",
+        "sha256": "a096b5e3c445015e901c70ea300cecf6af79bb607f3ec065f05218617ee4e240"
+      },
+      {
+        "path": "src/components/LiveKinds.tsx",
+        "state": "present",
+        "sha256": "344e4fd0709342d96b23b37d639a49f8469de3b0e9a632fc61b10d5757a666d9"
+      },
+      {
+        "path": "src/components/PlaybookCard.tsx",
+        "state": "present",
+        "sha256": "008db48808aea61f5151a37875a93443858ce01fd057e4775c6884c78cb6b066"
+      },
+      {
+        "path": "src/components/PlaybookRunMessage.tsx",
+        "state": "present",
+        "sha256": "9442ada2b1ecb3d36e3dd1c88d7f3d165cabab0c81e45d11945b69e629923538"
+      },
+      {
+        "path": "src/lib/playbook-card.test.ts",
+        "state": "present",
+        "sha256": "32b248b6eae0c6c1452839d7abad83a2b4bb36395dd0923a6a4ce0b6677f2ef1"
+      },
+      {
+        "path": "src/lib/playbook-card.ts",
+        "state": "present",
+        "sha256": "964a321f4f8e9730855b64c969da6418e5e4d5c19794e7ae9c3cf8c218679a10"
+      },
+      {
+        "path": "src/lib/playbook-runs.browser.test.ts",
+        "state": "present",
+        "sha256": "7d121f462d96f61f06a4c870015b95f1257ba43f2362b678fda99ff56ad319de"
+      },
+      {
+        "path": "src/lib/playbook-runs.ts",
+        "state": "present",
+        "sha256": "e2c3780602ffd8abff4d5d35c8b58f3aa0f4238245be74732edf8c9af5983679"
+      },
+      {
+        "path": "src/lib/transcript-kinds.test.ts",
+        "state": "present",
+        "sha256": "3520899153d84082dd29e9d49d241198755f20937bf84b64a8ac92616800a742"
+      },
+      {
+        "path": "src/lib/transcript-kinds.ts",
+        "state": "present",
+        "sha256": "d1b0ff188ef021c2d81eeed21e46bf7ab61b597076fa40c7d9d46280c7ed7f92"
+      }
+    ],
+    "note": "Read and compared at 26f726e88. Read startRun, newChat (ownProfile when the run has its own permissions) and startOn with 2a671cfca. Run by me at 26f726e88, passing: automation-default-refused.test.ts (10, whole runs with and without permissions of their own, the default running elsewhere or not approved), playbook-runs/start.test.ts (11), run-starters.test.ts (5), default-start-modes-kept.test.ts (6). Three real runs by the team on cc9d1389d. A new user's run with its own permissions starts in the new-user modes, as decided: someone has just pressed Start. Older than this branch: the code uses a new chat in more cases than the first bullet says. Not verified: macOS, real logins, linked computers."
+  },
+  "§chat.playbooks/when-sending-stops-being-possible": {
+    "by": "the user (Land)",
+    "at": "2026-12-17T14:23:59.183Z",
+    "commit": "b936101c4f0db0d387f1437f72a835fef57e0116",
+    "recordSha": "5a000d416e254f39d30f0345ffbbf5788aff0143d290040f4234cff227fb7150",
+    "wordsSha256": "7e10ac152eb50bb3675b30be80a6ed54290e24589e1c0eeecea367b33f1f37e4",
+    "files": [
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "498a75a5f598fc49fbd587aa890f87d8fddfe5607112ba4c553a87096b642d67"
+      },
+      {
+        "path": "src/components/PlaybooksDialog.tsx",
+        "state": "present",
+        "sha256": "6dd1758735957cd4dc037c3cba0e855ac14386d2e3ef06ae95d4a9fd28b0b951"
+      },
+      {
+        "path": "src/lib/model-policy.ts",
+        "state": "present",
+        "sha256": "12525a4e71e0aa978ca5fbd0cadf4422d2c58908bf253e701c1e6ac451247c05"
+      }
+    ],
+    "note": "Read offNow in ChatView.tsx and modelOffLine in model-policy.ts at 9640a7a75; fireworks-sentences.test.ts asserts the sentence for a Fireworks model and for another provider's. Only that wording was checked, not the rest of the table. Gate on 8093028b0, run by the parent chat: typecheck and build pass; pnpm test 19,730 pass, 0 fail, 10 skipped; pnpm test:int --changed 2,738 pass, 0 fail, 13 skipped. The test that archives a chat with a running shell command still fails now and then on master under load. Nothing here was tried against the real Fireworks."
   },
   "§chat.playbooks/ways-in": {
     "by": "the user (land it, typed in the branch's chat)",

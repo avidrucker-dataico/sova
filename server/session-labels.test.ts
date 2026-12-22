@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { after, beforeEach, describe, test } from "node:test";
 import { Hono } from "hono";
 import type { SessionSummary } from "../shared/protocol";
+import { LABEL_PAIRS_MAX, LABEL_VALUE_MAX } from "../shared/session-labels";
 
 const agentDir = mkdtempSync(join(tmpdir(), "sova-session-labels-"));
 process.env.PI_CODING_AGENT_DIR = agentDir; // before the modules below compute their paths
@@ -49,15 +50,20 @@ describe("the declaration (labels=<extId>:<key>,…)", () => {
     assert.deepEqual([...a.byExt.get("team-bar")!], ["owner"]);
   });
   test("absent, empty or malformed is no declaration at all", () => {
-    const tooMany = Array.from({ length: L.LABEL_PAIRS_MAX + 1 }, (_, i) => `e:k${i}`).join(",");
+    const tooMany = Array.from({ length: LABEL_PAIRS_MAX + 1 }, (_, i) => `e:k${i}`).join(",");
     for (const raw of [undefined, null, "", "1", "team-bar", ":owner", "team-bar:", "team-bar:Owner", "a:b:c", "team-bar:owner,", "x y:owner", "..:k", tooMany])
       assert.equal(L.parseLabelPairs(raw), null, String(raw));
-    assert.ok(L.parseLabelPairs(Array.from({ length: L.LABEL_PAIRS_MAX }, (_, i) => `e:k${i}`).join(",")));
+    assert.ok(L.parseLabelPairs(Array.from({ length: LABEL_PAIRS_MAX }, (_, i) => `e:k${i}`).join(",")));
   });
   test("the union of filters", () => {
     const u = L.unionPairs([L.parseLabelPairs("a:x")!, L.parseLabelPairs("b:y,a:x")!]);
     assert.equal(u?.key, "a:x,b:y");
     assert.equal(L.unionPairs([]), null);
+    // Two pages' filters of 9 pairs each: more than one request may name, and every pair is in the union.
+    const nine = (ext: string) => L.parseLabelPairs(Array.from({ length: 9 }, (_, i) => `${ext}:k${i}`).join(","))!;
+    const many = L.unionPairs([nine("a"), nine("b")]);
+    assert.equal(many?.key.split(",").length, 18);
+    assert.deepEqual([...many!.byExt].map(([ext, keys]) => [ext, keys.size]), [["a", 9], ["b", 9]]);
   });
 });
 
@@ -86,7 +92,7 @@ describe("the store", () => {
   });
   test("keys and values are checked; a hand-edited file loses only what is bad", () => {
     assert.equal(typeof L.cleanLabelChanges({ Owner: "x" }), "string");
-    assert.equal(typeof L.cleanLabelChanges({ owner: "x".repeat(L.LABEL_VALUE_MAX + 1) }), "string");
+    assert.equal(typeof L.cleanLabelChanges({ owner: "x".repeat(LABEL_VALUE_MAX + 1) }), "string");
     assert.equal(typeof L.cleanLabelChanges({ owner: "a\nb" }), "string");
     assert.equal(typeof L.cleanLabelChanges({ owner: 3 }), "string");
     assert.equal(typeof L.cleanLabelChanges(["x"]), "string");
@@ -153,6 +159,30 @@ describe("the overlay", () => {
     assert.equal("labels" in L.projectLabels(r, L.parseLabelPairs("gamma:k")), false);
     const plain = row("s2");
     assert.equal(L.projectLabels(plain, null), plain);
+  });
+});
+
+describe("a project's coding-session records (GET /api/projects/:pid/overseer)", () => {
+  test("each record gets the named pairs of its session's labels; one that holds none, or a request naming none, is the same", () => {
+    const records = [
+      { sessionId: "a", title: "A" },
+      { sessionId: "b", title: "B" },
+    ];
+    const pairs = L.parseLabelPairs("boxes:project,boxes:box")!;
+    assert.equal(L.recordsWithLabels(records, pairs), records, "an empty store: the same array, no record read");
+    L.setLabels("a", "/s/a.jsonl", "boxes", { project: "web-shop", hidden: "x" });
+    L.setLabels("b", "/s/b.jsonl", "desk", { project: "nope" });
+    const got = L.recordsWithLabels(records, pairs);
+    assert.deepEqual(got, [{ sessionId: "a", title: "A", labels: { boxes: { project: "web-shop" } } }, records[1]]);
+    assert.equal(got[1], records[1], "a record with none of the pairs is the same object");
+    assert.equal(L.recordsWithLabels(records, L.parseLabelPairs("other:key")!), records);
+  });
+  test("the routes that answer the overseer's info overlay it only for a request that names pairs", () => {
+    const src = readFileSync(join(import.meta.dirname, "project-overseer-routes.ts"), "utf8");
+    // Every answer that carries the info (GET, POST, PATCH, run, clear) goes through the one overlay, by the request's own pairs.
+    assert.equal(src.match(/c\.json\(withCodingLabels\(c, await /g)?.length, 5);
+    assert.doesNotMatch(src, /c\.json\(await (projectOverseerInfo|patchProjectOverseer|clearProjectOverseer)\(/);
+    assert.match(src, /const pairs = parseLabelPairs\(c\.req\.query\("labels"\)\);\n  if \(!pairs \|\| !info\.coding\?\.length\) return info;/);
   });
 });
 

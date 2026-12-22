@@ -1,4 +1,6 @@
+import { settingsPath } from "../../shared/settings-screen-names";
 import { createEffect, createMemo, createSignal, For, Match, on, onCleanup, onMount, Show, Switch, untrack, type JSX } from "solid-js";
+import { namedModel } from "../../shared/fireworks";
 import { releaseControl } from "../lib/release-control";
 import type { ChatClaudeLogin, SlashCommand, UploadResult } from "../../shared/protocol";
 import { avatarLogins, composerLogin } from "../lib/claude-login";
@@ -10,7 +12,6 @@ import { enterRunsLocal, insertCommand, localCommand, menuCommands, rankCommands
 import { canRun, codeSpans, folderName, SHELL_MARKER, shellPlaceholder, type ShellControl, type ShellMode } from "../lib/shell-mode";
 import { commandOptionIds, SlashMenu } from "./SlashMenu";
 import { registerComposer } from "../commands/composers";
-import { openPaletteFrom } from "../commands/palette-open";
 import {
   cachedFileIndex,
   capMentionEntries,
@@ -30,9 +31,12 @@ import { deleteAttachment } from "../lib/api";
 import {
   ACCEPTED_TYPES,
   acceptFiles,
+  attachAnnouncement,
   dragHasAcceptedImage,
   pendingFrom,
-  uploadAccepted,
+  prepareAccepted,
+  uploadPrepared,
+  wasResized,
   withImagePaths,
   type PendingImage,
   type RejectedFile,
@@ -59,11 +63,10 @@ import {
 import { contextReading } from "../lib/context";
 import { takeTyping } from "../lib/type-anywhere";
 import { paneScopedId, usePaneAnnounce, usePaneScope, usePaneUnannounce } from "../lib/pane-scope";
-import { inputsText } from "../lib/input-count";
+import { inputsText, showInputsOnTimelineLabel } from "../lib/input-count";
 import { createWaiting, WaitingBadge, type WaitingSource } from "./WaitingBadge";
 import { runStatusEnd } from "../lib/run-status";
 import { openSettings } from "../lib/settings-nav";
-import { showInputsOnTimelineLabel } from "../lib/timeline";
 import { teamNote, type WorkerTally, type WorkingSplit, workersRunningLabel, workersTrigger } from "../lib/workers";
 import { ComposerMenu, type ComposerMenuApi, type LoginControl, type SandboxControl, type ThinkingControl } from "./ComposerMenu";
 import { sandboxBadge } from "../lib/sandbox";
@@ -291,7 +294,8 @@ export function Composer(props: {
   );
   const [rejected, setRejected] = createSignal<RejectedFile[]>([]);
   const [drop, setDrop] = createSignal<"active" | "reject" | null>(null);
-  /** Attach-time uploads still out. Send waits for them: a prompt must name every file it shows. */
+  /** Attachments still being made smaller or uploading. Send waits for them: a prompt must name every
+      file it shows. */
   const [uploading, setUploading] = createSignal(0);
   // Slash-command autocomplete: the "/token" at the caret, the active row, and a token the
   // user dismissed with Esc (it stays closed until the caret leaves that token).
@@ -798,26 +802,24 @@ export function Composer(props: {
     ),
   );
 
-  /** The single entry point for picker, paste, and drop. Each accepted file uploads now, in
-      parallel, and its row appears when it lands; the stored draft then holds it. */
+  /** The single entry point for picker, paste, and drop. Type and count are checked now; each accepted
+      file is then made smaller if need be, held to the size limit, and uploaded, in parallel; its row
+      appears when it lands, and the stored draft then holds it. */
   const addFiles = (files: File[], pasted = false) => {
     if (disabled() || files.length === 0) return;
     const result = acceptFiles(files, images().length + uploading(), pasted);
-    const said: string[] = [];
-    if (result.accepted.length) {
-      said.push(`${result.accepted.length} ${result.accepted.length === 1 ? "image" : "images"} attached.`);
-    }
-    if (result.rejected.length) {
-      setRejected([...rejected(), ...result.rejected]);
-      for (const r of result.rejected) said.push(`${r.name} wasn't attached. ${r.reason}.`);
-    }
-    // One announcement: the live region only speaks its latest text.
-    if (said.length) announce(said.join(" "));
+    if (result.rejected.length) setRejected([...rejected(), ...result.rejected]);
     // The path is fixed now: an upload that lands after a session switch still joins its own draft.
     const path = props.path;
     setUploading((n) => n + result.accepted.length);
-    for (const a of result.accepted) {
-      uploadAccepted(a, path)
+    const ready = result.accepted.map(async (a) => {
+      const prepared = await prepareAccepted(a);
+      if ("reason" in prepared) {
+        setUploading((n) => n - 1);
+        if (!disposed) setRejected((r) => [...r, { id: a.id, name: a.name, reason: prepared.reason }]);
+        return { name: a.name, reason: prepared.reason };
+      }
+      uploadPrepared(a, prepared, path)
         .then((stored) => setDraftAttachments(path, [...draftAttachments(path), stored]))
         .catch(() => {
           if (disposed) return;
@@ -825,7 +827,16 @@ export function Composer(props: {
           announce(`${a.name} wasn't attached. Upload failed.`);
         })
         .finally(() => setUploading((n) => n - 1));
-    }
+      return prepared;
+    });
+    // One announcement once every file is ready to go up (at once when none needed making smaller).
+    void Promise.all(ready).then((outcomes) => {
+      if (disposed) return;
+      const kept = outcomes.filter((o): o is { blob: Blob; resized: boolean } => !("reason" in o));
+      const refused = [...result.rejected, ...outcomes.filter((o): o is { name: string; reason: string } => "reason" in o)];
+      const said = attachAnnouncement(kept.length, kept.filter((o) => o.resized).length, refused);
+      if (said) announce(said);
+    });
   };
 
   /** After Remove/Dismiss: the next item's button, else the previous one's, else the textarea. */
@@ -1074,7 +1085,7 @@ export function Composer(props: {
                     </span>
                   }
                 >
-                  <button type="button" class="run-status-link run-status-memory" title={`${m().text} Opens Settings → Memory.`} onClick={() => openSettings("memory")}>
+                  <button type="button" class="run-status-link run-status-memory" title={`${m().text} Opens ${settingsPath("memory")}.`} onClick={() => openSettings("memory")}>
                     <span class="run-status-words">{m().text}</span>
                   </button>
                 </Show>
@@ -1124,7 +1135,7 @@ export function Composer(props: {
                       <button
                         type="button"
                         class={`run-status-link run-status-running text-num${leadClass(part)}`}
-                        title="Sessions the Overseer started or messaged that are working now, of its limit. Opens Settings → Overseer → Limits."
+                        title={`Sessions the Overseer started or messaged that are working now, of its limit. Opens ${settingsPath("overseer")} → Limits.`}
                         onClick={() => openSettings("overseer", "overseer-limits")}
                       >
                         {r().running} of {r().cap} running
@@ -1268,7 +1279,7 @@ export function Composer(props: {
                     <span class="attachment-name" title={img.name}>
                       {img.name}
                     </span>
-                    <span class="attachment-meta">{size(img.size)}</span>
+                    <span class="attachment-meta">{wasResized(img.path) ? `${size(img.size)} · resized` : size(img.size)}</span>
                   </span>
                   <button type="button" class="button button-icon" title={`Remove ${img.name}`} aria-label={`Remove ${img.name}`} onClick={() => remove(img, i())}>
                     <Icon name="close" small />
@@ -1333,11 +1344,22 @@ export function Composer(props: {
           <Show when={!props.readOnly}>
             <VoiceButton voice={voice} />
           </Show>
-          {/* The plus opens the command palette on this chat, at Actions (§app.command-palette/opening);
-              the flyout it sits with holds the model, login and sandbox panels. */}
+          {/* The plus opens its short menu above itself, Attach images first; the flyout it sits with
+              holds the model, login and sandbox panels too. */}
           <ComposerMenu
             disabled={disabled()}
-            onPlus={(trigger) => openPaletteFrom(props.path, trigger)}
+            path={props.path}
+            reason={reason()?.text ?? null}
+            onAttach={() => {
+              if (!disabled()) picker?.click(); // no await before it: the picker needs the gesture
+            }}
+            onPlaybooks={
+              props.onPlaybooks
+                ? () => {
+                    if (!disabled()) props.onPlaybooks?.();
+                  }
+                : undefined
+            }
             model={props.model}
             thinking={props.thinking}
             sandbox={props.sandbox}
@@ -1553,7 +1575,7 @@ export function Composer(props: {
               aria-controls={paneId("composer-flyout")}
               aria-expanded={indicatorOpen() ? "true" : "false"}
               aria-disabled={disabled() ? "true" : undefined}
-              aria-label={`${modelRef() ?? "No model yet"}${levelShown() ? `, thinking ${levelShown()}` : ""} — Change Model & Thinking`}
+              aria-label={`${modelRef() ? namedModel(modelRef()!) : "No model yet"}${levelShown() ? `, thinking ${levelShown()}` : ""} — Change Model & Thinking`}
               title={withKey(`${modelRef() ?? "Choose model"}${levelShown() ? ` · thinking ${levelShown()}` : ""} · Change model & thinking`, "model.picker")}
               onPointerDown={() => (openAtPress = indicatorOpen())}
               onClick={(e) => toggleIndicator(e.detail > 0)}

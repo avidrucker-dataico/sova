@@ -17,10 +17,13 @@ import { contractTooNew, parseContract } from "../shared/extension-loader";
 import { approvalOf, codeReadingOf, entryHash, trustDecided } from "./extension-gate";
 import { viewOffersOf } from "./extension-views";
 import { isExtensionKey, sovaToken } from "./auth";
+import { inForce } from "../shared/settings/in-force";
+import type { InForceOf } from "../shared/settings-kit/read-point";
+import { EXTENSIONS } from "../shared/settings/extensions";
 
 export const contractWords = (): string => `1.${EXTENSION_CONTRACT}`;
 
-// The generic extension host (ext-contract-v1.24: logins reserved for groups of computers, v1.24; a tab in New Session and the messages that start a session from it or the page, v1.23; chat labels, the list place's people and who typed each message, v1.22; an extension that reads chats, its `chat` events and a chat's usage, v1.21; the folder, the list Sova writes and the program it runs,
+// The generic extension host (ext-contract-v1.26: the chat labels it names shown on session rows and in the open session's header, `screens: ["labels"]`, v1.26; controls at the top of the session list and `slow` on a health check that timed out, v1.25; logins reserved for groups of computers, v1.24; a tab in New Session and the messages that start a session from it or the page, v1.23; chat labels, the list place's people and who typed each message, v1.22; an extension that reads chats, its `chat` events and a chat's usage, v1.21; the folder, the list Sova writes and the program it runs,
 // server/extension-loader.ts, v1.20; v1.15 plus each backend's own key, server/extension-keys.ts, and a command's optional `menu` key, src/lib/menu-place.ts, v1.16; card types and drawing kinds in chat transcripts, server/extension-views.ts, v1.17; a command's `overseer`, `description` and `job` keys, §app.overseer/extension-commands, v1.18). An extension is a static UI (`dist`) plus a
 // loopback HTTP backend (`api`), each optional, named in a manifest Settings → Extensions writes (a hand
 // edit waits for approval). Everything that acts reads the active entries; only that screen reads every entry.
@@ -216,30 +219,55 @@ export interface ListedExtension {
   approvedBefore?: boolean;
 }
 
-/** The manifest's text whole, [] when missing, null when it is there but unreadable. */
-function manifestRaw(): unknown[] | null {
-  const file = extensionsFile();
+/** The manifest file read afresh: its parsed JSON, or undefined when it is missing, unreadable or not JSON. The
+    warnings are logged once per message, as they always were when the list is read. */
+function manifestDoc(file: string): unknown {
   let text: string;
   try {
     text = readFileSync(file, "utf8");
   } catch (err) {
-    if ((err as NodeJS.ErrnoException).code === "ENOENT") return [];
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return undefined;
     warnOnce(`${file}: ${(err as Error).message}`);
-    return null;
+    return undefined;
   }
   let doc: unknown;
   try {
     doc = JSON.parse(text);
   } catch (err) {
     warnOnce(`${file}: not JSON (${(err as Error).message})`);
-    return null;
+    return undefined;
   }
   const d = doc as { version?: unknown; extensions?: unknown } | null;
-  if (!d || d.version !== 1 || !Array.isArray(d.extensions)) {
-    warnOnce(`${file}: expected {"version": 1, "extensions": [...]}`);
-    return null;
-  }
-  return d.extensions;
+  if (!d || d.version !== 1 || !Array.isArray(d.extensions)) warnOnce(`${file}: expected {"version": 1, "extensions": [...]}`);
+  return doc;
+}
+
+/** Settings → Extensions' read point's answer: the installed list's value in force, what is stored and why. */
+export type ExtensionsInForce = InForceOf<"extensions.installed">;
+
+/**
+ * The one read point of Settings → Extensions' manifest (rule R3): `extensions.installed`'s value in force — the
+ * manifest's entries as written, in list order — what is stored and why, by the shared in-force rule over its
+ * declaration, read afresh at every call. A file `{version: 1, extensions: [...]}` is stored, an empty list too; a
+ * file that is missing, unreadable, not JSON or another shape holds none (the default, []). Every reader below and the
+ * row's read (listedExtensions) answer through it: nothing else opens the manifest.
+ */
+export function extensionsInForce(file = extensionsFile()): ExtensionsInForce {
+  return {
+    "extensions.installed": inForce(EXTENSIONS["extensions.installed"], {
+      doc: manifestDoc(file),
+      parse: (raw) => (Array.isArray(raw) ? raw : undefined),
+    }),
+  };
+}
+
+/** The manifest's text whole, [] when missing, null when it is there but unreadable. */
+function manifestRaw(): unknown[] | null {
+  const point = extensionsInForce()["extensions.installed"];
+  if (point.why === "stored") return point.value as unknown[];
+  // The default: nothing stored held a usable list. A file that isn't there is none; one that is there and can't be
+  // read whole is null.
+  return existsSync(extensionsFile()) ? null : [];
 }
 
 /** One valid entry's state: the first that applies, read from the trust file and the pass's last reading. */
@@ -358,14 +386,17 @@ export const findExtension = (id: string): ExtensionEntry | undefined => readExt
 
 const HEALTH_TIMEOUT_MS = 1500;
 const HEALTH_TTL_MS = 10_000;
-type Health = Pick<ExtensionInfo, "status" | "error">;
+type Health = Pick<ExtensionInfo, "status" | "error" | "slow">;
 /** Keyed by id AND api, so an edited manifest never shows the old backend's answer. */
 const healthCache = new Map<string, { at: number; health: Promise<Health> }>();
+
+/** It didn't answer in time: it may be slow, not gone. */
+const timedOut = (err: unknown): boolean => ["TimeoutError", "AbortError"].includes((err as { name?: string }).name ?? "");
 
 /** A fetch failure in the words the card shows. */
 function whyDown(err: unknown): string {
   const e = err as { name?: string; code?: string; cause?: { code?: string; message?: string }; message?: string };
-  if (e.name === "TimeoutError" || e.name === "AbortError") return `no answer in ${HEALTH_TIMEOUT_MS / 1000} s`;
+  if (timedOut(err)) return `no answer in ${HEALTH_TIMEOUT_MS / 1000} s`;
   if (connectionRefused(err)) return "connection refused";
   return errorCode(err) ?? e.cause?.message ?? e.message ?? String(err);
 }
@@ -378,7 +409,7 @@ async function probe(entry: ExtensionEntry): Promise<Health> {
     await res.body?.cancel();
     return res.ok ? { status: "ok" } : { status: "down", error: `health check answered HTTP ${res.status}` };
   } catch (err) {
-    return { status: "down", error: whyDown(err) };
+    return { status: "down", error: whyDown(err), ...(timedOut(err) ? { slow: true } : {}) };
   }
 }
 

@@ -701,7 +701,12 @@ user row.
   grant, else **Apply**, and **Dismiss**. A propose writes nothing to the project folder: its file
   changes are one commit on a Sova-owned ref, `refs/sova/settings/<pid>/<n>`, cut from the folder's
   HEAD through a temporary index (the folder's files and index stay untouched). At most 10 cards
-  wait at once.
+  wait at once. In a chat the card's code loads only when the transcript first draws one, so Sova's
+  first load never carries it: until it comes the card's row holds its estimated height, so the rows
+  below stay put. Once it has come, every card draws at once. If it can't load, the row says "This
+  settings card couldn't load." with **Try Again**, which loads it again; if that fails too, the row
+  shows the box a card whose code this page can't load shows: "This card needs the newer Sova. Reload
+  the page to draw it." with **Reload Page**.
 - **Apply.** `POST /api/projects/:pid/settings/apply {card, fingerprint}` is your click on the card,
   from Sova's own page only: a request with the Overseer's sender mark, a chat's key, the token in a
   header (a script), an extension's key or a peer is refused, and so is a fingerprint that is not
@@ -800,8 +805,10 @@ user row.
   removals, session powers, One at a time or first message, so a computer's default never widens what
   a session an Overseer starts can do. A default nobody chose, the built-in profile the connected
   accounts give, is taken whole the same way: its model after the project's coding model, before the
-  older `defaults.json` (§chat.profiles/derived-default). With no default at all (none chosen, no
-  account connected) it starts in the default mode `mode.json` holds, on the model new sessions open
+  older `defaults.json` (§chat.profiles/derived-default). Where the default's model can't be used
+  here, its mode and add-on modes still hold (§chat.profiles/default). With no default at all (none
+  chosen, no account connected) it starts in this computer's starting modes
+  (§chat.mode-menu/starting-modes), on the model new sessions open
   on, with no helper profile (§chat.subagent-profiles/no-helper-profile). That covers the operator's Start Coding Session and New Coding Session, New Session's Project tab
   (§app/new-session-dialog), a Build from a conversation's draft (§app.requirements/draft-approval), an
   Overseer's start that names none, and a build a gap's statechart
@@ -1046,7 +1053,10 @@ judgement.
   overseer's own state (exists, busy, unread, paused, settings, usage) and `coding`, each coding
   session as the project records it (title, who started it, working or idle and its workers, age,
   the branch and target it recorded, `inRoot`, `later`, the recorded merge and removal times), with
-  none of git's facts. `GET /api/projects/:pid/overseer/worktrees` answers `{available, reason?,
+  none of git's facts. It, and every answer of its routes that carries the same state, takes the
+  label pairs the session list reads (`labels=`, as the session routes take them,
+  §app.extensions/list-top-filter): each record then has `labels`, the named labels this computer
+  holds for that session; a request naming none, or naming them wrongly, gets the answer as before. `GET /api/projects/:pid/overseer/worktrees` answers `{available, reason?,
   sessions}`: whether the root can have worktrees and every row with git's facts (worktree folder,
   state, merged, ahead, uncommitted, branch gone, new commits since a merge). It adopts `later`
   worktrees one at a time, reads the worktrees side by side (at most 5 git reads at once, the
@@ -1154,7 +1164,7 @@ name and count beside it, in this order, an empty group left out; a session list
 that holds of Needs you, Working, Ready to land, Landed and Old, else in Idle:
 
 - **Needs you** ("{n} waiting on you"): by the sidebar's own Needs-you rule
-  (§app.session-list/needs-you), so it matches the sidebar; its name and count in the home
+  (§app.session-list/needs-you), so it matches the sidebar with no extension's filter on; its name and count in the home
   page's needs-you amber (warn), a subtle tint, never a filled band;
 - **Working** ("{n} sessions"): its turn runs or its workers do;
 - **Ready to land**: one of its branches is ready to land, in line, checking or stuck in the queue,
@@ -1199,7 +1209,9 @@ group name. On it:
   "No summary yet" when it has none; none while Settings' Summary line is off,
   §app.settings-dialog/general, as on the board); then a third line, as the board's where line but without the
   project's own name: "Started by the overseer" only when the overseer started it, or "Project verbs
-  playbook run" for one; a row run in the project root says "In the project root: {reason}";
+  playbook run" for one; a row run in the project root says "In the project root: {reason}"; under
+  it, as on the board, the labels line of a session carrying a label an extension shows on rows
+  (§app.extensions/shown-labels);
 - its age, by the board's rule (§app.insights/session-token-rate): while it has written in the
   last 5 minutes, the live dot and its tokens a minute ("1.3k tok/min"); otherwise "active {time}"
   (its last activity, not its start), under it "started today" or "{n}d old · {date}"; a finished
@@ -1210,7 +1222,8 @@ group name. On it:
   branch reads its landing words, then its name; with several, those on their way in or landed
   read "{words} · {branch}" first, then the rest by name alone (with none on its way, the first
   says its own state, so the row always has words). Up to 3, then "+{n} more" (**Show fewer** once
-  opened); "No branch" when it has none; a Ready to land branch has a small green dot before its
+  opened); "No branch" when it has none, and nothing on a row that draws the labels line
+  (§app.extensions/shown-labels), reduced rows included; a Ready to land branch has a small green dot before its
   name and its words in green, the Worktrees Ready chip's (success);
 - a Ready to land branch's name opens its summary in a popover
   (§app.project-overseer/ready-branch-popover);
@@ -1248,7 +1261,10 @@ group name. On it:
   questions (the title glyph says both).
 
 A session the page lists that isn't in this device's session list (run on another host, or not
-listed yet) draws a reduced row: the glyph's empty slot, its title, its third line, its age, its
+listed yet) draws a reduced row: the glyph's empty slot, its title, its third line (and the labels
+line: from the page's own row of that session on any computer, else from the labels this computer
+holds for it, read with the project's state; a session on another computer the page holds no row
+of has none), its age, its
 branches with Land, and a ⋯ holding only this tab's own items (none when it offers neither); no
 summary, spend, Session details or session actions.
 

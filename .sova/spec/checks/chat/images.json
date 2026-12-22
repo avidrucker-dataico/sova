@@ -1,15 +1,15 @@
 {
   "§chat.images/composer-attachments": {
     "by": "the user (Land)",
-    "at": "2026-12-16T09:02:41.482Z",
-    "commit": "6eff2320787138e27c1ad594c94bd1cd6d81c1d5",
-    "recordSha": "cba109ef6ca266afff43d146a063ecf33e328d9edd63d6a7bf356316574f5123",
-    "wordsSha256": "9c9d7216a59b28634b75faffbff2779670c5595fe2e89aa7ce58b9ef4d0d84c9",
+    "at": "2026-12-20T10:08:43.787Z",
+    "commit": "b3e09ef12c8885bd2634d194bfdcb0ee7171642e",
+    "recordSha": "337fe30b3e7fb3332f999de49f24c6127d96199dce122da8a9e87235705f3661",
+    "wordsSha256": "d93aa2a1400a1cf10884b9d29aca701de7c3eb91f73bb449163d36c08f77bae6",
     "files": [
       {
         "path": "server/app.ts",
         "state": "present",
-        "sha256": "f9ecb28d638c771b0724b6c8e61674eeef74a32b3eb8853159f170bb5f294e04"
+        "sha256": "5f960021d17c1e37dac40b22389225df53e3f8585d08a182d88f319895b7f070"
       },
       {
         "path": "server/attachments.ts",
@@ -24,7 +24,7 @@
       {
         "path": "server/index.ts",
         "state": "present",
-        "sha256": "6c016d0076a3bc0f177c812d4e493196eb8ef1df0395829f11e3c0fc88982081"
+        "sha256": "2e6115e320ecdc47dc50ebc6daa908377f0e40e06eac0cadf130bd2026199dda"
       },
       {
         "path": "src/commands/app-keys.ts",
@@ -39,24 +39,44 @@
       {
         "path": "src/components/CommandPalette.tsx",
         "state": "present",
-        "sha256": "09f354d9d5232a6b3be0165510d200176756f9732f815e9cd610fe929a82b18e"
+        "sha256": "a500ec04a50dd7db256f0dabe337db546581d001faac30c98e59c643190b6d24"
       },
       {
         "path": "src/components/Composer.tsx",
         "state": "present",
-        "sha256": "8340547879bc917c7f585c7f7ca04625387f641315957e9444451ed077ac4b4d"
+        "sha256": "1a937a1a5f7869ec789221b358ab889db93ac544dbafb02334bc2ca9d853beeb"
+      },
+      {
+        "path": "src/components/ComposerMenu.tsx",
+        "state": "present",
+        "sha256": "79b3932a430512e6e70066011b93943a37495ea36887db119edcb9242ef07cfc"
       },
       {
         "path": "src/design/base.css",
         "state": "present",
-        "sha256": "dca9bcf561606b2e27f7e41bc1088dcc88b375f6a636d004ae2b624c0d2952b0"
+        "sha256": "e158f7b1b89405b87c616ca04b23817eb9457fc71397b2b7127970825760b9a5"
       },
       {
         "path": "src/lib/images.ts",
         "state": "present",
-        "sha256": "698739d75efbece6b69f548c419091a2ba93159f85aa0d198163163804c671f6"
+        "sha256": "f87ebe6e723f812e1286e1f6bde6720f4411a80854e314ea7ebd5cd1eaee1494"
+      },
+      {
+        "path": "src/lib/photo-resize.test.ts",
+        "state": "present",
+        "sha256": "74e028527247899c79261e4c741d799cd22f17ffb69d76ca6438ac3efee62986"
+      },
+      {
+        "path": "src/lib/photo-resize.ts",
+        "state": "present",
+        "sha256": "7343e6ab269a40718e4d7b08b8f8de486c72fd69e38fab37f208ea4ee635e503"
+      },
+      {
+        "path": "src/lib/plus-menu.ts",
+        "state": "present",
+        "sha256": "0edb4a40a6dea190f85fecfaa0d1b57288251863f5ce74cc4bfb6e42c614ee84"
       }
     ],
-    "note": "Read at e4780a75c: Attach images is the palette action and the unbound row chat.attach (src/commands/keys.ts:237); both run the composer's file picker act in src/commands/composers.ts within the same key press or click."
+    "note": "Re-read after rebasing onto master fca78d5 and restoring src/lib/plus-menu.ts in the code list: prose matches src/lib/photo-resize.ts (attachPlan, shrinkForAttach), src/lib/images.ts (5 MB check after resize, resized announcement) and Composer.tsx chip note; plus-menu wording unchanged from master"
   }
 }

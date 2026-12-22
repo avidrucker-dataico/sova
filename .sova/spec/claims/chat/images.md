@@ -332,8 +332,8 @@ untouched.
 
 ## §chat.images/composer-attachments — Composer attachments
 
-Images attach to the next message by paste, drop or the command palette's Attach images action, upload at once,
-and wait in a pending list above the textarea.
+Images attach to the next message by paste, drop or Attach images (the `plus` menu's first row, or the command palette's action), are made
+smaller on the device when they need it, upload at once, and wait in a pending list above the textarea.
 
 There are three ways in, and all three feed the same pending list.
 
@@ -352,19 +352,40 @@ There are three ways in, and all three feed the same pending list.
    - On the **window**, `preventDefault()` for `dragover`/`drop` anywhere else. Otherwise a stray
      drop makes the browser navigate away to the image.
    - While the composer is disabled, never set `data-drop`, and ignore the drop.
-3. **File picker.** The **Attach images** action of the command palette (`Ctrl/⌘+K`, or the
-   composer's `plus`, §app.command-palette/rows), or the Attach images key (no key by default,
+3. **File picker.** **Attach images**, the first row of the composer's `plus` menu
+   (§chat.composer/composer-flyout), the same action in the command palette (`Ctrl/⌘+K`,
+   §app.command-palette/rows), or the Attach images key (no key by default,
    §app.keyboard/actions), opens the hidden
    `<input type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp">` within the
-   same click or key press, then closes the palette. The input stays the composer's: the palette
-   only asks for it, and asks before anything else runs, since a phone's browser opens a picker
+   same click or key press, then closes the menu or the palette. The input stays the composer's: the
+   menu and the palette only ask for it, and ask before anything else runs, since a phone's browser opens a picker
    only from the tap that asked for it. Reset the input's value after reading
    it, so the same file can be picked twice.
 
-**Accepted.** `image/png`, `image/jpeg`, `image/gif`, and `image/webp`, up to **5 MB each** and
-**8 per message**. These are the formats model providers accept. HEIC, SVG, and anything larger
-are rejected on the client before they're sent. If the server enforces a different limit, change
-the numbers here and in the copy deck together.
+**Accepted.** `image/png`, `image/jpeg`, `image/gif`, and `image/webp`, up to **5 MB each** as
+uploaded and **8 per message**. These are the formats model providers accept. HEIC and SVG are
+rejected on the client before anything is sent (`Unsupported type`), and so is a ninth image. If
+the server enforces a different limit, change the numbers here and in the copy deck together.
+
+**Made smaller on the device.** Type and count are checked as a file is attached; then, before it
+uploads, the picture may be made smaller, and the 5 MB limit applies to what would be uploaded,
+never to the file as picked. Making a picture smaller decodes it with its orientation applied (a
+photo taken sideways comes out upright), scales its longest side down to **2000 px** (never up),
+and saves it again, which drops its metadata (location, camera details). This is the share page's
+own step (§app.baton/images), from one module both use.
+- **A photo** (`image/jpeg`) is always brought down to 2000 px: one whose longest side is over
+  2000 px, or which is over 5 MB, is saved again as a JPEG at quality 0.85. One already within
+  2000 px and 5 MB uploads as it is.
+- **A screenshot or drawing** (`image/png`, `image/webp`) uploads as it is unless it's over 5 MB;
+  then it's brought down to 2000 px and kept as a PNG when that fits under 5 MB, else saved as a
+  JPEG at quality 0.85 on white, so transparency never turns black.
+- **A GIF** is never redrawn, since its animation would be lost.
+- **A picture the browser can't open or redraw** uploads as it is.
+
+The full-size original is never uploaded: whatever is made smaller is the only copy Sova keeps,
+the one the thumbnail, the full view and the agent see. A GIF, or a picture the browser can't
+open or redraw, that is still over 5 MB is rejected as `Over 5 MB`. While pictures are being made smaller,
+and while they upload, the composer's notice reads "Uploading…" and Send waits.
 
 **Placement at 320px** (and anywhere the composer is under 480px wide). The row is the `plus`
 button (44) + textarea + actions. Under 480px of composer width, `Send`, `Steer`, and `Stop` drop
@@ -414,8 +435,8 @@ and wraps, so it never squeezes the textarea.
   image (alt "Attachment {name}"). Esc closes it and focus returns to the preview. Tab order in
   the row is View, then Remove. Hover shows a `--color-border-strong` edge, focus the standard
   ring, and the cursor is `zoom-in`.
-- **Upload at attach.** Each accepted file uploads right away into the session's attachments
-  folder; its row appears when the upload lands, and the stored draft then names it. Several
+- **Upload at attach.** Each accepted file uploads right away (once made smaller, if it needed
+  it) into the session's attachments folder; its row appears when the upload lands, and the stored draft then names it. Several
   upload in parallel, and one that lands after you switch sessions still joins its own
   session's draft. An upload that fails becomes a rejected item whose reason is `Upload failed`,
   announced as "{name} wasn't attached. Upload failed."
@@ -424,14 +445,21 @@ and wraps, so it never squeezes the textarea.
 - **Removing deletes.** Remove takes the item out of the draft and deletes its file
   (`DELETE /api/attachment?path=…`, best effort: a failed delete leaves only an unnamed file).
   Deleting the session removes its whole attachments folder.
-- **Size format.** `KB` under 1 MB, rounded (`240 KB`). Otherwise one decimal (`2.4 MB`).
+- **Size format.** `KB` under 1 MB, rounded (`240 KB`). Otherwise one decimal (`2.4 MB`). The
+  size is the stored file's.
+- **Resized note.** A picture that was made smaller says so after its size on the meta line:
+  `1.1 MB · resized`. The note is the composer's own memory, not part of the draft record: after
+  a reload, or in another browser, the row shows the size alone.
 - **Rejected.** Rejected files stay in the list with `.attachment-rejected`: `--status-error-bg`
   ground, a `--status-error` edge, and the `alert-circle` icon instead of a preview. The meta
   line gives the reason in words, so the color is never the only signal. They're never sent. The
   button is "Dismiss {name}". All rejected items clear on the next successful send.
 - **Announcements.** Adding and rejecting are announced in the polite live region:
-  - "{n} images attached."
+  - "{n} images attached.", with how many were made smaller when any were: "1 image attached,
+    resized.", "3 images attached, 2 of them resized."
   - "{name} wasn't attached. {reason}."
+  - A batch is announced once, when every file in it is ready to upload (at once when none needed
+    making smaller), so its additions and rejections are one announcement.
 - **Removing.** After Remove, focus moves to the next attachment's Remove, or the previous one's,
   or the textarea when the list is empty.
 - **Send rules.**
@@ -443,8 +471,8 @@ and wraps, so it never squeezes the textarea.
   - Drafts keep their attachments per session, durably: the draft store holds the text **and**
     up to 8 attachments (`{ path, name, mimeType, size }`), so both survive a reload and follow
     you to another browser (§chat/composer). A draft of images alone still lists its session (§app/session-list).
-- **Disabled composer** (TUI-live, connecting, reconnecting). The palette's Attach images row is
-  `aria-disabled`, with the composer's own reason as its description
+- **Disabled composer** (TUI-live, connecting, reconnecting). The Attach images row, in the `plus`
+  menu and in the palette, is `aria-disabled`, with the composer's own reason as its description
   (§app.command-palette/disabled). Paste and drop don't attach anything.
 
 **Tokens.**

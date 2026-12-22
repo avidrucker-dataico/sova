@@ -81,6 +81,7 @@
   "SOVA_GOLDEN_REAL_DIR",
   "SOVA_GOLDEN_SETS",
   "SOVA_INSPECT_BWRAP",
+  "SOVA_INSTALL_ENGINE",
   "SOVA_INSTANCE",
   "SOVA_JOBS_DIR",
   "SOVA_JOBS_MAX",
@@ -99,6 +100,7 @@
   "SOVA_LOCK_POLL_MS",
   "SOVA_LOGIN_RETURN_DRAIN_MS",
   "SOVA_MAIN",
+  "SOVA_NEW_USER_MODES",
   "SOVA_MERGE_BASE",
   "SOVA_MERGE_CHANGED",
   "SOVA_MERGE_PICKED",
@@ -145,6 +147,7 @@
   "SOVA_STATE_ASSERT",
   "SOVA_STEP",
   "SOVA_SYNC_CLAUDE_DIR",
+  "SOVA_SYNC_SETTLE_MS",
   "SOVA_TAILNET_IP",
   "SOVA_TEST_DATA",
   "SOVA_TEST_FILE",
@@ -445,7 +448,9 @@
    "row": "extensions",
    "card": "extensions",
    "list": "extensions",
-   "new-session": "extensions"
+   "list-top": "extensions",
+   "new-session": "extensions",
+   "labels": "extensions"
   },
   "doc": {
    "settings:sova/settings.json": "computers",

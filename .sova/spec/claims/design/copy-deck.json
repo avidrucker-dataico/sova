@@ -69,7 +69,8 @@
     "authority": "accepted",
     "evidence": "reviewed",
     "code": [
-      "src/components/ComposerMenu.tsx"
+      "src/components/ComposerMenu.tsx",
+      "src/lib/plus-menu.ts"
     ],
     "about": [
       "§chat.composer/composer-flyout"
@@ -167,6 +168,19 @@
       "src/components/AgentsView.tsx"
     ]
   },
+  "§design.copy-deck/list-top": {
+    "kind": "note",
+    "authority": "accepted",
+    "evidence": "reviewed",
+    "code": [
+      "src/lib/list-top-words.ts",
+      "src/components/ListTop.tsx"
+    ],
+    "about": [
+      "§app.extensions/list-top",
+      "§app.session-list/extension-filter"
+    ]
+  },
   "§design.copy-deck/live-watch": {
     "kind": "note",
     "authority": "migrated",
@@ -183,12 +197,14 @@
       "src/components/DesignOpen.tsx",
       "src/lib/design-chat-bar.ts",
       "src/components/DesignMaterial.tsx",
-      "src/lib/design-material.ts"
+      "src/lib/design-material.ts",
+      "src/components/DesignBrief.tsx"
     ],
     "about": [
       "§chat.design-mode/setup-card",
       "§chat.design-mode/model-picker",
-      "§chat.design-mode/chat-placement"
+      "§chat.design-mode/chat-placement",
+      "§chat.design-mode/card"
     ]
   },
   "§design.copy-deck/main-pane": {
@@ -219,7 +235,7 @@
       "src/components/McpServerRow.tsx",
       "src/components/ProjectMcpCard.tsx",
       "src/components/SessionSetup.tsx",
-      "src/components/McpAddServer.tsx",
+      "src/lib/mcp-servers-screen.ts",
       "src/lib/mcp.ts"
     ],
     "requires": [
@@ -258,7 +274,7 @@
       "src/lib/merge-queue-settings.ts",
       "server/merge-queue/notices.ts",
       "src/components/BranchSummary.tsx",
-      "src/components/SummarizerSettings.tsx",
+      "src/components/SummariesSettings.tsx",
       "src/lib/merge-review-card.ts",
       "src/components/MergeReviewCard.tsx",
       "src/lib/branch-place.ts",
@@ -277,7 +293,7 @@
       "src/lib/ready-mark.ts",
       "server/merge-queue/copy-lock.ts",
       "src/lib/merge-queue-scan.ts",
-      "src/components/settings/MergeQueueScan.tsx",
+      "src/components/MergeQueueKeepItChoice.tsx",
       "server/merge-queue/scan-routes.ts",
       "server/merge-queue/settings-edit.ts",
       "src/lib/merge-standing.ts",
@@ -661,6 +677,24 @@
     "evidence": "reviewed",
     "about": [
       "§app.settings-dialog/extensions"
+    ],
+    "requires": [
+      "§design.copy-deck/settings-extensions-review",
+      "§design.copy-deck/settings-extensions-page"
+    ]
+  },
+  "§design.copy-deck/settings-extensions-page": {
+    "kind": "note",
+    "authority": "accepted",
+    "about": [
+      "§app.extensions/page"
+    ]
+  },
+  "§design.copy-deck/settings-extensions-review": {
+    "kind": "note",
+    "authority": "accepted",
+    "about": [
+      "§app.extensions/loader"
     ]
   },
   "§design.copy-deck/settings-mesh": {
@@ -710,15 +744,28 @@
     "code": [
       "src/components/VoiceSetup.tsx",
       "src/lib/voice/format.ts",
-      "src/components/VoiceModels.tsx",
-      "src/components/VoiceCalibration.tsx",
-      "src/lib/voice/voice.test.ts"
+      "src/components/VoiceSettings.tsx",
+      "src/lib/voice/voice.test.ts",
+      "src/lib/voice-screen.tsx"
     ],
     "about": [
       "§app.settings-dialog/voice",
       "§app.settings-dialog/voice-models",
       "§app.settings-dialog/voice-calibration",
       "§app.settings-dialog/voice-clip-check"
+    ]
+  },
+  "§design.copy-deck/setup-card": {
+    "kind": "note",
+    "authority": "accepted",
+    "code": [
+      "src/components/ConnectAccountCard.tsx",
+      "src/components/ChatView.tsx",
+      "src/components/AccountsSettings.tsx",
+      "server/claude-accounts.ts"
+    ],
+    "about": [
+      "§app.claude-logins/setup-card"
     ]
   },
   "§design.copy-deck/sidebar": {

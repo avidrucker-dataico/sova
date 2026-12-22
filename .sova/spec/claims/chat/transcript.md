@@ -110,7 +110,8 @@ characters, and the extra width mostly goes to code, diffs, and tool output. Eve
 
 **assistant-text.** A left-aligned surface bubble. The author is the session's model id (short
 form), a Claude model by its catalog name, of the model that answered when the reply records it
-(§app.claude-code-provider/model-names, §app.claude-code-provider/model-identity), or `pi` when
+(§app.claude-code-provider/model-names, §app.claude-code-provider/model-identity), a Fireworks model
+by its name, of the version that was asked for (§app.fireworks-provider/names), or `pi` when
 unknown. Consecutive assistant-text items in one turn share one head: render
 the head only on the first. A measured reply's head opens its timing card, and its time is a
 button (§app.insights/reply-timing-hover); an unmeasured reply's head is as shown here.
@@ -1055,7 +1056,9 @@ shows exactly what it showed before.
   streamed event, not through any route.
 - **Tool calls load on opening.** A tool call's row carries its name, the one line its folded card
   shows, and the "+n −m" of an edit or write; its result's row carries whether it failed, and its
-  images and named attachments. The arguments, the output and the result's details come from
+  images and named attachments. For the Timeline (§chat.timeline/rows), a call that starts workers or a
+  team also carries the names it gave them, and its result's row the workers it really started, or, for a
+  kill, those it stopped. The arguments, the output and the result's details come from
   `GET /api/transcript/tool` (read-only, a batch of row ids at a time) when the card is opened or
   about to be: the thread fetches the cards near the view, or under the pointer or focus, ahead of
   time, so opening one shows its body at once, with no flash and no jump. A card opened before its
@@ -1474,7 +1477,7 @@ card). On a phone it is `#/overview`, under the list's head row, and opening Sov
    server reports a web session busy; when the Needs-you region would list anything, a warn chip
    `Needs you · {n}`, a warn border and `Waiting on you: {title}, {title}[ and {k} more]` — the
    region's rows (§app.session-list/needs-you, from the attention digest the page already polls,
-   the same rows and the same proactivity rule; the first two, newest first, each a link to its
+   the same rows and the same proactivity rule, whatever filter an extension has put on the list; the first two, newest first, each a link to its
    session); and `Last active {title} · {relative time}` with a `Resume` button to it — Recent's
    first row (§app.session-list/recent). With no session at all: "Nothing yet: start one above."
    and no Resume. No server call of its own: the list and the digest the page already has.

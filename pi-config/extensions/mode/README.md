@@ -312,7 +312,17 @@ touches no document, takes an optional `note`, alone or before the call's other
 ops; answered "Marked as a change request."; only the settle nudge reads it, under Careful) and
 `get`. A question's links are checked once the call's ops have run (so a create may
 link to its own findings and steps: `f1` is the first listed): an id that names no
-finding or step of the document refuses the call. A stored snapshot reads a stray
+finding or step of the document refuses the call. Options and recommendations are
+checked then too (`checkOptions`), on the questions the call wrote or whose `options` or
+`recommendation` it set: with options, the recommendation's `choice` is one option's label, copied
+exactly; at most 4 options, no two labels the same (case and bold aside), none of bold marks alone. So relabelling an option and
+changing the recommendation with it go in one call, but before any op that records the question's
+answer (`accept`, `accept_all`, `decide`): that op judges a question the call wrote as it stands then. The refusal names every question at fault with
+its choice, its lettered options and the ways out; an import's also says to correct those lines in the
+file and import it again. The rule is one text, `ALIGN_OPTIONS_RULE`, in the tool, the planning
+worker's file description and a feature request chat's `align`; a design brief's questions are held to
+it too (`optionFaults`), without the limit of 4. An alignment recorded before the rule stays
+as it is, and a question the call doesn't touch is never judged. A stored snapshot reads a stray
 link as none rather than refusing the document. A field or op borrowed from
 elsewhere gets a did-you-mean (`newText` → `text`, `why` → `reason`, op
 `delete` → `remove`, `create` with `fromFile` → `import`, a bare op without
@@ -334,7 +344,7 @@ the explicit go-ahead offers the decisions to the agent to record in a draft. A 
 more answers while implementing offers only the new decisions, not a new go-ahead. Without a spec
 they stay in the session; align itself neither validates a promise nor writes to a spec. Options are lettered a, b, c… wherever
 they are listed, and a recommendation that names an option by its label reads
-"b — <label>".
+"b — <label>" (an older one that names none reads as written).
 
 - **State** — each changing call returns the document's full snapshot in the
   tool result's `details`; the newest snapshot per id on the branch wins
@@ -498,10 +508,24 @@ session at once. The first switch in a session pins it, and it stops following.
 Launch flags (`--major`, `--minor`) apply on top of the default at startup only,
 and lose to a session's own snapshot.
 
-Saving the default in Sova's Settings is what writes `mode.json`; `/mode <x>`, `/mode strict on|off`
-and `/align on|off` never do. Other fields in the file are preserved when it is rewritten. Files
-written before minor modes existed load with no minor modes on; the older `shortcut`,
+Saving the default in Sova is what writes `mode.json`; `/mode <x>`, `/mode strict on|off`
+and `/align on|off` never do. A save writes only the fields it names (`saveModeFields`) and keeps the
+others as the file has them, so a field nobody chose is not in it. `clearSavedFields` takes a field out
+again. A field the file doesn't hold is normal, off, or no minor modes, except for a new user (below); the older `shortcut`,
 `minorShortcuts` and `viewerShortcut` fields (the terminal's keys) are kept and unused.
+
+**A new user's starting modes.** `mode-first.json`, beside `mode.json`, says whether this computer's user was
+new to Sova at its first start here, and if so the modes they start in:
+
+```json
+{ "version": 1, "newUser": true, "mode": "delegate", "minorModes": ["align", "vis"] }
+```
+
+Someone who used Sova before gets `{ "version": 1, "newUser": false }`, which changes nothing. Its modes fill
+only the fields `mode.json` doesn't hold, so changing the main mode alone keeps align and vis on.
+`loadState(path)` is the one function that puts the two files together, for Sova's server and the engine
+alike; `loadSavedState(path)` reads `mode.json` alone. Sova's server writes the file once
+(`server/first-start.ts`). It is never synced and never written into `mode.json`.
 
 ## Create
 

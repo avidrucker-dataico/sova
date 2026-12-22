@@ -13,7 +13,7 @@ up here. `server/commands-inventory.test.ts` holds all of it, exact both ways. T
 
 | What | Count |
 | --- | ---: |
-| Routes registered | 752 |
+| Routes registered | 756 |
 | Routes a catalogue entry points at | 265 |
 | Catalogue entries | 343 |
 | Class: Peer protocol | 59 |
@@ -25,16 +25,16 @@ up here. `server/commands-inventory.test.ts` holds all of it, exact both ways. T
 | Class: Test only | 0 |
 | Class: Pages and assets | 7 |
 | Class: Trust grants | 26 |
-| Class: A card view's own calls | 4 |
+| Class: A card view's own calls | 5 |
 | Class: Middleware and fallbacks | 2 |
-| Class: Left as is, by choice | 296 |
+| Class: Left as is, by choice | 299 |
 | Class: Page plumbing | 32 |
 | Class: Steps of starting a chat | 2 |
 | Class: Live capability links | 1 |
 | Class: Approvals and grants | 21 |
 | Pending (not yet a command) | 22 |
 | Chat socket frame types | 14 |
-| Document/window keydown listeners | 16 |
+| Document/window keydown listeners | 17 |
 | Hand-written tool specs | 162 |
 
 ## Catalogue entries
@@ -585,12 +585,13 @@ Approving what a project's files may make Sova do (an offers file's run buttons,
 | `GET /api/session-cards/trust` | sessions |
 | `POST /api/session-cards/trust` | admin |
 
-### A card view's own calls (4)
+### A card view's own calls (5)
 
-What a transcript card's or a drawing's sealed view asks through its box, for its own card only (§chat.transcript-cards/view-api, /drawing-kinds): its built code, the state Sova keeps for it, and a catalogue command run as the card (which records the command itself). The box's plumbing, from the page: never an action of its own.
+What a transcript card's, a drawing's or the session list's top's sealed view asks through its box, for its own card only (§chat.transcript-cards/view-api, /drawing-kinds): its built code, the state Sova keeps for it, and a catalogue command run as the card (which records the command itself). The box's plumbing, from the page: never an action of its own.
 
 | Route | Mesh need |
 | --- | --- |
+| `GET /api/extensions/:id/list-top-view` | full |
 | `GET /api/session-cards/drawing` | sessions |
 | `POST /api/session-cards/run` | admin |
 | `POST /api/session-cards/state` | admin |
@@ -605,7 +606,7 @@ What a transcript card's or a drawing's sealed view asks through its box, for it
 | `ALL /*` | full |
 | `ALL /api/*` | full |
 
-### Left as is, by choice (296)
+### Left as is, by choice (299)
 
 Areas the user chose not to make scriptable (`OPTED_OUT` in `server/commands-inventory/scan.ts`). A route there that a catalogue entry points at stays a command; the rest are not pending, and a new route there needs no entry.
 
@@ -823,6 +824,7 @@ Areas the user chose not to make scriptable (`OPTED_OUT` in `server/commands-inv
 | `GET /api/settings/accounts/openai/login` | sessions |
 | `POST /api/settings/accounts/openai/login` | admin |
 | `POST /api/settings/accounts/openai/login/answer` | admin |
+| `GET /api/settings/accounts/setup` | sessions |
 | `GET /api/settings/agent-cpu` | sessions |
 | `PUT /api/settings/agent-cpu` | admin |
 | `POST /api/settings/apply` | admin |
@@ -842,6 +844,8 @@ Areas the user chose not to make scriptable (`OPTED_OUT` in `server/commands-inv
 | `PUT /api/settings/memory` | admin |
 | `GET /api/settings/memory/options` | sessions |
 | `PUT /api/settings/models` | admin |
+| `GET /api/settings/models/check/fireworks` | sessions |
+| `POST /api/settings/models/check/fireworks` | admin |
 | `PUT /api/settings/overseer` | admin |
 | `PUT /api/settings/provider-limits` | admin |
 | `GET /api/settings/session-titles` | sessions |
@@ -1281,12 +1285,13 @@ The `type` of every `ChatClientMessage` (`shared/protocol.ts`), the frames a pag
 | `src/components/FolderApprovalsDialog.tsx` | document |
 | `src/components/GroupView.tsx` | window |
 | `src/components/InsightStrip.tsx` | document |
-| `src/components/KeyboardSettings.tsx` | window |
 | `src/components/LandingBar.tsx` | document, document |
 | `src/components/RowHoverCard.tsx` | global |
 | `src/components/Sidebar.tsx` | global |
 | `src/components/VoiceInput.tsx` | window |
 | `src/components/WorktreesModal.tsx` | document |
+| `src/components/form/key-recorder.tsx` | window |
+| `src/lib/card-box.ts` | global |
 | `src/vis/kinds/frame/srcdoc.ts` | global |
 
 ## Hand-written tool specs

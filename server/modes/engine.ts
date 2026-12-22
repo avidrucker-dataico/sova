@@ -46,14 +46,15 @@ import {
   workerMinorModes,
   type MinorMode,
 } from "../../pi-config/extensions/mode/minor.ts";
-import { ALIGN_SETTINGS_FILE, alignSettingsReader, resolveAlign, type AlignEagerness, type AlignStyle } from "../../pi-config/extensions/mode/align-settings.ts";
+import type { AlignEagerness, AlignStyle } from "../../pi-config/extensions/mode/align-settings.ts";
+import { alignInForce, alignValues } from "../align-settings";
 import { applyModeSection, buildAlignEagernessNote, buildAlignStyleNote, buildModeNote, buildProjectModeNote, buildSpecWriterPrompt, composePrompt, composeWorkerPrompt, DEFAULT_ROUTES, withReplyShape, workerProjectModes } from "../../pi-config/extensions/mode/prompt.ts";
 import { discoverProjectModes, readProjectMode } from "../../pi-config/extensions/mode/project-discovery.ts";
 import { PROJECT_MODE_PREFIX, PROJECT_MODES_DIR, projectModeArg, projectToolName, type ProjectModeListing, type ProjectModeProblem, type ProjectModeRef, type ProjectModeSnapshot } from "../../pi-config/extensions/mode/project-format.ts";
 import { isApproved } from "../../pi-config/extensions/mode/project-tools-approval.ts";
 import { projectToolDefinitions, withdrawnDefinition } from "../../pi-config/extensions/mode/project-tools.ts";
 import { SANDBOX_DISCOVER_EVENT, SANDBOX_STATE_EVENT } from "../../pi-config/extensions/sandbox/state.ts";
-import { agentSlotReason, backendsOf, routeAll, routeNotice, routeWriter, slotNotice, usable, type Discovery, type ProfileRoute, type SlotRoute } from "../../pi-config/extensions/mode/routing.ts";
+import { agentSlotReason, backendsOf, routeAll, routeNotice, routeWriter, slotNotice, usable, type ChoiceStatus, type Discovery, type ProfileRoute, type SlotRoute } from "../../pi-config/extensions/mode/routing.ts";
 import { SPEC_WRITER_LABEL, specBackends, specKey } from "../../pi-config/extensions/mode/spec.ts";
 import { NO_HELPER_PROFILE_FLAG, OFF_PROFILE_ID, pickableHelpers, profilesReader, resolveSubagents, type ResolvedSubagents } from "../../pi-config/extensions/subagents/subagent-profiles.ts";
 import { readConnectedAccounts } from "../../pi-config/extensions/subagents/builtin-profiles.ts";
@@ -79,6 +80,7 @@ import {
   type ModeActive,
   type ModeNoteDetails,
 } from "../../pi-config/extensions/mode/state.ts";
+import { FIREWORKS_PROVIDER, namedModel, providerWord } from "../../shared/fireworks";
 import type { HiddenNote, ModeCtx, ModePort } from "./port";
 
 /** remote/workers.ts: a session on a target announces itself; asking makes it announce again. */
@@ -123,6 +125,15 @@ type ModeMarker = SwitchMarker & { active?: ModeActive; head?: MinorMode[]; proj
 
 /** "A", "A and B", "A, B and C". */
 const choiceList = (names: readonly string[]): string => (names.length <= 1 ? (names[0] ?? "none") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+/** Why a worker can't run, as a person reads it (the reviewer's card, the routing notices): the route's own reason, a
+    Fireworks model and its provider by their names. The agent's copy (agentSlotReason) keeps the ids. */
+const shownReason = ({ choice, reason }: ChoiceStatus): string | undefined =>
+  reason?.replaceAll(choice.model, () => namedModel(choice.model)).replace(`Provider ${FIREWORKS_PROVIDER} is `, `Provider ${providerWord(FIREWORKS_PROVIDER)} is `);
+/** A route as the notices about it read, its models by name. For words only: what runs, and what the agent reads, is the route itself. */
+const shownRoute = <R extends SlotRoute>(route: R): R => {
+  const shown = (status: ChoiceStatus): ChoiceStatus => ({ ...status, reason: shownReason(status) });
+  return { ...route, use: route.use && { ...route.use, model: namedModel(route.use.model) }, primary: shown(route.primary), fallback: route.fallback && shown(route.fallback) };
+};
 const refsKey = (refs: readonly ProjectModeRef[]): string => refs.map((ref) => `${ref.id}@${ref.sha}`).join(",");
 
 /** The listing with one mode's fresh read in place of what it had for that id (index.ts withListed). */
@@ -197,7 +208,6 @@ export class ModeEngine {
   private pick: string | undefined;
   private readonly readProfiles: ReturnType<typeof profilesReader>;
   private reviewFlag = false;
-  private readonly readAlignSettings: ReturnType<typeof alignSettingsReader>;
   private alignVisuals = false;
   private headStyle: AlignStyle | undefined;
   private toldStyle: AlignStyle | undefined;
@@ -242,7 +252,6 @@ export class ModeEngine {
     this.stateFile = join(opts.agentDir, "mode.json");
     this.active = activeOf(loadState(this.stateFile));
     this.readProfiles = profilesReader(opts.agentDir);
-    this.readAlignSettings = alignSettingsReader(join(opts.agentDir, ALIGN_SETTINGS_FILE));
     this.specCensus = new CensusHook({ core: () => opts.specCore(), worker: () => this.workerRole });
 
     port.on(WORKER_ROLE_EVENT, (data) => {
@@ -309,8 +318,9 @@ export class ModeEngine {
   private readSpec() {
     return this.subagents().spec;
   }
+  /** The Eagerness, style and Visuals in force for this chat: Settings → Alignment's one read point, over its profile. */
   private alignNow() {
-    return resolveAlign(this.readAlignSettings(), this.subagents().alignment);
+    return alignValues(alignInForce(this.subagents(), this.opts.agentDir));
   }
   private alignOptions(style: AlignStyle, eagerness: AlignEagerness) {
     return { eagerness, style, visuals: this.alignVisuals };
@@ -405,12 +415,14 @@ export class ModeEngine {
       has whatever its modes, unless Sova launched it without (REPLY_SHAPE_OFF_FLAG: the merge thread, its reviewers, the release thread). */
   modeBlock(): string | undefined {
     if (this.workerRole) return composeWorkerPrompt({ minorModes: this.headMinors() });
+    // One read of the file, so the style and Eagerness come from the same version of it.
+    const now = this.headStyle !== undefined && this.headEagerness !== undefined ? undefined : this.alignNow();
     const blocks = composePrompt(
       this.active,
       this.routes,
       this.writerRoute,
       this.headMinors(),
-      this.alignOptions(this.headStyle ?? this.alignNow().style, this.headEagerness ?? this.alignNow().eagerness),
+      this.alignOptions(this.headStyle ?? now!.style, this.headEagerness ?? now!.eagerness),
       this.copiesOf(this.headProjects()).map((copy) => copy.text),
       this.workerCardOn(),
     );
@@ -554,9 +566,9 @@ export class ModeEngine {
       this.recomputeRoutes();
       this.syncHostSection();
       if (!run.notify) return;
-      const notices = orchestrates(this.active.mode) ? this.routes.map(routeNotice).filter((line): line is string => line !== undefined) : [];
+      const notices = orchestrates(this.active.mode) ? this.routes.map((route) => routeNotice(shownRoute(route))).filter((line): line is string => line !== undefined) : [];
       if (notices.length > 0) ctx.notify(`Delegate routing:\n${notices.join("\n")}`, "warning");
-      const writerNotice = this.writerRoute ? slotNotice(SPEC_WRITER_LABEL, this.writerRoute, "the agent") : undefined;
+      const writerNotice = this.writerRoute ? slotNotice(SPEC_WRITER_LABEL, shownRoute(this.writerRoute), "the agent") : undefined;
       if (writerNotice) ctx.notify(writerNotice, "warning");
     })();
     this.inflight = run;
@@ -582,12 +594,13 @@ export class ModeEngine {
     const reviewer = this.subagents().reviewer;
     if (!reviewer) return null;
     const route = routeWriter({ version: 1, writer: reviewer }, this.discoveries, this.port.denial())!;
-    const why = [route.primary.reason, route.fallback?.reason].filter(Boolean).join("; ");
+    const primary = shownReason(route.primary);
+    const why = [primary, route.fallback ? shownReason(route.fallback) : undefined].filter(Boolean).join("; ");
     return {
       use: route.use,
       via: route.via,
       retry: route.via === "primary" && route.fallback && usable(route.fallback) ? route.fallback.choice : null,
-      ...(route.via === "fallback" ? { reason: route.primary.reason ?? "primary unavailable" } : {}),
+      ...(route.via === "fallback" ? { reason: primary ?? "primary unavailable" } : {}),
       ...(route.via === "none" ? { reason: `${why || "primary unavailable"}${route.fallback ? "" : "; no fallback is set"}` } : {}),
       // What the agent reads: a model the user's settings turned off is never named (the card keeps `reason`).
       ...(route.via !== "primary" ? { agentReason: agentSlotReason(route)! } : {}),

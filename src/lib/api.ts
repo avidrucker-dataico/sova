@@ -1,3 +1,4 @@
+import type { AccountSetup } from "../../shared/account-setup";
 import type { AntigravityInfo } from "../../shared/antigravity";
 import type { ChatsFolderInfo, ChatsFolderMove, ChatsFolderPreview } from "../../shared/chats-folder";
 import type { AssistantInfo, AssistantOlder, AssistantView, PricedPick, VersionSummaryRow } from "../../shared/project-assistant";
@@ -39,6 +40,7 @@ import type {
   ClaudeAccountsInfo,
   ClaudePoolInfo,
   ClaudeCliStatus,
+  TakenBack,
   ClaudeLoginFlowState,
   OpenAiAccountInfo,
   OpenAiLoginFlow,
@@ -112,7 +114,7 @@ import type {
 } from "../../shared/protocol";
 import type { MeshFrontDoor, MeshLocalSettings } from "../../shared/mesh-local";
 import { REACH_PATH, type LinkReachAnswer, type LinkReachBody } from "../../shared/link-reach";
-import { WIRE_PARAM, type ClaudeCatalogInfo, type ChatProfileState, type ProfileSwitchResult, type ShellOutputPage, type ModelCheckStatus, type ProviderKeyRow, type ProviderKeysInfo, type ProviderKeyWrite } from "../../shared/protocol";
+import { WIRE_PARAM, type ClaudeCatalogInfo, type ChatProfileState, type ProfileSwitchResult, type ShellOutputPage, type ModelCheckStatus, type FireworksCheckStatus, type ProviderKeyRow, type ProviderKeysInfo, type ProviderKeyWrite } from "../../shared/protocol";
 import { ARCHIVED_COUNT_HEADER, ARCHIVED_GLANCE_HEADER, LIST_SAVED_HEADER, LIST_SAVED_QUERY, LIST_VERSION_HEADER, parseListVersion } from "./summary-diff";
 import { withLabels } from "./labels-ask";
 import type { ShellDraftMode } from "./draft-save";
@@ -426,6 +428,9 @@ export const putModelPolicy = (policy: ModelPolicy) =>
 /** How many of each provider's requests may run at once on this device (§app.provider-limits/setting). */
 /** Ollama Cloud's model list check (§app.model-levels/settings-line): its status, and Check now (answers once done). */
 export const getModelCheck = () => request<ModelCheckStatus>("/api/settings/models/check");
+export const getFireworksCheck = () => request<FireworksCheckStatus>("/api/settings/models/check/fireworks");
+/** Answers once the check has finished; 409 when checks are off here or no key that can be checked is in use. */
+export const runFireworksCheck = () => request<FireworksCheckStatus>("/api/settings/models/check/fireworks", { method: "POST" });
 export const runModelCheck = () => request<ModelCheckStatus>("/api/settings/models/check", { method: "POST" });
 export const getProviderLimits = () => request<ProviderLimitsInfo>("/api/settings/provider-limits");
 export const putProviderLimits = (limits: ProviderLimits) =>
@@ -520,6 +525,8 @@ export const patchClaudeLogin = (id: string, patch: { enabled?: boolean; label?:
   request<ClaudeAccountsInfo>(`/api/claude/accounts/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(patch) });
 export const clearClaudeLogin = (id: string) => request<ClaudeAccountsInfo>(`/api/claude/accounts/${encodeURIComponent(id)}/clear`, { method: "POST" });
 export const removeClaudeLogin = (id: string) => request<ClaudeAccountsInfo>(`/api/claude/accounts/${encodeURIComponent(id)}`, { method: "DELETE" });
+/** Take a login back from the linked Sova it was moved to (§app.claude-logins/move-to-linked): up to 3 minutes, while a reply there finishes. */
+export const takeBackClaudeLogin = (id: string) => request<TakenBack>(`/api/claude/accounts/${encodeURIComponent(id)}/take-back`, { method: "POST" });
 
 /** What each worker backend offers for the two roles: the same discovery as Delegate's. */
 export const getTeamOptions = () => request<DelegateOptions>("/api/settings/team/options");
@@ -696,6 +703,9 @@ export const putAlignSettings = (settings: AlignSettingsInfo["settings"]) =>
 
 /** Whether the Claude Code CLI is usable, for Settings → Accounts' status line. */
 export const getClaudeCliStatus = () => request<ClaudeCliStatus>("/api/settings/claude-status");
+
+/** Whether an account on this computer can answer a chat (lib/account-setup reads it). */
+export const getAccountSetup = () => request<AccountSetup>("/api/settings/accounts/setup");
 
 /** The session cwd's file index for @-mentions: every non-ignored file under it, relative to
     it, capped (truncated flags the cap). Cached both sides; the menu refetches when stale. */
@@ -929,7 +939,7 @@ export const switchProfile = (path: string, profile: string, host?: string | nul
 /** Update {name}: this chat's model, effort, mode and add-on modes into its profile (the server takes
     the chat's); a built-in profile's first update makes it yours. Answers the fresh listing; refused for Off, a project's file or one that can't be read. */
 export const updateProfileFromChat = (path: string, cwd?: string | null) =>
-  request<ProfilesListing>("/api/profiles/update-from-chat", { method: "POST", body: JSON.stringify({ path, ...(cwd ? { cwd } : {}) }) });
+  request<ProfileWriteAnswer & { warnings?: string[] }>("/api/profiles/update-from-chat", { method: "POST", body: JSON.stringify({ path, ...(cwd ? { cwd } : {}) }) });
 /** Cancel Switch: drop the switch waiting for the reply to end. */
 export const cancelProfileSwitch = (path: string, host?: string | null) =>
   request<{ cancelled: boolean; state: ChatProfileState }>(hostUrl(host, `/api/sessions/profile-switch?path=${encodeURIComponent(path)}`), { method: "DELETE" });
@@ -946,9 +956,9 @@ export const saveMyProfile = (body: ProfileSaveRequest) =>
 /** Delete one of yours; refused for the default, and a library half another profile links stays. */
 export const deleteMyProfile = (key: string, cwd?: string | null) =>
   request<ProfileWriteAnswer>("/api/profiles/mine/delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, ...(cwd ? { cwd } : {}) }) });
-/** Reset to Built-in: delete the profile of yours taking a built-in one's place (the default too), so the built-in is back. */
+/** Reset to Defaults: delete the profile of yours taking a built-in one's place (the default too), so the built-in is back. */
 export const resetMyProfile = (key: string, cwd?: string | null) =>
-  request<ProfileWriteAnswer>("/api/profiles/mine/delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, reset: true, ...(cwd ? { cwd } : {}) }) });
+  request<ProfileWriteAnswer & { warnings?: string[] }>("/api/profiles/mine/delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, reset: true, ...(cwd ? { cwd } : {}) }) });
 /** A new session in `cwd` with a profile picked; nothing is sent (the chip's Run Again). */
 /** `where`: a folder, or a new scratch session's own (Run Again from a scratch session). */
 export const startProfileSession = (where: { cwd: string } | { scratch: true }, profile: ProfilePickRef) =>
@@ -1220,7 +1230,7 @@ export const fetchShellOutput = (path: string, entry: string, from = 0) =>
 
 /** Stores an image in the session's attachments folder the moment it's attached, so it survives
     a reload as part of the draft; the prompt text then names its path. */
-export const uploadImage = (file: File, sessionPath: string) =>
+export const uploadImage = (file: Blob, sessionPath: string) =>
   request<UploadResult>(`/api/upload?draft=${encodeURIComponent(sessionPath)}`, {
     method: "POST",
     headers: { "content-type": file.type },
@@ -1703,10 +1713,10 @@ export const closeBaton = (sid: string) => request<{ ok: true }>(`/api/baton/${e
 export const extendBaton = (sid: string, by: number) => request<BatonInfo>(`/api/baton/${encodeURIComponent(sid)}/extend`, jsonInit("POST", { by }));
 /** What a gathering session can do, from its next reply (§app.baton/abilities). */
 export const setBatonAbilities = (sid: string, abilities: Partial<GatheringAbilities>) => request<BatonInfo>(`/api/baton/${encodeURIComponent(sid)}/abilities`, jsonInit("POST", abilities));
-/** The host's defaults for new hand-off sessions (Settings → Organizations). */
+/** The host's defaults for new hand-off sessions (Settings → Hand-off defaults). */
 export const getBatonSettings = () => request<BatonSettings>("/api/baton/settings");
 export const putBatonSettings = (settings: BatonSettings) => request<BatonSettings>("/api/baton/settings", jsonInit("PUT", settings));
-/** The Project Assistant's default model (Settings → Organizations); its own route, mesh `admin`. */
+/** The Project Assistant's default model (Settings → Hand-off defaults); its own route, mesh `admin`. */
 export const putAssistantDefault = (assistant: ModelPick | null) =>
   request<{ assistant: PricedPick | null }>("/api/settings/project-assistant", jsonInit("PUT", { assistant }));
 export const offerBaton = (sid: string, to: string[], question?: string, briefing?: string) =>
@@ -1919,15 +1929,17 @@ export const freshVerbsChat = (projectId: string) => request<VerbsChatOpened>(`$
 
 const overseerBase = (projectId: string) => `${projectPath(projectId)}/overseer`;
 /** The overseer's own state and its coding sessions as recorded: no git, so it answers at once. */
-export const getProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(overseerBase(projectId));
+/** Its answers carry each coding session's labels the page reads (lib/labels-ask), for the Sessions tab's rows the list
+    doesn't hold. */
+export const getProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(withLabels(overseerBase(projectId)));
 /** The coding sessions with git's facts (the page's second, slower read), merged in by session. */
 export const getProjectWorktrees = (projectId: string) => request<ProjectWorktrees>(`${overseerBase(projectId)}/worktrees`);
-export const openProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(overseerBase(projectId), jsonInit("POST"));
+export const openProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(withLabels(overseerBase(projectId)), jsonInit("POST"));
 export const patchProjectOverseer = (projectId: string, patch: ProjectOverseerPatch) =>
-  request<ProjectOverseerInfo>(overseerBase(projectId), jsonInit("PATCH", patch));
-export const runProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(`${overseerBase(projectId)}/run`, jsonInit("POST"));
+  request<ProjectOverseerInfo>(withLabels(overseerBase(projectId)), jsonInit("PATCH", patch));
+export const runProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(withLabels(`${overseerBase(projectId)}/run`), jsonInit("POST"));
 /** A new conversation; the current one moves to its read-only history. */
-export const clearProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(`${overseerBase(projectId)}/clear`, jsonInit("POST"));
+export const clearProjectOverseer = (projectId: string) => request<ProjectOverseerInfo>(withLabels(`${overseerBase(projectId)}/clear`), jsonInit("POST"));
 export const projectOverseerActions = (projectId: string, limit = 30) =>
   request<OverseerAction[]>(`${overseerBase(projectId)}/actions?limit=${limit}`);
 export const projectOverseerIdeas = (projectId: string) => request<OverseerIdeasInfo>(`${overseerBase(projectId)}/ideas`);
@@ -2049,13 +2061,19 @@ export const answerSessionCard = (path: string, card: string, answer: CardAnswer
   request<{ card: CardInfo }>("/api/session-cards/answer", { method: "POST", body: JSON.stringify({ path, card, answer, ...(sent ? { sent } : {}) }) });
 /** Trust a project's cards to act, or stop: a trust grant, from this page only. */
 /** An extension's cards' trust, for its page (§chat.transcript-cards/trust). */
-export const getExtensionCardsTrust = (id: string) => request<{ owner: string; name: string; trusted: boolean }>(`/api/session-cards/trust?ext=${encodeURIComponent(id)}`, { cache: "no-store" });
+export const getExtensionCardsTrust = (id: string) => request<{ owner: string; name: string; trusted: boolean; drawing: boolean }>(`/api/session-cards/trust?ext=${encodeURIComponent(id)}`, { cache: "no-store" });
 /** A drawing kind's built view (§chat.transcript-cards/drawing-kinds), the way getCardView gets a card's. */
 export const getDrawingView = (path: string, kind: string, have?: string | null, wait = false, signal?: AbortSignal) =>
   request<{ ok: true; hash: string; code: string } | { ok: false; hash: string; error: string; outdated?: boolean }>(
     `/api/session-cards/drawing?path=${encodeURIComponent(path)}&kind=${encodeURIComponent(kind)}${have ? `&have=${encodeURIComponent(have)}` : ""}${wait ? "&wait=1" : ""}`,
     { cache: "no-store", ...(signal ? { signal } : {}) },
   );
+/** Whether an extension's drawing at the top of the session list may run the extension's own commands: the user's yes, this and nothing else. */
+export const getDrawingRuns = (id: string) => getExtensionCardsTrust(id).then((t) => t.drawing);
+export const setDrawingRuns = (id: string, on: boolean) => setCardTrust(`list-top:${id}`, on).then(() => undefined);
+/** The program an extension draws its area at the top of the session list with, or why there is none. */
+export const getListTopView = (id: string, view: string, signal?: AbortSignal) =>
+  request<{ ok: true; hash: string; code: string } | { ok: false; hash: string; error: string }>(`/api/extensions/${encodeURIComponent(id)}/list-top-view?view=${encodeURIComponent(view)}`, { cache: "no-store", ...(signal ? { signal } : {}) });
 export const setCardTrust = (owner: string, on: boolean) => request<{ owner: string; trusted: boolean }>("/api/session-cards/trust", { method: "POST", body: JSON.stringify({ owner, on }) });
 /** A view card's built code (§chat.transcript-cards/building): at once, or with `have` and `wait`, once a save changes it. */
 export const getCardView = (path: string, type: string, have?: string | null, wait = false, signal?: AbortSignal) =>

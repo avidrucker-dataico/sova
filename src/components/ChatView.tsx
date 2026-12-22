@@ -1,3 +1,4 @@
+import { fireworksModelName, providerWord } from "../../shared/fireworks";
 import { archivedDropToast, archivedProjectOf, unarchivedProjectOf } from "../lib/drag-archive";
 import { ANTIGRAVITY_COMPACT_REFUSAL, ANTIGRAVITY_REWIND_REASON, ANTIGRAVITY_SWITCH_REASON, ANTIGRAVITY_SWITCHED_OFF, ANTIGRAVITY_SWITCHED_OFF_KEPT, canSwitchModel, isAntigravityRef, modelCapabilities, modelLocked } from "../../shared/antigravity";
 import { antigravityEnabled } from "../lib/antigravity-switch";
@@ -39,7 +40,7 @@ import { createOutsideCardRows } from "../lib/outside-card-rows";
 import { cardInfoRank } from "../lib/merge-queue-card";
 import { createMergeCards } from "../lib/merge-cards";
 import type { OfferCard } from "../../shared/session-offers";
-import { SettingsCardContext } from "./SettingsChangeCard";
+import { SettingsCardContext } from "./settings-card-context";
 import type { OverseerApprovals } from "./OverseerApprovalsPanel";
 import { CARD_TOOL, type OverseerCard } from "../../shared/overseer-card";
 import { cardFold, openCards } from "../lib/overseer";
@@ -85,7 +86,7 @@ import { CHAT_HOLD_FULL_OTHER_TEXT, CHAT_HOLD_FULL_TEXT } from "../../shared/cha
 import { ANSWER_TOO_BIG, frameTooBig, TOO_BIG_TO_SEND } from "../lib/frame-size";
 import { codeFailure, codeView, type CodeControl, type CodeView } from "../lib/code-state";
 import { isObj, str } from "../lib/message";
-import { ensureModelPolicy, modelEnabled, modelPolicy } from "../lib/model-policy";
+import { ensureModelPolicy, modelEnabled, modelOffLine, modelPolicy } from "../lib/model-policy";
 import { HOST_MOVE_GRACE_MS, hostOf, mayBeHostMove, meshOn, recheckHost, sendingOff, sessionHrefOn, sessionViewKey } from "../lib/mesh";
 import { cachedTranscript, cacheItems, cacheSpot, keptOlder, transcripts } from "../lib/transcript-cache";
 import { inputsPending, knownInputs, knownWorkers, workersShown } from "../lib/known-before-mount";
@@ -179,6 +180,10 @@ import { createShellBar } from "../lib/shell-bar";
 import type { ShellAnswer, ShellControl } from "../lib/shell-mode";
 import type { ShellRun } from "../../shared/protocol";
 import { HostSendNotice } from "./HostStateNotices";
+import { ConnectAccountCard } from "./ConnectAccountCard";
+import { openSettings } from "../lib/settings-nav";
+import { accountBlock, followAccountSetup, SEND_BLOCK_WORDS } from "../lib/account-setup";
+import { modelPickBlock, type SendHold } from "../lib/model-panel";
 import { OverseerMemoryMenu, projectOverseerMemory } from "./OverseerMemoryMenu";
 import { type LoginControl, type SandboxControl, type ThinkingControl } from "./ComposerMenu";
 import { ArchivedBar, ARCHIVED_WORDS } from "./ArchivedBar";
@@ -599,6 +604,8 @@ export function ChatView(props: {
   };
   /** Picks applied here: the setup card reads again at once, ahead of a chat socket still in its reconnect wait. */
   const [profilePicks, setProfilePicks] = createSignal(0);
+  /** Saves and resets of a profile from this chat's mode menu, counted. */
+  const [profileWrites, setProfileWrites] = createSignal(0);
   /** A One at a time race at Send (§chat.profiles/singleton): the session that has it. */
   const [profileRace, setProfileRace] = createSignal<{ label: string; running: { id: string; path: string; title: string } } | null>(null);
   const [sandboxPending, setSandboxPending] = createSignal<SandboxState | null>(null);
@@ -2049,7 +2056,7 @@ export function ChatView(props: {
   };
   /** The chat has a conversation: a message or reply on screen, or one under way. */
   const started = () => live.entries.length > 0 || !!items()?.some((it) => it.kind === "user" || it.kind === "assistant-text");
-  const blocked = (): ComposerReason | null => {
+  const blocked = (): SendHold | null => {
     if (hostGate()) return { icon: "attention", text: "This page can't send to that host." };
     // A compressed chat reads as any archived chat: its Unarchive unpacks it (§app.session-list/archive-compression).
     if (archivedPane()) return { icon: "archive", text: ARCHIVED_WORDS };
@@ -2074,9 +2081,17 @@ export function ChatView(props: {
     if (compacting() || pending().compact > 0) return { icon: "clock", text: COMPACTING_REASON };
     // A chat on Antigravity while its switch is off (this computer's chats only): it stays readable, and says how
     // to send again. The model picker stays open for it (modelControl), since another model is one way on.
-    if (antigravityOff()) return { icon: "attention", text: started() ? ANTIGRAVITY_SWITCHED_OFF_KEPT : ANTIGRAVITY_SWITCHED_OFF };
+    if (antigravityOff()) return { icon: "attention", text: started() ? ANTIGRAVITY_SWITCHED_OFF_KEPT : ANTIGRAVITY_SWITCHED_OFF, kind: "antigravity-off" };
+    // Nothing here can answer (lib/account-setup): said before the message is spent, and the text stays in the box.
+    const account = unanswerable();
+    if (account === "no-account") return { icon: "attention", text: SEND_BLOCK_WORDS[account], kind: account };
+    if (account) return { icon: "attention", text: SEND_BLOCK_WORDS[account], kind: account, action: { label: "Open Accounts", run: () => openSettings("accounts", null, { account: "claude" }) } };
     return null;
   };
+
+  /** Why no account can answer this chat on the model it is on, or null. Never over a running turn: its Steer stays. */
+  const unanswerable = createMemo(() => (live.running ? null : accountBlock(model(), hostOf(props.path))));
+  followAccountSetup(() => unanswerable() !== null);
 
   /** This chat is on an Antigravity model and Settings → Experimental's switch is off here. */
   const antigravityOff = () => !hostOf(props.path) && isAntigravityRef(model()) && antigravityEnabled() === false;
@@ -2195,7 +2210,7 @@ export function ChatView(props: {
   }
 
   // ---- Model switching ------------------------------------------------
-  const idOf = (ref: string) => ref.slice(ref.indexOf("/") + 1);
+  const idOf = (ref: string) => fireworksModelName(ref) ?? ref.slice(ref.indexOf("/") + 1);
   /** Server messages are free text; map the known ones to the spec's copy. */
   const switchErrorBody = (message: string, code?: string) => {
     // Refusal codes reuse the composer's reason copy for the same state.
@@ -2284,8 +2299,7 @@ export function ChatView(props: {
       // An Antigravity chat with messages keeps its model (shared/antigravity.ts): a switch would need a replay.
       if (modelLocked(model(), started())) return { title: ANTIGRAVITY_SWITCH_REASON };
       if (live.running) return { title: "Model changes wait until this turn finishes.", body: "Stop or wait, then pick one." };
-      const reason = blocked();
-      return reason && !pendingModel() && reason.text !== ANTIGRAVITY_SWITCHED_OFF && reason.text !== ANTIGRAVITY_SWITCHED_OFF_KEPT ? { title: reason.text } : null;
+      return modelPickBlock(blocked(), !!pendingModel());
     },
     choose: chooseModel,
     offers: (ref) => canSwitchModel(model(), ref, started()),
@@ -2327,7 +2341,7 @@ export function ChatView(props: {
     onPicked: (firstMessage) => {
       setProfilePicks((n) => n + 1);
       if (firstMessage && !drafts.get(props.path)?.trim()) setDraftText(props.path, firstMessage);
-    } };
+    }, onProfilesChanged: () => setProfileWrites((n) => n + 1) };
   /** What the setup card's Tools group re-reads on (§chat.transcript/setup-card-tools): the model, the
       mode triple and each (re)connect, as one string, so only a change of value re-reads (the mode
       signal's objects are new on every "mode" message). */
@@ -2401,7 +2415,7 @@ export function ChatView(props: {
     const ref = model();
     const policy = modelPolicy(hostOf(props.path));
     if (!ref || !policy || modelEnabled(policy, ref)) return null;
-    return `${ref} is turned off in Settings → Models. Pick another model, then send this again.`;
+    return modelOffLine(ref);
   };
 
   // The same pane's turn-error state as data (the prop's doc, above): the workspace meta line
@@ -2817,7 +2831,7 @@ export function ChatView(props: {
                           body
                         ) : (
                           <>
-                            {body.noCredentials} has no credentials set up. Log in with <code>pi</code> in a terminal, then try
+                            {providerWord(body.noCredentials)} has no credentials set up. Log in with <code>pi</code> in a terminal, then try
                             again.
                           </>
                         );
@@ -3012,11 +3026,12 @@ export function ChatView(props: {
                       <Show when={profileInfo()?.pickable && !profileInfo()?.locked && profileInfo()}>
                         {(info) => (
                           <ProfilePicker
+                            writes={profileWrites()}
                             onApplied={() => setProfilePicks((n) => n + 1)}
                             path={props.path}
                             cwd={props.summary?.()?.cwd ?? null}
                             info={info()}
-                            live={{ mode: modeState()?.mode, minorModes: modeState()?.minorModes, model: model(), thinking: thinking() }}
+                            live={{ mode: modeState()?.mode, minorModes: modeState() && [...modeState()!.minorModes, ...(modeState()!.projectModes ?? [])], model: model(), thinking: thinking() }}
                             race={profileRace()}
                             chatProfile={chatProfile()}
                             onFirstMessage={(text) => {
@@ -3072,6 +3087,11 @@ export function ChatView(props: {
       {/* An archived chat (compressed or not): the archived line and Unarchive, no composer
           (components/ArchivedBar). Unarchive brings the composer back, its draft with it. */}
       <Show when={!(archivedPane() && !batonGate())} fallback={<ArchivedBar busy={unarchiving()} onUnarchive={() => void unarchive()} />}>
+      <Show when={unanswerable() === "no-account" && !batonGate()}>
+        <div class="chat-connect-account">
+          <ConnectAccountCard id={paneId("connect-account")} />
+        </div>
+      </Show>
       <Composer
         path={props.path}
         cwd={props.summary?.()?.cwd ?? null}

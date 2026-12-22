@@ -39,9 +39,9 @@ describe("GET /api/settings/delegate", () => {
     assert.deepEqual(info.settings, info.defaults);
     assert.deepEqual(info.defaults.profiles.planning, {
       primary: { backend: "claude-code", model: "claude-fable-5-2", effort: "medium" },
-      fallback: { backend: "claude-code", model: "claude-opus-5-5", effort: "high" },
+      fallback: { backend: "claude-code", model: "claude-opus-5-6", effort: "high" },
     });
-    assert.deepEqual(info.defaults.profiles.investigation.primary, { backend: "claude-code", model: "claude-opus-5-5", effort: "low" });
+    assert.deepEqual(info.defaults.profiles.investigation.primary, { backend: "claude-code", model: "claude-opus-5-6", effort: "low" });
     assert.deepEqual(info.profiles.map((p) => p.label), ["Planning & specs", "Investigation", "Routine implementation", "Complex implementation"]);
     assert.deepEqual(info.backends.map((b) => [b.id, b.efforts]), [
       ["pi", ["off", "minimal", "low", "medium", "high", "xhigh", "max"]],
@@ -56,7 +56,7 @@ describe("GET /api/settings/delegate", () => {
     old.profiles.routine.primary = { backend: "claude-code", model: "sonnet", effort: "low" };
     writeFileSync(f, JSON.stringify(old));
     const read = delegateInfo(f).settings;
-    assert.deepEqual([read.profiles.planning.primary.model, read.profiles.planning.fallback?.model, read.profiles.routine.primary.model], ["claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5"]);
+    assert.deepEqual([read.profiles.planning.primary.model, read.profiles.planning.fallback?.model, read.profiles.routine.primary.model], ["claude-fable-5-1", "claude-opus-5-6", "claude-sonnet-5-5"]);
   });
 });
 
@@ -92,6 +92,7 @@ describe("GET /api/settings/delegate/options", () => {
     assert.match(workerDenial({ ...EMPTY, disabledModels: ["claude-opus-5-5"] }, "claude-code", "claude-opus-5-5")!, /turned off/, "bare id");
     assert.match(workerDenial({ ...EMPTY, subagentDisabledModels: ["ZAI/GLM-5.3"] }, "pi", "zai/glm-5.3")!, /off for subagents/, "case-insensitive");
     assert.equal(workerDenial({ ...EMPTY, disabledProviders: ["zai"] }, "claude-code", "zai"), null, "a pi provider never covers a Claude model");
+    assert.equal(workerDenial({ ...EMPTY, subagentDisabledModels: ["fireworks/accounts/fireworks/routers/glm-5p3-us"] }, "pi", "fireworks/accounts/fireworks/routers/glm-5p3-us"), "GLM 5.3 (US) is off for subagents in Settings → Models");
   });
 
 });
@@ -116,7 +117,7 @@ describe("PUT /api/settings/delegate", () => {
     const result = await saveDelegateSettings(next, sources(), f);
     assert.ok(!("error" in result), JSON.stringify(result));
     assert.deepEqual(result.warnings, []);
-    assert.equal(JSON.parse(readFileSync(f, "utf8")).profiles.routine.primary.model, "claude-opus-5-5");
+    assert.equal(JSON.parse(readFileSync(f, "utf8")).profiles.routine.primary.model, "claude-opus-5-6");
   });
 
   test("shape errors are refused with the slot named, and nothing is written", async () => {

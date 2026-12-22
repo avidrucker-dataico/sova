@@ -1,7 +1,8 @@
 import { createEffect, createMemo, createSignal, For, on, onCleanup, Show, useContext } from "solid-js";
 import { ListPlaceContext } from "../lib/list-place";
-import { memberName } from "../lib/member-sender";
-import type { OutlineSnapshot, RewindInfo, SessionOutline, SessionSummary, TranscriptItem } from "../../shared/protocol";
+import { markerFrame, memberName, type MarkerFrame } from "../lib/member-sender";
+import { hostOf, meshState } from "../lib/mesh";
+import type { OutlineSnapshot, RewindInfo, SessionOutline, SessionSummary, TranscriptItem, WorkerHistory } from "../../shared/protocol";
 import { clockTime, relativeTime } from "../lib/format";
 import {
   IDLE,
@@ -21,9 +22,8 @@ import {
 import { getBaton } from "../lib/api";
 import { jumpWhenArrived } from "../lib/jump";
 import { absoluteTime } from "../lib/spend";
-import { GAP_MS, groupRuns, jumpPrefix, runLabel, newestFirst, timelineRows, timelineState, type TimelineRow } from "../lib/timeline";
+import { GAP_MS, groupRuns, jumpPrefix, rowTooltip, runLabel, newestFirst, timelineRows, timelineState, type TimelineRow } from "../lib/timeline";
 import { toast } from "../lib/ui-state";
-import { capTitle } from "../lib/workers";
 import { Icon } from "./ui";
 
 const DRAWER = "(max-width: 1279px)";
@@ -34,8 +34,8 @@ const isDrawer = () => window.matchMedia(DRAWER).matches;
  * The Timeline tab: one time axis for the whole session, newest first. Every user message is a
  * row that jumps to it in the transcript, with a density line under it, and a Rewind that takes
  * the chat back to just before it; the outline's topics sit beside the message each is anchored
- * to; compactions, subagents spawned and retired, model/thinking/mode changes and past summaries
- * are markers; a quiet stretch becomes a dotless "idle 38m". "Inputs Only" narrows it to your own
+ * to; compactions, subagents starting, reporting and ending, model/thinking/mode changes and past
+ * summaries are markers; a stretch nobody worked in becomes a dotless "idle 38m". "Inputs Only" narrows it to your own
  * messages and the gaps between them.
  *
  * The rhythm is fixed — a row is a row, whatever the span before it — so a long night and a long
@@ -55,6 +55,8 @@ export function SessionTimeline(props: {
   outlines?: OutlineSnapshot[];
   /** The branch's rewind markers, from the insight; absent when the session has none. */
   rewinds?: RewindInfo[];
+  /** When its workers worked and how each ended, from the insight; absent when nothing says. */
+  workers?: WorkerHistory;
   /** App's last successful rewind, from any origin: a row here, the composer's undo. `changed`
       moves once per rewind, and never on a refusal. App gates it on the path; we check it again,
       since a refresh aimed at another chat would drop rows that are live. */
@@ -86,7 +88,7 @@ export function SessionTimeline(props: {
   });
 
   const axis = (inputsOnly: boolean) =>
-    timelineRows(props.items ?? [], props.outline, props.rewinds ?? [], GAP_MS, { outlines: props.outlines, view: view(), inputsOnly });
+    timelineRows(props.items ?? [], props.outline, props.rewinds ?? [], GAP_MS, { outlines: props.outlines, view: view(), workers: props.workers, inputsOnly });
   const rows = createMemo(() => axis(props.inputsOnly));
   /** The rows as the list draws them, newest first; everything that reasons stays on `rows`. */
   const display = createMemo(() => newestFirst(groupRuns(rows())));
@@ -107,6 +109,9 @@ export function SessionTimeline(props: {
       { defer: true },
     ),
   );
+
+  /** Where the chat lives: a linked computer's chat reads its senders' markers from that computer's side. */
+  const frame = createMemo(() => markerFrame(hostOf(props.path), meshState()));
 
   /** A shared session's names, for its teammates' sender lines: read once, when a row needs one. */
   const [names, setNames] = createSignal<Record<string, string>>({});
@@ -214,7 +219,7 @@ export function SessionTimeline(props: {
           <For each={display().map((r) => r.key)}>
             {(key) => (
               <Show when={byKey().get(key)}>
-                {(row) => <Row row={row()} now={props.now} phase={phase()} blocked={blocked()} names={names()} onStep={step} onConfirm={confirm} onJump={jump} />}
+                {(row) => <Row row={row()} now={props.now} phase={phase()} blocked={blocked()} names={names()} frame={frame()} onStep={step} onConfirm={confirm} onJump={jump} />}
               </Show>
             )}
           </For>
@@ -239,6 +244,8 @@ function Row(props: {
   phase: RewindPhase;
   blocked: RewindBlock | null;
   names: Record<string, string>;
+  /** Where the chat lives, so a sender's marker reads from its holder's side (lib/member-sender). */
+  frame: MarkerFrame;
   onStep(s: RewindStep): void;
   onConfirm(): void;
   onJump(entryId: string | undefined): void;
@@ -290,7 +297,7 @@ function Row(props: {
             jump button (the link to the sending session is its own control, never nested in
             another), and first in reading order. The stylesheet gives it its own grid row, so
             the clock and the dot stay level with the message. */}
-        <Show when={row().kind === "input" && row().sender}>{(s) => <SenderLine sender={s()} names={props.names} />}</Show>
+        <Show when={row().kind === "input" && row().sender}>{(s) => <SenderLine sender={s()} names={props.names} frame={props.frame} />}</Show>
         <Show when={row().at}>
           {(at) => (
             <span class="timeline-time" classList={{ "timeline-time-flagged": flagged() }} title={clockTitle()}>
@@ -305,13 +312,13 @@ function Row(props: {
             <Show
               when={jumps()}
               fallback={
-                <span class="timeline-body timeline-body-static" title={capTitle(row().full ?? "") || undefined}>
+                <span class="timeline-body timeline-body-static" title={rowTooltip(row())}>
                   {/* No visually-hidden prefix: it names what pressing does, and there is nothing to press. */}
                   <Body row={row()} />
                 </span>
               }
             >
-              <button type="button" class="timeline-body" title={capTitle(row().full ?? "") || undefined} onClick={() => props.onJump(row().entryId)}>
+              <button type="button" class="timeline-body" title={rowTooltip(row())} onClick={() => props.onJump(row().entryId)}>
                 <span class="visually-hidden">{jumpPrefix(row())}</span>
                 <Body row={row()} />
               </button>
@@ -366,11 +373,11 @@ function PlainBody(props: { row: TimelineRow }) {
  * The line above a message someone other than the user sent, as the transcript names them: another
  * session (a link to it, and its hop), the Overseer, or a teammate by the roster's name.
  */
-function SenderLine(props: { sender: Sender; names: Record<string, string> }) {
+function SenderLine(props: { sender: Sender; names: Record<string, string>; frame: MarkerFrame }) {
   const s = () => props.sender;
   const people = useContext(ListPlaceContext);
   // Your own message from another computer names no one, as the transcript doesn't.
-  const shown = () => s().kind !== "member" || !!memberName(s() as Extract<Sender, { kind: "member" }>, people);
+  const shown = () => s().kind !== "member" || !!memberName(s() as Extract<Sender, { kind: "member" }>, people, props.frame);
   return (
     <Show when={shown()}>
       <p class="session-sender timeline-sender">
@@ -401,7 +408,7 @@ function SenderLine(props: { sender: Sender; names: Record<string, string> }) {
           <Icon name="branch" small />
           <span>From the merge queue</span>
         </Show>
-        <Show when={s().kind === "member" && memberName(s() as Extract<Sender, { kind: "member" }>, people)}>
+        <Show when={s().kind === "member" && memberName(s() as Extract<Sender, { kind: "member" }>, people, props.frame)}>
           {(name) => (
             <>
               <Icon name="network" small />
@@ -451,7 +458,7 @@ function InputBody(props: {
     // and the notes sit under both.
     <div style={{ "grid-column": "3", "min-width": "0" }}>
       <div class="input-row-line">
-        <button type="button" class="timeline-body input-row-body" title={capTitle(props.row.full ?? "") || undefined} onClick={() => props.onJump(id())}>
+        <button type="button" class="timeline-body input-row-body" title={rowTooltip(props.row)} onClick={() => props.onJump(id())}>
           <span class="visually-hidden">Jump to this message: </span>
           <Body row={props.row} />
         </button>

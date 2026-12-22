@@ -1,4 +1,5 @@
 import { createEffect, createMemo, createResource, createSignal, For, on, onCleanup, Show } from "solid-js";
+import { providerWord } from "../../shared/fireworks";
 import type { LinkedAgentInfo } from "../../shared/mesh-links";
 import type { ContextInfo, TeamInfo, TeamMember, TranscriptItem, WatchServerMessage, WorkerInfo } from "../../shared/protocol";
 import { claudeWatchUrl, fetchHiddenWorkers, getWorkerChecks, wsUrl } from "../lib/api";
@@ -568,7 +569,7 @@ export function SubagentPane(props: {
                     {/* The model leads, bare: the route that serves it (`claude code` for that
                         backend, a pi ref's prefix or a catalog lookup otherwise) and the full id
                         are in its title. It is the only part that clips. */}
-                    <Show when={compactModel(w().model)}>
+                    <Show when={compactModel(w().model, w().startedAt)}>
                       {(m) => (
                         <span
                           class="text-mono meta-line-shrink"
@@ -680,7 +681,7 @@ export function SubagentPane(props: {
                     host={hostOf(props.path)}
                     parent={props.path}
                     name={label(w())}
-                    author={modelLabel(w().model) ?? label(w())}
+                    author={modelLabel(w().model, undefined, w().startedAt) ?? label(w())}
                     streaming={w().working}
                     awaitingBrief={memberOf(w())?.awaitingBrief === true}
                     onContext={(c) => setWatchedContext(transcriptContext(c, w()) ?? null)}
@@ -824,7 +825,7 @@ function StatusChip(props: { worker: WorkerInfo; member?: TeamMember | null; liv
     count beside it. */
 function WorkerMeta(props: { worker: WorkerInfo; spend: UsageSpend | null; liveSource: boolean; class: string }) {
   const provider = () => props.worker.provider;
-  const model = () => compactModel(props.worker.model);
+  const model = () => compactModel(props.worker.model, props.worker.startedAt);
   /** Its spend from the usage ledger (workerRowSpend); nothing recorded shows no tokens. */
   const usage = () => props.spend;
   const failed = () => memberStatus({ worker: props.worker } as TeamMember, props.liveSource).failed;
@@ -836,7 +837,7 @@ function WorkerMeta(props: { worker: WorkerInfo; spend: UsageSpend | null; liveS
     <Show when={lead() || at() !== undefined || failed()}>
       <span class={`${props.class} meta-line`}>
         <Show when={provider()}>
-          {(p) => <span>{p()}</span>}
+          {(p) => <span>{providerWord(p())}</span>}
         </Show>
         <Show when={model()}>
           {(m) => (

@@ -50,8 +50,14 @@ them, a project's own modes as one row), and links to the feature, extending and
 The major and minor modes side by side, the three major modes in the mode menu's words, switching
 them per chat from the composer's mode menu,
 saving a chat's modes for new chats with the menu's Update {name}, offered whenever it would change
-something, on a built-in profile too (it becomes yours), with the foot saying what new chats start
-with after the press, and that the default profile is chosen in Settings → Profiles, not in the
+something, on a built-in profile too (it becomes yours, with a Yours chip, and Reset to Defaults
+beside the button, which asks first and then says what new chats start in, a new user's modes where
+they apply), why there is no button when only memory or project modes are on, with the button reading
+Saved and the foot saying what new chats start with after the press, in a project or not, what new
+users' chats start in (Delegate with align and vis until they choose otherwise, each kept when only
+another changes; people who already used Sova on that computer keep what they had; never copied to
+other computers; automations and scheduled playbooks that name no modes start in the modes you saved,
+else normal), and that the default profile is chosen in Settings → Profiles, not in the
 menu (new chats' memory type and strict flag stay `mode.json`'s; never Create, which is chosen per chat),
 strict, how replies read in every chat you talk to, whatever its modes (a short summary; a quick question's
 answer in a line or two and nothing more, anything bigger the full report after it; nothing folded; a mode's own shape wins, workers, a project's assistant, a hand-off, the merge queue's own chats and a release's chat keep theirs, a playbook
@@ -62,16 +68,20 @@ project mode that says so), and the sessions that choose their own mode, and a p
 
 ## §site.docs/normal — Normal (`/docs/modes/normal/`)
 
-The default major mode: the agent you chat with does the work itself and can still start workers
-and teams; when to choose it over Delegate (one agent that talks with you and does the work,
+What new chats start in unless you saved Delegate as your default or are new to Sova, whose chats
+start in Delegate (§chat.mode-menu/starting-modes): the agent you chat with does the work itself and
+can still start workers and teams; when to choose it over Delegate (one agent that talks with you and
+does the work,
 keeping the whole conversation, with no hand-off); switching to and from Delegate; the Overseer
 always runs in it.
 
 ## §site.docs/delegate — Delegate (`/docs/modes/delegate/`)
 
-The orchestrating major mode: the four kinds of work and where each is routed (the gear opening
+The orchestrating major mode, which a new user's chats already start in
+(§chat.mode-menu/starting-modes): the four kinds of work and where each is routed (the gear opening
 Settings → Profiles on the profile this chat's helpers run on, and a table of the built-in Claude,
-OpenAI and DeepSeek profiles' routes), fallbacks, teams (linking to their own page,
+OpenAI and DeepSeek profiles' routes, Claude's planning by plan), that with no profile helpers run on
+the chat's own model, fallbacks, teams (linking to their own page,
 §site.docs/teams), watching workers, and workers after a restart. It names no Off.
 Create (§site.docs/create) does all of this and shares these settings.
 
@@ -111,7 +121,9 @@ profile, how a chat switches its profile after a usage limit, or any time, all a
 means, editing profiles in Settings → Profiles (there is no Subagents tab; the This chat chip, the
 Jump to row, Teams on the chat's own model), the built-in Claude, OpenAI and DeepSeek profiles (a
 **Built in** section with their routes, listed only where their account is connected, editable in
-place: your first saved change makes one yours, frozen, with a Yours chip and Reset to Built-in),
+place: your first saved change makes one yours, frozen, with a Yours chip and Reset to Defaults, in
+Settings and in the mode menu, which brings back what Sova ships now, modes and models, and leaves
+starting modes changed elsewhere since; which Claude plans plan on Fable and which on Opus),
 and the default until you choose one, which follows the connected accounts (Claude, else
 OpenAI, else DeepSeek). There is no Off: no helpers means turning Delegate off. A profile never
 turns on a project mode. The page sits in the Features group, not under Modes: a profile is not a
@@ -164,12 +176,15 @@ vis on, ask for a Lookbook, by name or in words that plainly mean it (an ordinar
 instead), never for workers; a run, from Lookbook · Setup (what to design, shown in two lines and
 changed in its editor with Save; models under one closed Models row, by provider with the Creative
 Director dropdown, only providers that can run now, Hide and Show for providers you keep off, and
-each designer's effort, Low unless changed and counted in the estimate; styles in their 5 families
-and the 12 layouts, Pair Up or Every Mix, the batch size, asking first above 12 designs and with no maximum
+each designer's effort, none picked for you, with one menu that sets every ticked designer at once,
+Start waiting until each has one, and counted in the estimate; styles in their 5 families, none
+ticked unless you named one, and the 12 layouts, Pair Up or Every Mix, the batch size, asking first above 12 designs and with no maximum
 (§chat.design-mode/launch-limits); asking the main chat to
 change the open card, the latest change winning the whole card, and which pictures it may add from
 where, §chat.design-mode/setup-card, §chat.design-mode/model-picker, §chat.design-mode/own-images)
-through Start Creative Director and Lookbook · Brief to Start, with the brief's **What Was Handed Over**
+through Start Creative Director and Lookbook · Brief to Start, the Models, Style and Layout rows
+staying on the card to change while the brief is prepared and on the brief, and read only once the
+designs run, each designer's effort shown beside its model, with the brief's **What Was Handed Over**
 list of what the Creative Director and each designer were given, in two groups, each item by name and,
 where Sova measured one, its size, opening read-only as it was taken; written files handed over by path
 from the places pictures come from, shown on the card's Material line by name and size and copied as
@@ -203,7 +218,10 @@ being written (in one go or in steps, as the designer chooses, adding to it, cha
 part or reading it back, the tile following what it has written and redrawing in place when an
 earlier part changes, keeping the old picture until the new one is painted, and Sova checking the
 page at hand-in and sending it back to be fixed if something is wrong,
-§chat.design-mode/building-in-steps), Google Fonts only, Open and Chat (changing a design by telling it in its chat, an
+§chat.design-mode/building-in-steps; a designer cut off at its model's output limit, the most one
+reply may write with thinking included, saying so, before the page or partway through it, with the
+limit and the effort it ran at, its fixes and a Retry running at the effort you picked, which Sova
+never lowers, §chat.design-mode/failed-designs), Google Fonts only, Open and Chat (changing a design by telling it in its chat, an
 ended session starting again from its saved page; on a phone the chat folded to a bar with its
 latest message, one tap away, §chat.design-mode/chat-placement), More with Stop and Remove (a stopped design's
 still and Start Again, the folded Removed section and Restore, §chat.design-mode/stop-remove), the
@@ -358,8 +376,10 @@ running turn, and switching models mid-session (favorites and the saved default)
 
 ## §site.docs/install — Install (`/docs/install/`)
 
-Installing Sova on a Mac or Linux machine with one command and its options, starting it and
-opening it unlocked, the pi extension links (no `mode` link, and one an older install left removed; a leftover link into another copy of Sova repointed, anything
+Installing Sova on a Mac or Linux machine with one command and no Node needed: the one list of
+what it adds, the one yes and the one administrator password, the switch for each question and
+the unattended form (`curl … | bash -s -- --yes`) with its exit codes, the plain output and the
+install log; its options, starting it and opening it unlocked, the pi extension links (no `mode` link, and one an older install left removed; a leftover link into another copy of Sova repointed, anything
 else kept and named; Sova's own chats run their own copy's extensions whatever the links say,
 §app.installer/pi-extensions), the app-launcher entry that opens it in its own window (on macOS, an app of its own with its own
 Dock icon and no title bar), the access token,
@@ -367,7 +387,24 @@ the login service, running the installer again and the self-update from Settings
 (§site.docs/updates), removing it (the service, the extension links,
 the install, the launcher, the app entry and its browser profile, with on macOS the browser's
 launcher for the app, and optionally pnpm's store and
-cache), and the Claude Code models.
+cache), and Claude Code, which the list offers to install.
+
+## §site.docs/fireworks — Fireworks (`/docs/fireworks/`)
+
+Using Fireworks' open models with your own key, in Features: why Sova checks a key's models instead of
+trusting a list (accounts limited by region, an admin or a plan), and that it covers Sova's chats and
+workers, not pi in a terminal; the Fireworks tab in Settings → Accounts (the chip, the masked key and
+its buttons, the last check with Test, the line about its models, the US-only note) and which key is in
+use; which models are asked about and how (one empty request per model, nothing from any chat sent, no
+promise about what Fireworks counts or bills), and what usable, refused, not found and no clear answer
+each mean; US-only accounts sent to Fireworks' US address by themselves, and US versions' names; when
+it is checked (a changed key, daily, Check Now), that a check takes effect at once with New marks, that
+a new key inherits nothing, the offline switches, and what a failed check, a refused key and a key that
+can use no model show; the Fireworks group in Settings → Models (the check line with Check Now, the
+usable models' switches, Not available with this key, Couldn't be checked, search); the same list in
+every chat and worker, readable names, a chat on a model no longer offered or with no key left, pricing
+by the version asked for (linking to §site.docs/usage); and hand-written `models.json` models and an
+add-on that registers Fireworks.
 
 ## §site.docs/memory — Memory (`/docs/modes/memory/`)
 
@@ -427,7 +464,8 @@ one, and when it reaches a chat.
 ## §site.docs/automation-files — Automation files (`/docs/extending/automation-files/`)
 
 `.sova/automations/<id>.json`: what one holds, how it differs from a playbook's schedule, what it can
-and can't name (Create among them), approving it, and when it runs.
+and can't name (Create among them), what it starts in when it names no mode (the modes you saved, else
+normal with no add-ons, for new users too), approving it, and when it runs.
 
 ## §site.docs/scripting — Scripting Sova (`/docs/extending/scripting/`)
 
@@ -445,9 +483,12 @@ its cards, commands and Overseer offers, the rules it needs, what was left out);
 and what it offers; approval following the code, Changed within seconds of an edit, and data and logs
 never asking again; an entry added outside the tab waiting for you, and existing ones approved once
 at the first start; only your own click adding, approving or removing; the program Sova starts,
-restarts at most 5 times a minute and logs, which keeps running through a restart or stop of Sova;
-an extension as a guest with a name badge that can never act as you; and other computers'
-extensions shown but not installable from here.
+restarts at most 5 times a minute and logs, which keeps running through a restart or stop of Sova,
+and is started again when what Sova started it with changes; an extension as a guest with a name badge
+that can never act as you; what one can put at the top of the session list, and how Sova says what its
+filter hides (§app.session-list/extension-filter); the labels one can show on session rows and in the
+open session's head, and the switch that hides them; and other computers' extensions shown but not
+installable from here.
 
 ## §site.docs/add-ons — Add-ons in a Sova chat (`/docs/extending/add-ons/`)
 

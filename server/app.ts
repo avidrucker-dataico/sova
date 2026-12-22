@@ -111,6 +111,7 @@ import { unpackChat, UnpackError } from "./archive-compress/unpack";
 import { realRetireDeps, removeFinished, restoreRetired } from "./worktree-retire";
 import { retirementViewOf } from "./worktree-retire-view";
 import { cleanupAnswer, pendingWhileOff, removeGate, summaryWhileOff, viewWhileOff } from "./cleanup-switch";
+import { providerWord } from "../shared/fireworks";
 import type { SessionSummary, WorktreeRestoreRequest } from "../shared/protocol";
 import { applyLoadout, getSessionSetup, readSetupFile } from "./session-setup";
 import { notPageNorProven } from "./mesh/click-proof";
@@ -141,11 +142,12 @@ import { providerLimitsInfo, providerWaiting, saveProviderLimits } from "./provi
 import { modelDenial, readModelPolicy, writeModelPolicy } from "./model-policy";
 import { listThemes } from "./themes";
 import { registerScheduleRoutes } from "./schedule-routes";
-import { readWebSettings, writeWebSettings } from "./web-settings";
+import { readWebSettings, webInForce, writeWebSettings } from "./web-settings";
 import { alignSettingsInfo, saveAlignSettingsBody } from "./align-settings";
 import { readSummarizerSettings, writeSummarizerSettings } from "./topic-outline-settings";
 import { setBranchBulletWriter, summaryLineWriter } from "./merge-queue/branch-summaries";
 import { claudeCliStatus } from "./claude-status";
+import { accountSetup } from "./account-setup";
 import { antigravityInfoChecked, antigravitySwitched, checkAntigravity } from "./antigravity/status";
 import { AutoTitleSweep, autoTitlePaths, nameSession, shortenPicks, traceToFile, type NameDeps } from "./session-autotitle";
 import { setSummaryWriter, summaryFromChain } from "./version-summaries";
@@ -153,7 +155,8 @@ import { parseSessionTitleSettings, readSessionTitleSettings, sessionTitleSettin
 import type { LlmRuntime } from "./decide-llm";
 import { claudeLoginEnv, registerClaudeAccountRoutes } from "./claude-accounts";
 import { OpenAiLoginService, registerOpenAiLoginRoutes } from "./openai-login";
-import { linkOllamaReading, ProviderKeysService, registerProviderKeyRoutes } from "./provider-keys";
+import { linkFireworksReading, linkOllamaReading, ProviderKeysService, registerProviderKeyRoutes, takeFireworksKey } from "./provider-keys";
+import { registerFireworksRoutes } from "./fireworks/routes";
 import { chatOnlyModes, CREATE_NOT_TAKEN, modeInfo, parseModeRequest, readMode } from "./mode-state";
 import { defaultMemoryChoice } from "./memory/settings";
 import { registerMemoryRoutes } from "./memory/routes";
@@ -451,7 +454,7 @@ export function buildApp(deps: AppDeps) {
   /** Create a new empty webapp-owned session in `cwd` (an existing absolute directory) → 201 SessionSummary.
       With `start`, it is made with that profile (§chat.profiles/after-first-message) and, given one, its
       first message is sent; a One at a time profile live elsewhere refuses before anything is made. */
-  async function createWebSession(c: Context, cwd: string, start?: { profile: ProfilePick; prompt?: string; by?: "overseer" | "start"; opening?: { model?: string; thinking?: string } }, subagentProfile?: string, linkMember = false, useDefault: false | "user" | "overseer" = false, scratch = false) {
+  async function createWebSession(c: Context, cwd: string, start?: { profile: ProfilePick; prompt?: string; by?: "overseer" | "start"; opening?: { model?: string; thinking?: string } }, subagentProfile?: string, linkMember = false, useDefault: false | "user" | "overseer" = false, scratch = false, ownProfile = false) {
     let pick: ProfilePick | undefined = start?.profile;
     if (start) {
       // Resolved against the new session's own project (§chat.profiles/projects); unapproved refuses.
@@ -489,7 +492,7 @@ export function buildApp(deps: AppDeps) {
       return { modesNotSet: r.error };
     };
     if (!start && useDefault && !linkMember) {
-      const r = await startOnDefault(made.path, cwd, useDefault === "overseer", subagentProfile);
+      const r = await startOnDefault(made.path, cwd, useDefault === "overseer", subagentProfile, ownProfile);
       if (!r.ok) console.warn(`[profiles] ${made.path}: ${r.error}`);
       const modes = await scratchModes();
       const summary = (await getSessionSummary(made.path)) ?? made;
@@ -591,6 +594,7 @@ export function buildApp(deps: AppDeps) {
     if ((body.model !== undefined || body.thinking !== undefined) && body.profile === undefined) return c.json({ error: "model and thinking come with a profile" }, 400);
     if (body.byOverseer !== undefined && typeof body.byOverseer !== "boolean") return c.json({ error: "byOverseer must be true or false" }, 400);
     if (body.scratch !== undefined && typeof body.scratch !== "boolean") return c.json({ error: "scratch must be true or false" }, 400);
+    if (body.ownProfile !== undefined && typeof body.ownProfile !== "boolean") return c.json({ error: "ownProfile must be true or false" }, 400);
     const linkMember = body.link === true;
     const byOverseer = !!overseerSender(c.req.header(OVERSEER_SENDER_HEADER));
     // An Overseer's start: this host's own (the sender header), or another host's, which can only say so in the
@@ -605,7 +609,7 @@ export function buildApp(deps: AppDeps) {
       if (body.target !== undefined || body.remoteCwd !== undefined) return c.json({ error: SCRATCH_LOCAL_ONLY }, 400);
       if (linkMember) return c.json({ error: "A scratch session is never a link member." }, 400);
       const dir = makeScratchFolder();
-      const res = await createWebSession(c, dir, startOf(body, byOverseer), subagentProfile, false, useDefault, true);
+      const res = await createWebSession(c, dir, startOf(body, byOverseer), subagentProfile, false, useDefault, true, body.ownProfile === true);
       // Refused before its file was made (a refusal that made one names it as `session`): its folder goes too.
       if (res.status >= 400) {
         const out = (await res.clone().json().catch(() => null)) as { session?: unknown } | null;
@@ -621,12 +625,12 @@ export function buildApp(deps: AppDeps) {
       if (!target) return c.json({ error: `Unknown target: ${body.target}` }, 404);
       const dir = targetDir(body.target, remoteCwd);
       mkdirSync(dir, { recursive: true });
-      return createWebSession(c, dir, startOf(body, byOverseer), subagentProfile, linkMember, useDefault);
+      return createWebSession(c, dir, startOf(body, byOverseer), subagentProfile, linkMember, useDefault, false, body.ownProfile === true);
     }
     const cwd = typeof body.cwd === "string" ? body.cwd.trim() : "";
     const cwdError = await validateNewSessionCwd(cwd);
     if (cwdError) return c.json({ error: cwdError }, 400);
-    return createWebSession(c, cwd, startOf(body, byOverseer), subagentProfile, linkMember, useDefault);
+    return createWebSession(c, cwd, startOf(body, byOverseer), subagentProfile, linkMember, useDefault, false, body.ownProfile === true);
   }));
 
   /** POST /api/sessions's optional `profile` (an id or `{source, id}`) and `prompt`: the chip's Run Again, the Overseer. */
@@ -924,7 +928,7 @@ export function buildApp(deps: AppDeps) {
       try {
         const runtime = await getModelRuntime();
         if (!runtime.getModel(choice.model.slice(0, slash), choice.model.slice(slash + 1))) return "not in pi's model registry";
-        if (!runtime.hasConfiguredAuth(choice.model.slice(0, slash))) return `no key for ${choice.model.slice(0, slash)}`;
+        if (!runtime.hasConfiguredAuth(choice.model.slice(0, slash))) return `no key for ${providerWord(choice.model.slice(0, slash))}`;
       } catch {
         return "pi's model registry couldn't be read";
       }
@@ -1423,11 +1427,11 @@ export function buildApp(deps: AppDeps) {
     } catch {
       return c.json({ error: "Expected JSON body { experimental?: { ... }, alignment?: { ... }, storage?: { ... }, teamBriefing?: { ... } }" }, 400);
     }
-    const wasAntigravity = readWebSettings().experimental.antigravity;
+    const wasAntigravity = webInForce()["experimental.antigravity"].value;
     const result = writeWebSettings(body);
     // Antigravity (Google) turned on asks agy at once (and lists its models); turned off drops them from every list.
     // Read from the file: a save that failed part way (`partial`) may still have written it.
-    const antigravity = readWebSettings().experimental.antigravity;
+    const antigravity = webInForce()["experimental.antigravity"].value;
     if (antigravity !== wasAntigravity) void antigravitySwitched(antigravity);
     // `partial`: the rest of the save was written and the plan hand-off's own file refused its key.
     if ("error" in result) return c.json({ error: result.error, ...(result.partial ? { partial: true } : {}) }, 400);
@@ -1623,9 +1627,12 @@ export function buildApp(deps: AppDeps) {
     return c.json(status.error === undefined ? { ...status, models: await claudeCodeModelCount() } : status);
   });
 
+  // Whether an account here can answer a chat: the overview's setup card, a chat's Send and Add Login read it.
+  app.get("/api/settings/accounts/setup", async (c) => c.json(await accountSetup(), 200, { "Cache-Control": "no-store" }));
+
   // Settings → Accounts (§app.claude-logins): this host's Claude logins, their order, and adding one
   // through Claude Code's own `claude auth login`. The registry is the claude-code extension's.
-  const claudeAccounts = registerClaudeAccountRoutes(app);
+  const claudeAccounts = registerClaudeAccountRoutes(app, undefined, () => meshApi.peers());
 
   // Settings → Accounts' OpenAI sign-in (§app.openai-login): the ChatGPT subscription through pi's own
   // login. A change re-checks the shared runtime's providers, so the model menu and opening choices
@@ -1639,8 +1646,11 @@ export function buildApp(deps: AppDeps) {
 
   // Settings → Accounts' API keys (§app/provider-keys): checked before saving, stored by pi's own login,
   // read back only to a browser on this computer. Ollama Cloud's key is checked in Settings → Models' model list
-  // round: one record, shown in both places.
-  registerProviderKeyRoutes(app, linkOllamaReading(new ProviderKeysService({ afterChange: afterAccountChange })));
+  // round: one record, shown in both places. Fireworks' is also heard in the check of its models, which a new key
+  // starts (§app/fireworks-provider); their status and Check Now are its own routes.
+  const providerKeys = linkFireworksReading(linkOllamaReading(new ProviderKeysService({ afterChange: afterAccountChange, takeKey: takeFireworksKey })));
+  registerProviderKeyRoutes(app, providerKeys);
+  registerFireworksRoutes(app, providerKeys);
 
   // The mode is per session. ~/.pi/agent/mode.json is the default new sessions
   // start from; GET reads it, POST without ?path= writes it and changes no open chat. A switch never writes

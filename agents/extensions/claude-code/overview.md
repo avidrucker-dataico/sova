@@ -29,11 +29,17 @@ logins and the pool's marks, and holds Sova's Claude model catalog.
   `mode/delegate.ts`, `subagents/team-defaults.ts`, `subagent-profiles.ts` and topic-outline import it too.
   The browser imports it through `src/lib/format.ts` only (`modelLabel`, §app.claude-code-provider/model-names), so it must import
   nothing at all. `pnpm run claude:catalog` diffs the catalog
-  against the installed CLI's own table.
+  against the installed CLI's own table. `bundle-table.ts` reads that table (the server's
+  `server/claude-table-read.ts` child, the dev script and `scripts/merge-checks/claude-table.mjs`): as
+  text up to Claude Code 2.1.33x; from 2.1.340 Claude Code is compiled by Bun ahead of time and holds
+  no text, so `aot-strings.ts` reads its whole strings out of the ELF string records and only the model
+  ids it knows come back (Linux only; the macOS build stores them another way and reads as unreadable).
+  Its tests build stand-in programs from `tests/fixtures/claude-programs` (`tests/compiled-program.ts`).
 - `accounts.ts` (builtins plus its siblings `keychain.ts`, `fixed-settings.ts` and `claude-executable.ts`): the logins, below.
   Imported by `server/claude-accounts.ts` (Settings → Accounts, and the login the server's own `claude`
   spawns run on: model discovery, `--version`), `server/auth-status.ts`, `server/claude-login-state.ts`, `server/claude-login-names.ts` (login notes), the
-  pool agent `server/claude-pool/`, and `usage-status/fetch.ts`.
+  pool agent `server/claude-pool/`, `usage-status/fetch.ts` and `subagents/builtin-profiles.ts` (`includesFable`: which
+  plans the built-in Claude profile may plan on Fable with; a plan's tier strings have a source or count as unknown).
 - `claude-executable.ts` (builtins only): the one Claude program every `claude` spawn runs, an absolute path
   resolved from the host's own `PATH` (never a chat's cwd), else `~/.local/bin/claude`, or a plain-words "Claude
   program not found" (§app.claude-code-provider/one-program). The provider, `accounts.ts`, `server/decide-llm.ts`,

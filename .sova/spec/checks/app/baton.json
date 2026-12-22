@@ -1,0 +1,342 @@
+{
+  "§app.baton/goal-and-loadout": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "b931a22927c84ec0dde8df6be99c64c16a0736fb4672bfb45b279571ee114e2c",
+    "wordsSha256": "ed7081586816ce42ae4b54b6da8f3e162a0b16e125ff1ab0686ab4657bc39c2e",
+    "files": [
+      {
+        "path": "server/baton-abilities.integration.test.ts",
+        "state": "present",
+        "sha256": "e51b16f649e9e46ee8131ef3a92828a5aa5b727ffdc99cbd1c9eb59b0eea3817"
+      },
+      {
+        "path": "server/baton-abilities.test.ts",
+        "state": "present",
+        "sha256": "55822565010bbdf59d23b4037b15da6a6653cc9f7a7b1080005e2ec4a2d77b8f"
+      },
+      {
+        "path": "server/baton-guards.test.ts",
+        "state": "present",
+        "sha256": "203626c1b8683241d95a101db5c5f588e5d10032e445a67d0ecd3ec9141e647d"
+      },
+      {
+        "path": "server/baton-handoff.test.ts",
+        "state": "present",
+        "sha256": "591660690fc2cec65d391265bc3d86edc00a781e44ac120453d52ec68f705acf"
+      },
+      {
+        "path": "server/baton-loadout.ts",
+        "state": "present",
+        "sha256": "d518e25b83c67446e4bce69f5588e2b35f994a41e16447fb4d9cccac041796c2"
+      },
+      {
+        "path": "server/baton-offers.integration.test.ts",
+        "state": "present",
+        "sha256": "d1af307aa4c83541759473547ccfc6f30fdf2796b87cff49a76c5cb48b32f06a"
+      },
+      {
+        "path": "server/baton-offers.test.ts",
+        "state": "present",
+        "sha256": "74ebeadb7cf045e52fcc2881a553e2369436c43dab75e8b3ad953649a16556dd"
+      },
+      {
+        "path": "server/baton-prompt.md",
+        "state": "present",
+        "sha256": "e13b34c2c1536d84b30af7cfd475619380d383f9e946c68ce02530a570451924"
+      },
+      {
+        "path": "server/baton-read-link.ts",
+        "state": "present",
+        "sha256": "0e5506cc437020b7a0115c5dd6da260041f8630adbed3eab14111c1a81596919"
+      },
+      {
+        "path": "server/baton-runtime.test.ts",
+        "state": "present",
+        "sha256": "e962d2748727b5d5d68cf395b3621d930c0c5d9d710d41db6fdc8fc7862a9e4c"
+      },
+      {
+        "path": "server/baton-settings.ts",
+        "state": "present",
+        "sha256": "8b2a885194e67ba4f65510c2330506661a5bff23719c446b5ee0ddfd15f29eda"
+      },
+      {
+        "path": "server/baton-vis-guide.ts",
+        "state": "present",
+        "sha256": "a6844d76c7dcc4b1c8a75e99d025d6c9115503e44e3b548fdb9cf3499320c515"
+      },
+      {
+        "path": "server/baton.ts",
+        "state": "present",
+        "sha256": "082748c1429678812d688b8b7411d1c811c8d422e1c73d5502bfc3d8528832ce"
+      },
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "150b05a7a433d66d68ec08cb0b57305137577bd2c7769d7cea66f7fbdcc1119d"
+      },
+      {
+        "path": "server/org-routes.ts",
+        "state": "present",
+        "sha256": "7c7dfa4211654f5c10a636dfade2565cd65adff04754d7333833a0b50fd7e8de"
+      },
+      {
+        "path": "server/org-sessions.ts",
+        "state": "present",
+        "sha256": "5b38dfef4be070e695f1ec803f9c36b006769ddd29cb813ee147aeb8a6cc0373"
+      },
+      {
+        "path": "server/sessions-index.ts",
+        "state": "present",
+        "sha256": "f5add2e9e285d03ac70491ee6a310953ccae150a9cf6031328496c7a921bf275"
+      },
+      {
+        "path": "server/share-message.integration.test.ts",
+        "state": "present",
+        "sha256": "ce632131b34b162fdddcb9676661745f1cbe63c92d57906e697f8cea975e3cc3"
+      },
+      {
+        "path": "server/share-message.test.ts",
+        "state": "present",
+        "sha256": "6d1cc1a91c4d8612e0e03d482963954f8e1bc69235aa29f7826becb3842ecdd5"
+      },
+      {
+        "path": "server/share/hub.ts",
+        "state": "present",
+        "sha256": "b0663049574acb66fd637d7520cb36bf262f224d236e9bb9d169168a62dcde21"
+      },
+      {
+        "path": "server/share/routes.ts",
+        "state": "present",
+        "sha256": "131a09225d9cd2e09167693f79b72f8d73f5ea5b001f9a4e098ac7a4f41a87c6"
+      },
+      {
+        "path": "server/test-wait.ts",
+        "state": "present",
+        "sha256": "64480ab1e196ea811922acf85a71850fb2d85b1e2bf8c27961e769ea8a43fa2c"
+      },
+      {
+        "path": "shared/baton.ts",
+        "state": "present",
+        "sha256": "1bfb1447398a2e2595d572efdcd8997b7596ba35450c85976259c1a2d0cd879d"
+      },
+      {
+        "path": "src/components/BatonStrip.tsx",
+        "state": "present",
+        "sha256": "e39675f16cfecf3480ec4eb0317009d3ceb6e90ebec1eeba9c3e09be0e56541b"
+      },
+      {
+        "path": "src/components/ChatView.tsx",
+        "state": "present",
+        "sha256": "41e1d5e2237364ce52d0e2908d50e5bb396da6c1a41532465f4913883187a853"
+      },
+      {
+        "path": "src/components/OrgsView.tsx",
+        "state": "present",
+        "sha256": "35b29d2a95ff813e51f2b430547fb2ae9b02840873ee642f7960c5b9ff66000e"
+      },
+      {
+        "path": "src/components/Sidebar.tsx",
+        "state": "present",
+        "sha256": "7496d9d2e72754e4af7fd6bdd094c091b932aa8dcca8d3a90f945161bc4fdac6"
+      },
+      {
+        "path": "src/lib/api.ts",
+        "state": "present",
+        "sha256": "f57557b8d95bc9f09c9603334efb072659ecc1023f28ad4fa5a3fb50bd52f044"
+      },
+      {
+        "path": "src/lib/baton-strip.test.ts",
+        "state": "present",
+        "sha256": "5236fb1977ce168684d68f2f8e8872c71c03e43c402245fa35c70151c0beb7c8"
+      },
+      {
+        "path": "src/lib/baton-strip.ts",
+        "state": "present",
+        "sha256": "793c222c63a6a7c7f20f0b0356baf69040af62e465db794e2875b48e45994dfb"
+      },
+      {
+        "path": "src/lib/list-refresh.ts",
+        "state": "present",
+        "sha256": "957f80ef0eeaff1a4698910eb0a1790a0bad30f7fbd6352fee40903f8b854b22"
+      },
+      {
+        "path": "src/orgs.css",
+        "state": "present",
+        "sha256": "c29833a3314249efb434eaac1a24bf2f964558610abc379ca354a42e09ea97f4"
+      }
+    ],
+    "note": "Prose carried from the Settings team drafts (screen renames, Hand-off defaults, Settings frame); quoted copy checked against the code at 1c6450662; master vs branch compared in Chrome in review screen-organizations.md."
+  },
+  "§app.baton/images": {
+    "by": "the user (Land)",
+    "at": "2026-12-20T20:19:08.727Z",
+    "commit": "0b855c6a3d32798e422648147214807968405275",
+    "recordSha": "5c409e0e574fb9e2c20aebf29280ba166298baa819118c410c2a75857cbfac86",
+    "wordsSha256": "2b964351c14a8e8f76e283726bfe261611e48b024ba3fddb47dcf5165690fd03",
+    "files": [
+      {
+        "path": "server/attachments.ts",
+        "state": "present",
+        "sha256": "d253f7b496b06fce6c15ac4712c31ea801961527e863c0e9dd47b94e33154017"
+      },
+      {
+        "path": "server/baton-images.integration.test.ts",
+        "state": "present",
+        "sha256": "8ae60ceb71054b1ae2f8112e3d65dd1b8525191c81bc17452ab2fc3755932134"
+      },
+      {
+        "path": "server/baton-images.test.ts",
+        "state": "present",
+        "sha256": "50cf30f71d6331842123cc3c741205804909bd1342485aa2cd5ada8bb33af919"
+      },
+      {
+        "path": "server/baton-images.ts",
+        "state": "present",
+        "sha256": "5748fab8c60c57bc93efd100b3febf14bb9b4c17b49cda39255f771cf87003f7"
+      },
+      {
+        "path": "server/baton-loadout.ts",
+        "state": "present",
+        "sha256": "d518e25b83c67446e4bce69f5588e2b35f994a41e16447fb4d9cccac041796c2"
+      },
+      {
+        "path": "server/baton-prompt.md",
+        "state": "present",
+        "sha256": "e13b34c2c1536d84b30af7cfd475619380d383f9e946c68ce02530a570451924"
+      },
+      {
+        "path": "server/baton-settings.ts",
+        "state": "present",
+        "sha256": "8b2a885194e67ba4f65510c2330506661a5bff23719c446b5ee0ddfd15f29eda"
+      },
+      {
+        "path": "server/baton-told.ts",
+        "state": "present",
+        "sha256": "027650e6afad214ae72642a0133a9db26fe890c16d7063755f066ed1c0ffe7e8"
+      },
+      {
+        "path": "server/baton-view.ts",
+        "state": "present",
+        "sha256": "afd52f94c9c7f18620aa2d4841c6df96a971ce72e7173d2696da04fccf1e2b08"
+      },
+      {
+        "path": "server/chat-manager.ts",
+        "state": "present",
+        "sha256": "150b05a7a433d66d68ec08cb0b57305137577bd2c7769d7cea66f7fbdcc1119d"
+      },
+      {
+        "path": "server/org-routes.ts",
+        "state": "present",
+        "sha256": "7c7dfa4211654f5c10a636dfade2565cd65adff04754d7333833a0b50fd7e8de"
+      },
+      {
+        "path": "server/project-overseer-tools.ts",
+        "state": "present",
+        "sha256": "01c182b161e883d0078f5fec0ee0d2075edfae39934712c3d3ccc44404ee9120"
+      },
+      {
+        "path": "server/share-listener.integration.test.ts",
+        "state": "present",
+        "sha256": "e47412b8364dff57337be826b9b876de89eecc3bfed7d3d157a2e03f4ff43fb7"
+      },
+      {
+        "path": "server/share-listener.test.ts",
+        "state": "present",
+        "sha256": "0242aa0fd811c860c953e52dcd17f7dcd5b9c3886ef16a7a622dbbc2e24d5a44"
+      },
+      {
+        "path": "server/share-message.integration.test.ts",
+        "state": "present",
+        "sha256": "ce632131b34b162fdddcb9676661745f1cbe63c92d57906e697f8cea975e3cc3"
+      },
+      {
+        "path": "server/share-message.test.ts",
+        "state": "present",
+        "sha256": "6d1cc1a91c4d8612e0e03d482963954f8e1bc69235aa29f7826becb3842ecdd5"
+      },
+      {
+        "path": "server/share-router.integration.test.ts",
+        "state": "present",
+        "sha256": "fc9432523fca8c9c078ca790605013f627425aca077e25c848130994b535e528"
+      },
+      {
+        "path": "server/share-router.test.ts",
+        "state": "present",
+        "sha256": "dcba4da3075f727a5734ba76d3927f8beca5dab8482f622e6e4f80f753739e21"
+      },
+      {
+        "path": "server/share/edge.ts",
+        "state": "present",
+        "sha256": "679185540145b8ebe9ff9d40dae20cf564d69af3667d404a249bf26e4556c5e5"
+      },
+      {
+        "path": "server/share/hub.ts",
+        "state": "present",
+        "sha256": "b0663049574acb66fd637d7520cb36bf262f224d236e9bb9d169168a62dcde21"
+      },
+      {
+        "path": "server/share/router.ts",
+        "state": "present",
+        "sha256": "bd8e000a8ea9fd89bf7325ecd29b485c79ad497c9723b9efd279182ddbf3d38c"
+      },
+      {
+        "path": "server/share/routes.ts",
+        "state": "present",
+        "sha256": "131a09225d9cd2e09167693f79b72f8d73f5ea5b001f9a4e098ac7a4f41a87c6"
+      },
+      {
+        "path": "shared/baton.ts",
+        "state": "present",
+        "sha256": "1bfb1447398a2e2595d572efdcd8997b7596ba35450c85976259c1a2d0cd879d"
+      },
+      {
+        "path": "src/components/BatonStrip.tsx",
+        "state": "present",
+        "sha256": "e39675f16cfecf3480ec4eb0317009d3ceb6e90ebec1eeba9c3e09be0e56541b"
+      },
+      {
+        "path": "src/components/PersonPage.tsx",
+        "state": "present",
+        "sha256": "597c91693b93546b1816939872aacdf6d90398dc4e2219361adc5b77e9e64d24"
+      },
+      {
+        "path": "src/components/ProjectOverseerPanel.tsx",
+        "state": "present",
+        "sha256": "b3482851cb73f73435b0f39515c0b28aaa081064f38f91beceb2e2f469808da5"
+      },
+      {
+        "path": "src/share/ShareApp.tsx",
+        "state": "present",
+        "sha256": "1a15e91fe3f04f20fbc05e953380460119ea55e90adc879ad57a4b7837af859a"
+      },
+      {
+        "path": "src/share/ShareComposer.tsx",
+        "state": "present",
+        "sha256": "1df2d864474acdb5e62e9b3615d7a7484d73995b0ef8a530dfbc734e50509533"
+      },
+      {
+        "path": "src/share/photos.ts",
+        "state": "present",
+        "sha256": "66039945322ee02d41cf52b0219a8fec6c2d2acf0d231fd8c7fa56ff7a6d8e98"
+      },
+      {
+        "path": "src/share/share.css",
+        "state": "present",
+        "sha256": "67ff2364f2950bd9a068b9da83638f1cc746bb1a5c4e1869fae351a89c8860ce"
+      },
+      {
+        "path": "src/share/thread.css",
+        "state": "present",
+        "sha256": "09b48c6f5088574228430eda61794ef78aba1071fd48f0bf9502f3248b581f7c"
+      },
+      {
+        "path": "src/share/thread.tsx",
+        "state": "present",
+        "sha256": "451404302ce80da4721214ba838b8783d0e54358e825c36237173a4062129e0e"
+      }
+    ],
+    "note": "Prose carried from the Settings team drafts (screen renames, Hand-off defaults, Settings frame); quoted copy checked against the code at 1c6450662; master vs branch compared in Chrome in review screen-organizations.md."
+  }
+}

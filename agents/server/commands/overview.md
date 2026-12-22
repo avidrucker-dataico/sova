@@ -82,12 +82,30 @@ list, or an extension, by default, without anyone re-implementing it. Spec: `§a
 - The list place, `list`, a declaration about the whole list (`§app.extensions/list-place`, contract
   v1.22): `src/lib/list-place.ts` (the validator: people with 2 letters and callers, the owner label
   key, you; the lane, `createPlaceAnswers` in `row-place.ts` with the row place's pacing, timeout and
-  mute, its own switch under `LIST_OFF_KEY`; the first good declaration wins; it alone says which
+  mute, its own switch under `LIST_OFF_KEY`; the first good declaration wins; it names the owner's
   label pair the row reads carry, `src/lib/labels-ask.ts`, kept per browser under `sova:labels-read`
   so a reload starts labelled and the declaration arriving reconnects and redraws nothing), `src/components/ListPlace.tsx` (Sova's own
   owner mark on a row, any host's, and the person menu in the pane's foot beside the host menu).
   App runs the one lane and hands it down through `ListPlaceContext` (the transcript reads its
   callers). With no extension naming `list`: no request, no timer, no node, and today's URLs.
+- The top of the session list, `list-top` (contract v1.25), between the search field and the list:
+  `src/lib/list-top.ts` (the answer's rules, which option counts, what fits in two lines; a control that
+  isn't drawn filters nothing), `src/lib/list-top-filter.ts` (which rows pass, what is hidden, each
+  option's count, one pass per change), `src/lib/list-top-page.ts` (its own lane: a slow extension keeps
+  its last controls and is asked again with back-off, never muted; three malformed answers in a row take them
+  away; the last answers and the person's choices are kept per browser). Its options' pairs join the list
+  place's in `src/lib/labels-ask.ts`, the one owner of the page's 16, and an option filters only once rows read
+  with its pair have arrived (`noteLabelsRead`). App makes the one lane and hands it down through
+  `ListTopContext`. With no extension naming the place: no request, no timer, the pane's own rows.
+- The labels place, `labels` (contract v1.26, `§app.extensions/shown-labels`), a declaration naming up to 4
+  of an extension's own label keys to show on session rows and in the open session's head:
+  `src/lib/label-show.ts` (the answer's rules, the display check that drops Unicode format characters and
+  Sova's own row words, the order and caps across extensions), its lane `createPlaceAnswers` in
+  `row-place.ts` with the row place's pacing, timeout and mute, its own switch. Its pairs are the third
+  remembered set in `src/lib/labels-ask.ts`, after the owner pair and the list-top pairs. Every list of
+  session rows draws the row line (sessions pane, Agents board, a project's Sessions tab); `SessionView.tsx`
+  draws the head line, and a workspace pane adds the labels to its name's hover text only. Plain text only.
+  With no extension naming the place: no request, no timer, no extra pair, rows and heads unchanged.
 - The New Session place, `new-session`, a tab after Sova's own in New Session (`§app.extensions/new-session-tab`,
   contract v1.23): `src/lib/ns-ext-tab.ts` (the answer's validator, asking each such extension once per
   opening, the frame's messages, the blocked-host rule), `src/lib/start-session.ts` (the start request,

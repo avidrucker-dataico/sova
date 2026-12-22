@@ -43,7 +43,8 @@ Each alignment has an id (`al_1`, `al_2`…), a title and a one-line summary of 
 - **Rejected** (`x1`, `x2`…): alternatives it turned down, each with why.
 - **Questions** (`q1`, `q2`…): what it needs you to decide. A question has a topic, the ask,
   optional context, optional options lettered a, b, c…, each with a one-line consequence of picking it, and a
-  **recommendation** with its reason. A question can name the findings it rests on and the approach
+  **recommendation** with its reason. A question has at most four options, and when it has any, the
+  recommendation is always one of them. A question can name the findings it rests on and the approach
   steps its answer shapes.
 - **Technical notes** (`t1`, `t2`…): the files, code and technical detail that a plan written for
   someone who doesn't read code leaves out of the other fields.
@@ -52,7 +53,8 @@ Ids are never reused within an alignment, so "q3" keeps meaning the same questio
 
 ## Settings → Alignment
 
-How readily alignments open and how the agent writes them is set in **Settings → Alignment**:
+How readily alignments open and how the agent writes them is set in **Settings → Alignment**. Its
+**Plan choices** section holds the first three:
 
 - **Eagerness.** **Eager**, the default, opens an alignment card for any request that implies
   work, and leans toward asking first. **Careful** opens one when you want something changed;
@@ -67,10 +69,13 @@ How readily alignments open and how the agent writes them is set in **Settings �
   explains faster than words: a wireframe for a simple screen or a flow across screens, a clickable
   prototype for a screen beyond a simple one, or a flow for a change in behaviour, at most 3 per alignment. It applies to sessions
   you start after saving.
-- **Review.** **Adversarial review** has a read-only reviewer check the plan and the diff of risky
-  work. See [Adversarial review](/docs/modes/align/review/).
+- **Adversarial review**, its own section, has a read-only reviewer check the plan and the diff of
+  risky work. See [Adversarial review](/docs/modes/align/review/).
 
 A profile can set its own eagerness, writing style and visuals, in its Models part (Settings → Profiles).
+**Reset Alignment to Defaults**, at the bottom, puts the three plan choices back to Eager, Project
+manager and Visuals off (Adversarial review stays as it is); Save Changes writes them, as any edit.
+If only part of a save goes through, the banner says why, then "Your other changes were saved."
 
 ## Status
 

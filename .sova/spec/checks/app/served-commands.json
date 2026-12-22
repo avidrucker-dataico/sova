@@ -1,30 +1,30 @@
 {
   "§app.served-commands/route": {
     "by": "the user (Land)",
-    "at": "2026-12-16T13:07:46.999Z",
-    "commit": "b0f3b8e6338f9fd9cf71b7fbc578103b4d08747a",
+    "at": "2026-12-18T13:56:04.189Z",
+    "commit": "62b583889f2d7166c0cac185ff8327883ac71bc3",
     "recordSha": "442649e4e61fb499997a028430794b70f842eeab4e5496670ed6ab2d8227a703",
-    "wordsSha256": "6d74cbddcc40d870ba963c7691e5685a6e16daf88910fcde17cd87c151e4140a",
+    "wordsSha256": "1e1fd486d0c68fd4581f34d492d359e3ddfecd1b199da76719f98356245a8c94",
     "files": [
       {
         "path": "agents/server/commands/overview.md",
         "state": "present",
-        "sha256": "61236c88a21f52f4d36660017549fe0da8624d80ea9fd953c57b40388c2a1391"
+        "sha256": "e7da611a35107f6dcf3c2b0878592e0b9cd66e0db65c4830a721404646ffbb60"
       },
       {
         "path": "docs/commands.md",
         "state": "present",
-        "sha256": "51be7d4302d7c7eb5b42f8e2f377e677e656c736230117750719a78377c367e4"
+        "sha256": "8fa5b1810a85599fea63247de3fa3747fcec37b834074ae6b1f2f4132bd24819"
       },
       {
         "path": "docs/customization.md",
         "state": "present",
-        "sha256": "0717e9d116122dd74bb3fc76373f3c09b89afc7553f1e85ceafdcd161a39547b"
+        "sha256": "4bcd02225731775d63a88a891f46533332e887226fbf9305656c68fd80e3c180"
       },
       {
         "path": "server/app.ts",
         "state": "present",
-        "sha256": "de099201702aabb09f09c4c76c0b28d4b246e8016a30d5dc2a5fa6c94588bc44"
+        "sha256": "5f960021d17c1e37dac40b22389225df53e3f8585d08a182d88f319895b7f070"
       },
       {
         "path": "server/commands-inventory.test.ts",
@@ -34,7 +34,7 @@
       {
         "path": "server/commands-inventory/baseline.json",
         "state": "present",
-        "sha256": "44410a468c8e63fc995cca83a7a2740c8ecd6969f387eb19ed38660b0deceff0"
+        "sha256": "8d9d46d5f4bd24f79d70b658fa3131047deb322934e99a1f8d8275bf68f51c59"
       },
       {
         "path": "server/commands-inventory/fixtures/frames.ts.txt",
@@ -59,12 +59,12 @@
       {
         "path": "server/commands-inventory/scan.ts",
         "state": "present",
-        "sha256": "56c8a4e6e23f66b29f78a5b4a65826c1fd1cda4aff70fcc1c2d15cc9fc7838da"
+        "sha256": "89eebb2677b20aa08245a0f629b30f8ee4d9d1b3306e82ce878466b345e07924"
       },
       {
         "path": "server/commands-routes.test.ts",
         "state": "present",
-        "sha256": "908f299d98301910db2d62e1dc3b02134290cf2e9c2041720ed5716bd3141538"
+        "sha256": "d4fc607db3899af73110983bd7c195f797c3d6aa19eef3fa24fd1db70c9e5a4c"
       },
       {
         "path": "server/commands-routes.ts",
@@ -79,12 +79,12 @@
       {
         "path": "server/extension-openings.integration.test.ts",
         "state": "present",
-        "sha256": "39cebc819e40207c1cdb360b0071e8447e8dc8d1584d1bcf00cccc08ee2ca4f8"
+        "sha256": "6742e0aab9109817969cae0ee66f0044387fc4f00b21f351bfd67c2a991a80db"
       },
       {
         "path": "server/extensions.ts",
         "state": "present",
-        "sha256": "dc68b2a780aac7b526a39bd3e1264dc1e9edfb4a23f4ec16a6d5c79035548629"
+        "sha256": "671ae59445d79f8f5a57c8f18afdff208cc222d096088e7c35921626361092b6"
       },
       {
         "path": "server/mesh/access.ts",
@@ -94,9 +94,9 @@
       {
         "path": "shared/extension-contract.ts",
         "state": "present",
-        "sha256": "baf40bb3e8b8f568ca3b0aea521b80cfb4b5eef818fd20d4267e3d124df6df92"
+        "sha256": "5b3a443edb886f37cd1294cb7b465f7a8d4c530eb8a7473e4fa51d84eedea226"
       }
     ],
-    "note": "Changed number: server.extensionContract is 24. Read extension-contract.ts and commands-routes.ts. Tests: commands-routes.test.ts (asserts 24), extension-openings.integration.test.ts, commands-served.integration and commands-inventory. Tests ran on Linux at 38970a42a and passed. After the merge with master at 012f94160: master changed commands.md, app.ts, baseline.json, which this promise maps; read in that diff, nothing there touches what it says. This draft's tests for that code were run again on Linux at 012f94160 (35 files, 992 tests) and passed; any test named above and not among them stands at the commit given."
+    "note": "Read server/commands-routes.ts (serves EXTENSION_CONTRACT) and shared/extension-contract.ts (26) at e5fc393d9; route test asserts 26; core-builder ran pnpm test (all unit files pass), extension-openings integration (34 pass), typecheck and build green."
   }
 }

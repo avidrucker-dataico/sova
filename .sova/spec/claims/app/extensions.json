@@ -161,6 +161,129 @@
       "source": "pi-session:01a1acdc-5fed-7735-96f5-96f6019e339d#537ac0e8"
     }
   },
+  "§app.extensions/list-top": {
+    "kind": "behavior",
+    "authority": "accepted",
+    "evidence": "verified",
+    "requires": [
+      "§app.extensions/offers",
+      "§app.extensions/serving",
+      "§app.extensions/page",
+      "§app.extensions/list-top-controls",
+      "§app.extensions/list-top-filter",
+      "§app.extensions/list-top-view",
+      "§app.session-list/extension-filter"
+    ],
+    "code": [
+      "shared/extension-offers.ts",
+      "shared/protocol.ts",
+      "server/extensions.ts",
+      "src/lib/list-top.ts",
+      "src/lib/list-top-page.ts",
+      "src/components/ListTop.tsx",
+      "src/components/ExtensionView.tsx",
+      "src/lib/extensions-settings.ts",
+      "docs/customization.md",
+      "src/lib/list-top-page.browser.test.ts",
+      "src/lib/list-top.test.ts",
+      "src/lib/list-top-sample.test.ts",
+      "src/App.tsx",
+      "server/list-top-browser.integration.test.ts",
+      "src/lib/list-top-door.ts",
+      "src/lib/list-top-door.browser.test.ts"
+    ],
+    "decisions": [
+      {
+        "id": "dec_60cc823c-d142-4dab-9d79-2671f36d5579",
+        "ask": "Should an extension also be able to draw its own area there, or only use ready-made controls?",
+        "recommendation": "Both: controls first, own drawing next",
+        "rationale": "The controls give your company everything it needs, on every device. The drawing then removes the limit without changing what was built before.",
+        "basis": "stated",
+        "recordedBy": "agent",
+        "at": "2026-12-16T10:32:38.517Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "As much freedom as it wants: ready-made controls and an area the extension draws itself"
+      }
+    ],
+    "agreed": {
+      "by": "user",
+      "at": "2026-12-16T10:51Z",
+      "source": "pi-session:01a27ac0-915c-71aa-b6fb-dd30cf24a4cf#91cff40d"
+    }
+  },
+  "§app.extensions/list-top-controls": {
+    "kind": "behavior",
+    "authority": "accepted",
+    "evidence": "verified",
+    "requires": [
+      "§app.extensions/list-top-filter",
+      "§app.commands/extension-commands"
+    ],
+    "code": [
+      "src/lib/list-top.ts",
+      "src/lib/list-top-page.ts",
+      "src/lib/list-top-words.ts",
+      "src/lib/list-top-words.test.ts",
+      "src/components/ListTop.tsx",
+      "src/components/ListPlace.tsx",
+      "src/lib/list-place.ts",
+      "src/list-top.css",
+      "src/lib/list-top.test.ts",
+      "src/lib/list-top-page.browser.test.ts",
+      "src/lib/menu-place.ts",
+      "src/lib/list-place-rule.test.ts"
+    ]
+  },
+  "§app.extensions/list-top-filter": {
+    "kind": "behavior",
+    "authority": "accepted",
+    "evidence": "verified",
+    "requires": [
+      "§app.extensions/list-top-controls"
+    ],
+    "code": [
+      "src/lib/list-top-filter.ts",
+      "src/lib/list-top.ts",
+      "src/lib/labels-ask.ts",
+      "server/session-labels.ts",
+      "src/lib/list-top-filter.test.ts",
+      "src/lib/labels-ask.test.ts",
+      "src/lib/api.ts",
+      "shared/session-labels.ts",
+      "server/session-labels.test.ts",
+      "src/lib/list-top-page.ts"
+    ]
+  },
+  "§app.extensions/list-top-view": {
+    "kind": "behavior",
+    "authority": "accepted",
+    "evidence": "verified",
+    "requires": [
+      "§chat.transcript-cards/sealed-box",
+      "§app.extensions/list-top-controls",
+      "§app.extensions/page"
+    ],
+    "code": [
+      "src/components/ListTopView.tsx",
+      "src/lib/list-top-view.ts",
+      "src/lib/card-box.ts",
+      "src/lib/card-box-host.ts",
+      "src/components/ExtensionView.tsx",
+      "src/list-top-view.css",
+      "src/card-toolkit/list-top.ts",
+      "src/lib/list-top-refusal.ts",
+      "server/card-views.ts",
+      "server/transcript-cards-routes.ts",
+      "server/transcript-cards.ts",
+      "server/extension-loader.ts",
+      "server/page-only.ts",
+      "src/lib/list-top-view.test.ts",
+      "server/list-top-view.integration.test.ts",
+      "server/card-box.integration.test.ts",
+      "server/your-click.test.ts",
+      "server/list-top-view-browser.integration.test.ts"
+    ]
+  },
   "§app.extensions/loader": {
     "kind": "behavior",
     "authority": "accepted",
@@ -196,7 +319,9 @@
       "docs/commands.md",
       "server/extension-program-rules.integration.test.ts",
       "server/extension-link-trust.ts",
-      "server/extension-link-trust.test.ts"
+      "server/extension-link-trust.test.ts",
+      "server/extension-program.ts",
+      "server/extension-program-named.integration.test.ts"
     ],
     "agreed": {
       "by": "Omar (user)",
@@ -393,15 +518,30 @@
       "server/extension-offers.integration.test.ts",
       "docs/customization.md",
       "server/extension-views.ts",
-      "server/extension-offers-overseer.test.ts"
+      "server/extension-offers-overseer.test.ts",
+      "server/extension-labels-older-sova.test.ts"
     ],
     "authority": "accepted",
     "evidence": "verified",
     "agreed": {
-      "by": "Omar (user)",
-      "at": "2026-10-28T13:24Z",
-      "source": "pi-session:01a18245-0e17-7289-9604-86d2cebcb150#f4852ec2"
-    }
+      "by": "user",
+      "at": "2026-12-18T12:46Z",
+      "source": "pi-session:01a284b5-1bdc-7612-ad75-7ad65fc5b09d#2ae280f9"
+    },
+    "decisions": [
+      {
+        "id": "dec_e23e0c95-f70a-4b49-b74a-4601b1f8c6bf",
+        "ask": "Should an extension that shows labels keep working on a computer whose Sova hasn't been updated yet?",
+        "at": "2026-12-18T10:36:14.416Z",
+        "recordedBy": "agent",
+        "basis": "accepted-recommendation",
+        "recordedByModel": "claude-opus-5-5",
+        "recommendation": "Keeps working, shows nothing extra",
+        "rationale": "It is the only way a Sova without the feature shows nothing extra instead of losing the extension, and it is how every other place an extension adds to already works.",
+        "chosenOption": "Keeps working, shows nothing extra",
+        "statement": "Keeps working, shows nothing extra"
+      }
+    ]
   },
   "§app.extensions/page": {
     "kind": "behavior",
@@ -467,13 +607,30 @@
       "server/extension-loader.integration.test.ts",
       "docs/customization.md",
       "server/extension-program-rules.integration.test.ts",
-      "server/extension-reads-chats.test.ts"
+      "server/extension-reads-chats.test.ts",
+      "server/extension-loader.ts",
+      "server/extension-program.test.ts",
+      "server/extension-program-named.integration.test.ts"
     ],
     "agreed": {
       "by": "user",
       "at": "2026-11-24T11:20Z",
       "source": "pi-session:bba371e6-c04d-4cbe-88ff-2e14aab0de49#1a08fb1a"
-    }
+    },
+    "decisions": [
+      {
+        "id": "dec_550f5773-eb44-4d18-b296-f6cd2a9550d8",
+        "ask": "On a server that runs extensions from its own list, should replacing an extension's files inside the same folder also restart its program?",
+        "chosenOption": "Only a new folder or command",
+        "recommendation": "Only a new folder or command",
+        "rationale": "It fixes the reported case without ever restarting a program on half-copied files, and a server that updates in place has a one-press way to pick the update up.",
+        "basis": "accepted-recommendation",
+        "recordedBy": "agent",
+        "at": "2026-12-18T18:35:56.541Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Only a new folder or command"
+      }
+    ]
   },
   "§app.extensions/reads-chats": {
     "kind": "behavior",
@@ -545,6 +702,62 @@
       "source": "pi-session:17079675-6626-415d-9bcf-cded1c5cca5d#675dba38"
     }
   },
+  "§app.extensions/senders": {
+    "kind": "behavior",
+    "authority": "accepted",
+    "requires": [
+      "§app.extensions/folder",
+      "§app.extensions/loader",
+      "§app.extensions/login-reservations",
+      "§app.extensions/name-badge",
+      "§chat.timeline/rows"
+    ],
+    "code": [
+      "src/lib/member-sender.ts",
+      "src/components/BuiltinKinds.tsx",
+      "src/components/SessionTimeline.tsx",
+      "src/lib/member-sender.test.ts",
+      "src/lib/user-header-handover.test.ts"
+    ],
+    "decisions": [
+      {
+        "id": "dec_72df316e-03c0-40df-a1be-2c7c85fcf9b8",
+        "ask": "Should a message someone typed on another linked computer keep its \"From {name}\" header?",
+        "chosenOption": "Keep \"From {name}\"",
+        "recommendation": "Keep \"From {name}\"",
+        "rationale": "It is the one thing the sender notes are shown for, the recording behind it is correct, and the public guide for extension authors already promises it.",
+        "basis": "accepted-recommendation",
+        "recordedBy": "agent",
+        "at": "2026-12-17T19:35:38.801Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Keep \"From {name}\""
+      },
+      {
+        "id": "dec_247b65f8-59f0-4ba5-b8db-5995abc9f2e8",
+        "ask": "When you open a chat that lives on another linked computer, what should the header say over messages typed on that computer's own page, and over the ones you typed from here?",
+        "chosenOption": "Name who really typed it",
+        "recommendation": "Name who really typed it",
+        "rationale": "The plain fix alone would make a colleague's messages read \"You\" in their chat, which trades one wrong header for another on exactly the team setups that record senders. Sova already knows which computer holds the open chat and what it is called.",
+        "basis": "accepted-recommendation",
+        "recordedBy": "agent",
+        "at": "2026-12-17T19:35:38.801Z",
+        "recordedByModel": "claude-opus-5-5",
+        "statement": "Name who really typed it"
+      }
+    ],
+    "agreed": {
+      "by": "user",
+      "at": "2026-12-17T19:38Z",
+      "source": "pi-session:01a28577-351b-7612-ad75-7ae86e86a6e0#0b3e05e6"
+    },
+    "tests": [
+      "a message's header names who really typed it, over every typist, declaration and place the chat lives",
+      "this computer's own page is never named, whatever the declaration says",
+      "the rule catches the reading that ignored where the chat lives and fell back to 'another computer'",
+      "a chat's frame comes from the mesh state: the holder's node identity and name, else its id",
+      "your message reads the same header while its reply runs and after it ends"
+    ]
+  },
   "§app.extensions/serving": {
     "kind": "behavior",
     "requires": [
@@ -598,6 +811,53 @@
       "by": "user",
       "at": "2026-11-18T22:28Z",
       "source": "pi-session:ef5674c8-a3ed-4137-8353-bc5db57a35a1#44aed81b"
+    }
+  },
+  "§app.extensions/shown-labels": {
+    "kind": "behavior",
+    "requires": [
+      "§app.extensions/offers",
+      "§app.extensions/row-chips",
+      "§app.extensions/list-top-filter",
+      "§app.session-list/content-rules",
+      "§mesh.remote-sessions/head-host"
+    ],
+    "authority": "accepted",
+    "code": [
+      "shared/extension-offers.ts",
+      "docs/customization.md",
+      "src/lib/label-show.ts",
+      "src/lib/label-show-page.ts",
+      "src/components/ShownLabels.tsx",
+      "src/lib/labels-ask.ts",
+      "shared/protocol.ts",
+      "src/components/Sidebar.tsx",
+      "src/components/SessionBoardRow.tsx",
+      "src/components/SessionView.tsx",
+      "src/components/ExtensionView.tsx",
+      "src/lib/extensions-settings.ts",
+      "src/extensions.css",
+      "src/App.tsx",
+      "src/lib/row-card.ts",
+      "src/lib/label-show-row.test.ts",
+      "server/extension-labels-older-sova.test.ts",
+      "src/lib/label-show.test.ts",
+      "src/lib/label-show-page.browser.test.ts",
+      "src/lib/list-place-rule.test.ts",
+      "src/lib/labels-ask.test.ts",
+      "server/mesh/labels-two-copies.integration.test.ts",
+      "server/extension-offers.test.ts",
+      "src/lib/label-show-project-row.test.ts",
+      "src/components/ProjectSessionsTab.tsx",
+      "src/app.css",
+      "src/components/SessionList.tsx",
+      "src/lib/agents-board.ts",
+      "server/shown-labels-browser.integration.test.ts"
+    ],
+    "agreed": {
+      "by": "user",
+      "at": "2026-12-18T12:46Z",
+      "source": "pi-session:01a284b5-1bdc-7612-ad75-7ad65fc5b09d#2ae280f9"
     }
   },
   "§app.extensions/trust": {

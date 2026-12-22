@@ -8,28 +8,19 @@ import { PROFILE_NAME_OFF } from "../../shared/profile-limits";
 import {
   alsoUsedBy,
   canonical,
-  chatRefOf,
-  choiceOfRef,
   draftOf,
   footprintOfDraft,
   listGroups,
   OFF_KEY,
   profilesDraftFields,
-  setAllTo,
   sharersOf,
-  typedDraft,
-  withDeleted,
   deleteRefusal,
   derivedDefaultOf,
-  withDuplicate,
-  withMadeYours,
   builtInLine,
-  editTarget,
-  withReset,
   yoursFromBuiltinLine,
-  withNewProfile,
   type ProfilesDraft,
 } from "./profiles-settings";
+import { chatRefOf, choiceOfRef, editTarget, setAllTo, typedDraft, withDeleted, withDuplicate, withMadeYours, withNewProfile, withReset } from "./profiles-edit-helpers";
 
 const w = (backend: WorkerChoice["backend"], model: string, effort: string): WorkerChoice => ({ backend, model, effort });
 function lib(id: string, name: string, over: Partial<SubagentProfile> = {}): SubagentProfile {
@@ -118,7 +109,7 @@ test("a built-in profile's line names the account it is for and that a change ma
   assert.equal(builtInLine(["openai-codex"]), "Built in for your OpenAI account. Your changes make it yours.");
   assert.equal(builtInLine(["ollama-cloud"]), "Built in for your Ollama Cloud account. Your changes make it yours.");
   assert.equal(builtInLine(["claude", "openai-codex"]), "Built in. Your changes make it yours.", "more than one account: none named");
-  assert.equal(yoursFromBuiltinLine("Claude"), "Yours, changed from the built-in Claude. Sova's updates to Claude no longer reach it.");
+  assert.equal(yoursFromBuiltinLine("Claude"), "Your version of the built-in Claude. It no longer changes with Sova updates. Reset to Defaults brings back what Sova ships now, models and modes included.");
 });
 
 test("a built-in's first change: a copy under Yours with the built-in's name and both its parts; refused when one of yours has the name", () => {
@@ -153,7 +144,7 @@ test("editing a built-in one in place: its first change makes one copy of yours,
   assert.equal(editTarget(d, {}, [...WIRE, builtinClaude], "sova:claude").to, "sova:claude");
 });
 
-test("an edited built-in one is listed under Built in, in the built-in one's place, with Reset to Built-in", () => {
+test("an edited built-in one is listed under Built in, in the built-in one's place, with Reset to Defaults", () => {
   const deepseek = joined({ key: "sova:deepseek", kind: "builtin", group: "builtin", name: "DeepSeek", id: "deepseek" });
   const wire = [builtinOpenai, deepseek];
   const d = draftOf(wire, "sova:openai");
@@ -331,7 +322,7 @@ test("a limit box's typed text saves as its number", () => {
 });
 
 test("a save's notes are the profiles it touched, one banner's worth; a note about another profile isn't this save's", async () => {
-  const { notesFor } = await import("./profiles-draft");
+  const { notesFor } = await import("./profiles-edit-helpers");
   const notes = ["OpenAI: Planning primary: gpt-6.1-sol isn't offered by pi", "Claude: Routine fallback: not verified", "Not verified, because pi couldn't list its models: Claude: Planning, Ollama: Routine"];
   assert.deepEqual(notesFor(notes, new Set(["Claude"])), [notes[1], notes[2]]);
   assert.deepEqual(notesFor(notes, new Set(["Tester"])), []);

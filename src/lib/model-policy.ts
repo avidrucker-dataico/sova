@@ -1,4 +1,6 @@
+import { settingsPath } from "../../shared/settings-screen-names";
 import { createSignal } from "solid-js";
+import { namedModel } from "../../shared/fireworks";
 import type { ModelInfo } from "../../shared/protocol";
 import { getModelPolicy } from "./api";
 
@@ -43,6 +45,9 @@ const has = (list: string[], value: string) => list.some((entry) => entry.toLowe
 
 /** Is this provider allowed to be used at all? */
 export const providerEnabled = (policy: ModelPolicy, provider: string) => !has(policy.disabledProviders, provider);
+
+/** Why a chat on a model that is off can't send. */
+export const modelOffLine = (ref: string): string => `${namedModel(ref)} is turned off in ${settingsPath("models")}. Pick another model, then send this again.`;
 
 /** May subagents use this provider? A globally disabled provider never can. */
 export const providerSubagentEnabled = (policy: ModelPolicy, provider: string) =>
@@ -148,8 +153,17 @@ export async function loadModelPolicy(host?: string | null): Promise<ModelPolicy
 }
 
 /** Fetches once; later calls resolve against the cache while nothing refreshes it. */
+const policyLoads = new Map<string, Promise<ModelPolicy>>();
 export async function ensureModelPolicy(host?: string | null): Promise<ModelPolicy> {
-  return modelPolicy(host) ?? (await loadModelPolicy(host));
+  const known = modelPolicy(host);
+  if (known) return known;
+  const key = policyKey(host);
+  let pending = policyLoads.get(key);
+  if (!pending) {
+    pending = loadModelPolicy(host).finally(() => policyLoads.delete(key));
+    policyLoads.set(key, pending);
+  }
+  return pending;
 }
 
 /**

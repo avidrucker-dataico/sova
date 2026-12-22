@@ -1,7 +1,8 @@
-import { createResource, createSignal, onCleanup, Show, untrack } from "solid-js";
-import { getExtensionCardsTrust, setCardTrust } from "../lib/api";
+import { settingsPath } from "../../shared/settings-screen-names";
+import { createResource, createSignal, onCleanup, Show, untrack, useContext } from "solid-js";
+import { getDrawingRuns, getExtensionCardsTrust, setCardTrust, setDrawingRuns } from "../lib/api";
 import { openSettings } from "../lib/settings-nav";
-import { toast } from "../lib/ui-state";
+import { announce, toast } from "../lib/ui-state";
 import type { ExtensionInfo, SessionSummary } from "../../shared/protocol";
 import { extFrameSrc, extRouteFromHash, MAXIMIZED, parseExtMessage, subFromExtHash } from "../lib/ext-route";
 import { focusHeadingOnArrival } from "../lib/screen-focus";
@@ -9,8 +10,11 @@ import { additionsMuted, additionsOff, slotPolicy } from "../lib/reply-place";
 import { rowAdditionsMuted, rowAdditionsOff, rowPolicy } from "../lib/row-place";
 import { offersPlace } from "../../shared/extension-offers";
 import { listPlaceMuted, listPlaceOff, listPolicy } from "../lib/list-place";
+import { ListTopContext } from "../lib/list-top-door";
+import { listTopOff, listTopPolicy } from "../lib/list-top-page";
 import { cardLineMuted, cardLineOff, cardPolicy } from "../lib/card-place";
 import { nsTabMuted, nsTabOff, nsTabPolicy } from "../lib/ns-ext-tab";
+import { labelShowMuted, labelShowOff, labelShowPolicy } from "../lib/label-show-page";
 import { Icon } from "./ui";
 import { BUSY_RESULT, type StartRequest, type StartResult, startResultMessage, waitForStartAck } from "../lib/start-session";
 import { ExtIcon, ExtStatus } from "./ExtensionCards";
@@ -55,6 +59,7 @@ export function ExtensionView(props: {
   /** Maximized or not, for the app root's `data-ext-maximized`. */
   onMaximized(on: boolean): void;
 }) {
+  const listTop = useContext(ListTopContext);
   let frame: HTMLIFrameElement | undefined;
   let titleEl: HTMLHeadingElement | undefined;
   const titleRef = (el: HTMLHeadingElement) => {
@@ -179,7 +184,7 @@ export function ExtensionView(props: {
         <div class="center-fill">
           <div class="empty">
             <p class="empty-title">No extension named “{props.id}” is on.</p>
-            <p class="empty-body">Extensions are in Settings → Extensions. This one is off, or isn't on this computer's list.</p>
+            <p class="empty-body">Extensions are in {settingsPath("extensions")}. This one is off, or isn't on this computer's list.</p>
             <a class="button empty-action" href="#/">
               Back to Sessions
             </a>
@@ -214,8 +219,14 @@ export function ExtensionView(props: {
                 <Show when={offersPlace(info().offers, "list") && !listPlaceOff(info().id) && listPlaceMuted(info().id)}>
                   <span>Its people are off the session list until you reload: what it sent broke Sova's rules for them.</span>
                 </Show>
+                <Show when={listTop.waiting().some((x) => x.id === info().id)}>
+                  <span>Not at the top of the session list: 2 other extensions are there.</span>
+                </Show>
                 <Show when={offersPlace(info().offers, "new-session") && !nsTabOff(info().id) && nsTabMuted(info().id)}>
                   <span>Hidden in New Session until you reload: what it sent broke Sova's rules for it.</span>
+                </Show>
+                <Show when={offersPlace(info().offers, "labels") && !labelShowOff(info().id) && labelShowMuted(info().id)}>
+                  <span>Its labels are hidden on sessions until you reload: what it sent broke Sova's rules for them.</span>
                 </Show>
                 <Show when={opening()}>
                   <span role="status">Opening the new session…</span>
@@ -247,6 +258,22 @@ export function ExtensionView(props: {
           <button type="button" class="button button-sm button-ghost" onClick={() => listPolicy.setOff(props.id, !listPlaceOff(props.id))}>
             {listPlaceOff(props.id) ? "Show People in Session List" : "Hide People in Session List"}
           </button>
+        </Show>
+        {/* The same switch for its controls at the top of the session list (lib/list-top-page), only for one that adds them. */}
+        <Show when={offersPlace(props.info?.offers, "list-top")}>
+          <button type="button" class="button button-sm button-ghost" onClick={() => listTopPolicy.setOff(props.id, !listTopOff(props.id))}>
+            {listTopOff(props.id) ? "Show at Top of Session List" : "Hide at Top of Session List"}
+          </button>
+        </Show>
+        {/* The same switch for the labels it shows on session rows and in the head (lib/label-show-page), only for one that shows them. */}
+        <Show when={offersPlace(props.info?.offers, "labels")}>
+          <button type="button" class="button button-sm button-ghost" onClick={() => labelShowPolicy.setOff(props.id, !labelShowOff(props.id))}>
+            {labelShowOff(props.id) ? "Show Labels on Sessions" : "Hide Labels on Sessions"}
+          </button>
+        </Show>
+        {/* The yes its drawing there has to run the extension's own commands (§app.extensions/list-top-view), only while it stands. */}
+        <Show when={offersPlace(props.info?.offers, "list-top")}>
+          <DrawingRuns id={props.id} />
         </Show>
         {/* The same switch for its tab in New Session (lib/ns-ext-tab), only for one that adds one. */}
         <Show when={offersPlace(props.info?.offers, "new-session")}>
@@ -295,6 +322,33 @@ export function ExtensionView(props: {
           allowfullscreen
         />
       </Show>
+    </Show>
+  );
+}
+
+/** Its drawing at the top of the session list may run its commands: said only while you allowed it, with the way back to being asked. */
+function DrawingRuns(props: { id: string }) {
+  const [runs, { refetch }] = createResource(() => props.id, (id) => getDrawingRuns(id).catch(() => false));
+  const [busy, setBusy] = createSignal(false);
+  const askAgain = async () => {
+    if (busy()) return;
+    setBusy(true);
+    try {
+      await setDrawingRuns(props.id, false);
+      announce("Sova asks again before its drawing runs an action.");
+    } catch (err) {
+      toast(`Its drawing may still run its actions: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setBusy(false);
+      void refetch();
+    }
+  };
+  return (
+    <Show when={runs()}>
+      <span class="ext-cards-trust text-muted">Its drawing may run its own actions.</span>
+      <button type="button" class="button button-sm" aria-disabled={busy() ? "true" : undefined} onClick={() => void askAgain()}>
+        Ask Again
+      </button>
     </Show>
   );
 }

@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { CONTRACT_FILE, parseDefinition } from "../shared/project-contract";
+import { CONTRACT_FILE, mergeDefInForce, parseDefinition } from "../shared/project-contract";
 import { PO_CAP_LABEL, type ProjectOverseerCaps, type ProjectOverseerPatch, type ProjectOverseerSettings } from "../shared/project-overseer";
 import type { FileChangeView, KeptChange, ProjectSettingsInfo, SettingsBy, SettingsCardView, SettingsGrant, SettingsHistoryRow, SettingsRow } from "../shared/project-settings";
+import { namedModel } from "../shared/fireworks";
 import { DEFAULT_PROFILE_ID, parseProfile, powersText, powersToApprove, profileFileError, profileKey, type Profile } from "../shared/profiles";
 import { isPowerId, POWER_INFO, POWERS, type PowerColumn } from "../shared/powers";
 import { isProjectModeId, ModeFileError, parseModeFile, PROJECT_MODE_ENTRY, PROJECT_MODES_DIR } from "../shared/project-modes";
@@ -159,7 +160,7 @@ export function valueText(field: string, v: unknown): string {
   if (field === "gatheringAbilities") return v === null ? "Automatic" : JSON.stringify(v);
   if (field === "assistantModels") return v === null ? "the organization's" : JSON.stringify(v);
   if (field === "memory") return v === null ? "on (as it starts)" : `${(v as { on: boolean }).on ? "on" : "off"}`;
-  if (field.endsWith("Model") || field === "model") return v === null ? "the default" : String(v);
+  if (field.endsWith("Model") || field === "model") return v === null ? "the default" : namedModel(String(v));
   if (field.endsWith("Thinking") || field === "thinking") return v === null ? "the default" : String(v);
   if (field.startsWith("file:")) return v === null ? "absent" : String(v).slice(0, 10);
   if (field === "resume") return String(v);
@@ -1066,7 +1067,8 @@ function queueRow(field: string, label: string, from: unknown, to: unknown, word
 }
 const onOff = (v: unknown): string => (v === true ? "on" : v === false ? "off" : "not set");
 const secs = (v: unknown): string => `${Math.round(Number(v) / 60)} min`;
-const choiceText = (v: unknown): string => (v && typeof v === "object" ? String((v as ModelChoice).model) : "Same as new chats");
+/** A merge queue card's model row, in words. */
+export const choiceText = (v: unknown): string => (v && typeof v === "object" ? namedModel(String((v as ModelChoice).model)) : "Same as new chats");
 
 /** One `{setting: "merge-queue"}` edit, checked as Save checks it; First setup stays the person's own. */
 async function queuePart(projectId: string, e: Extract<SettingsEdit, { setting: "merge-queue" }>): Promise<QueueCardPart> {
@@ -1716,7 +1718,8 @@ export async function settingsInfo(projectId: string): Promise<ProjectSettingsIn
   const count = (col: PowerColumn) => POWERS.filter((p) => s.powers[col][p]).length;
   sova("overseer.watch", s.watch ? "On" : "Off", "overseer");
   sova("overseer.powers", `${count("overseer")} of ${POWERS.length} on for the overseer on its own`, "powers", `${count("assistant")} on for the Project Assistant`);
-  sova("overseer.models", s.model ?? "the default model", "sessions", `coding: ${s.codingModel ?? "its own"} · gathering: ${s.gatheringModel ?? "its own"}`);
+  const modelOr = (model: string | null, none: string) => (model ? namedModel(model) : none);
+  sova("overseer.models", modelOr(s.model, "the default model"), "sessions", `coding: ${modelOr(s.codingModel, "its own")} · gathering: ${modelOr(s.gatheringModel, "its own")}`);
   sova("overseer.abilities", s.gatheringAbilities ? "Set" : "Automatic", "sessions");
   sova("overseer.extra", s.extraSystemPrompt.trim() ? `Set (${s.extraSystemPrompt.trim().length} characters)` : "Not set", "extra");
   sova("overseer.limits", "As set", "limits", `coding sessions: ${s.caps.createPerTurn ?? "no limit"} per message, ${s.caps.createPerDay ?? "no limit"} a day`);
@@ -1755,35 +1758,43 @@ export async function settingsInfo(projectId: string): Promise<ProjectSettingsIn
 
   const file = (setting: SettingId, state: string, href: string, hrefLabel: string, extra: Partial<SettingsRow> = {}) =>
     rows.push({ setting, label: SETTINGS_REFERENCE[setting].label, state, where: "file", href, hrefLabel, ...extra });
-  // Services.
+  // Services, and whether the project file reads at all (the merge queue row below says Broken for the same file).
   const svc = readText(join(root, CONTRACT_FILE));
-  if (svc === null) file("services", "Not set", `#/projects/${projectId}/running-copies`, "the Running Copies tab", { detail: CONTRACT_FILE });
-  else
+  let def: ReturnType<typeof parseDefinition> | null = null;
+  let defProblem: string | null = null;
+  if (svc !== null) {
     try {
-      const def = parseDefinition(svc);
-      const names = def.services.map((x) => x.name);
-      file("services", `${names.length} service${names.length === 1 ? "" : "s"}`, `#/projects/${projectId}/running-copies`, "the Running Copies tab", { detail: names.join(", ") || CONTRACT_FILE });
+      def = parseDefinition(svc);
     } catch (err) {
-      file("services", "Broken", `#/projects/${projectId}/running-copies`, "the Running Copies tab", { detail: err instanceof Error ? err.message : String(err) });
+      defProblem = err instanceof Error ? err.message : String(err);
     }
-  // The merge queue (its settings live in Settings → Merge Queue).
+  }
+  if (svc === null) file("services", "Not set", `#/projects/${projectId}/running-copies`, "the Running Copies tab", { detail: CONTRACT_FILE });
+  else if (def === null) file("services", "Broken", `#/projects/${projectId}/running-copies`, "the Running Copies tab", { detail: defProblem ?? CONTRACT_FILE });
+  else {
+    const names = def.services.map((x) => x.name);
+    file("services", `${names.length} service${names.length === 1 ? "" : "s"}`, `#/projects/${projectId}/running-copies`, "the Running Copies tab", { detail: names.join(", ") || CONTRACT_FILE });
+  }
+  // The merge queue (its settings live in Settings → Merge Queue): its values come from their read point.
   {
     const href = `#/settings/merge-queue/${projectId}`;
     const where = "Settings → Merge Queue";
     let state = "Not set up";
     let detail: string | undefined;
-    if (svc !== null)
-      try {
-        const m = parseDefinition(svc).merge;
-        const checks = m?.checks === "none" ? "no automated tests" : Array.isArray(m?.checks) ? `${m.checks.length} check${m.checks.length === 1 ? "" : "s"}` : null;
-        if (m && (checks || m.review || m.push !== undefined)) {
-          state = [checks ?? "checks from the test command", m.review ? "review on" : "review off", m.push === false ? "doesn't push" : "pushes to origin"].join(" · ");
-          detail = "as the project folder has it; the queue uses the target's";
-        }
-      } catch {
+    if (svc !== null) {
+      if (def === null) {
         state = "Broken";
         detail = CONTRACT_FILE;
+      } else {
+        const { "merge-queue.checks": checksSetting, "merge-queue.review": reviewSetting, "merge-queue.push": push } = mergeDefInForce(root, undefined, svc);
+        const checks = checksSetting.stored === "none" ? "no automated tests" : Array.isArray(checksSetting.stored) ? `${checksSetting.stored.length} check${checksSetting.stored.length === 1 ? "" : "s"}` : null;
+        const review = reviewSetting.value;
+        if (checks || review || push.stored !== undefined) {
+          state = [checks ?? "checks from the test command", review ? "review on" : "review off", push.value === false ? "doesn't push" : "pushes to origin"].join(" · ");
+          detail = "as the project folder has it; the queue uses the target's";
+        }
       }
+    }
     file("merge-queue", state, href, where, detail ? { detail } : {});
   }
   // Profiles.

@@ -122,7 +122,8 @@
       "server/owner-attention.ts",
       "server/project-services/deploy-status.integration.test.ts",
       "server/merge-readiness.ts",
-      "server/merge-readiness.test.ts"
+      "server/merge-readiness.test.ts",
+      "server/decide-routes.ts"
     ],
     "requires": [
       "§app.overseer/seen"
@@ -187,7 +188,6 @@
       "server/overseer-tools.test.ts",
       "shared/protocol.ts",
       "src/lib/overseer-draft.ts",
-      "src/lib/overseer-draft.test.ts",
       "server/overseer-store.test.ts",
       "src/components/OverseerSettings.tsx",
       "server/overseer-org-tools.test.ts",
@@ -482,7 +482,12 @@
     "requires": [
       "§app.overseer/ideas",
       "§app.overseer/caps"
-    ]
+    ],
+    "agreed": {
+      "by": "user",
+      "at": "2026-12-21T22:23Z",
+      "source": "pi-session:978bf4b7-787c-4189-ba10-d9dde027d37f#72d2a84a"
+    }
   },
   "§app.overseer/extension-commands": {
     "kind": "behavior",
@@ -1240,7 +1245,11 @@
       "src/components/OverseerCards.tsx",
       "src/design/base.css",
       "src/app.css",
-      "src/lib/input-mode.ts"
+      "src/lib/input-mode.ts",
+      "src/lib/overseer-quick-actions.browser.test.ts",
+      "src/lib/overseer-quick-actions.ts",
+      "src/components/overseer-quick-actions.tsx",
+      "src/lib/overseer-quick-actions-form.ts"
     ],
     "requires": [
       "§app.settings-dialog/overseer",
@@ -1650,8 +1659,8 @@
     ],
     "agreed": {
       "by": "user",
-      "at": "2026-12-11T10:59Z",
-      "source": "pi-session:65569cf4-13c3-4d90-844d-a2c31be62e09#ba8ae2a4"
+      "at": "2026-12-16T11:25Z",
+      "source": "pi-session:76903464-c5fb-4e0e-81a8-6fa073ac3471#14d2b1fc"
     }
   },
   "§app.overseer/transcript-window": {

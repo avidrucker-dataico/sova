@@ -68,7 +68,8 @@
     "requires": [
       "§app.project-overseer/tools",
       "§chat/mode-menu",
-      "§chat.create-mode/per-chat-only"
+      "§chat.create-mode/per-chat-only",
+      "§chat.mode-menu/starting-modes"
     ],
     "code": [
       "server/project-coding-mode.ts",
@@ -98,12 +99,13 @@
       "server/coding-default-profile.ts",
       "server/project-overseer.test.ts",
       "shared/project-overseer-coding-line.test.ts",
-      "server/default-profile-accounts.test.ts"
+      "server/default-profile-accounts.test.ts",
+      "server/coding-mode-default.test.ts"
     ],
     "agreed": {
       "by": "user",
-      "at": "2026-11-25T18:43Z",
-      "source": "pi-session:035ccc80-e979-4620-b29b-f7110105ad86#aa3b2278"
+      "at": "2026-12-16T10:35Z",
+      "source": "pi-session:76903464-c5fb-4e0e-81a8-6fa073ac3471#14d2b1fc"
     }
   },
   "§app.project-overseer/coding-worktrees": {
@@ -170,7 +172,9 @@
       "src/lib/project-sessions.ts",
       "src/lib/project-sessions.test.ts",
       "server/merge-queue/queue.ts",
-      "server/merge-queue/queue.test.ts"
+      "server/merge-queue/queue.test.ts",
+      "server/session-labels.ts",
+      "server/session-labels.test.ts"
     ],
     "agreed": {
       "by": "naomarik",
@@ -768,7 +772,9 @@
       "src/lib/row-context.ts",
       "src/lib/session-row-actions.ts",
       "src/components/SessionRowMenu.tsx",
-      "src/lib/agents-board.ts"
+      "src/lib/agents-board.ts",
+      "src/lib/label-show-project-row.test.ts",
+      "src/lib/label-show-page.ts"
     ],
     "agreed": {
       "by": "user",
@@ -811,7 +817,27 @@
       "server/create-settings-cards.test.ts",
       "server/projects/skills.ts",
       "server/approvals.test.ts",
-      "shared/merge-queue-settings.ts"
+      "shared/merge-queue-settings.ts",
+      "shared/settings/references-files.test.helper.ts",
+      "shared/settings/references.test.ts",
+      "shared/settings/references/project/claude-login.json",
+      "shared/settings/references/project/entries/context-approval.json",
+      "shared/settings/references/project/entries/context-files.json",
+      "shared/settings/references/project/entries/copies.json",
+      "shared/settings/references/project/entries/merge-queue.json",
+      "shared/settings/references/project/entries/mode.json",
+      "shared/settings/references/project/entries/offers.json",
+      "shared/settings/references/project/entries/overseer.json",
+      "shared/settings/references/project/entries/playbook.json",
+      "shared/settings/references/project/entries/profile.json",
+      "shared/settings/references/project/entries/project.json",
+      "shared/settings/references/project/entries/schedule.json",
+      "shared/settings/references/project/entries/services.json",
+      "shared/settings/references/project/entries/skills.json",
+      "src/components/SettingsToolCardLazy.tsx",
+      "src/components/settings-card-context.ts",
+      "src/lib/settings-card-lazy-dom.test.ts",
+      "src/components/NewerSovaBox.tsx"
     ],
     "requires": [
       "§app.project-overseer/autonomy-levels",

@@ -7,8 +7,11 @@ import { readFavorites } from "./model-favorites";
 import { agentRoot } from "./state-root";
 import type { BranchContext } from "./harness/pi/usage";
 import { canonicalClaudeId, claudeModel, claudeOffer } from "../pi-config/extensions/claude-code/catalog.ts";
+import { CLAUDE_CODE_PROVIDER, listedIsConnected } from "../shared/account-setup";
 import { ANTIGRAVITY_PROVIDER, isRetiredGoogleProvider } from "../shared/antigravity";
-import { antigravityOn } from "./web-settings";
+import { FIREWORKS_PROVIDER, fireworksModelName } from "../shared/fireworks";
+import { fireworksEntry, readFireworksFile } from "./fireworks/list-file";
+import { webInForce } from "./web-settings";
 
 /** pi's cached remote catalogs (READ-ONLY): {[provider]: {models: [{id, contextWindow}]}}. */
 const MODELS_STORE_FILE = join(agentRoot(), "models-store.json");
@@ -39,7 +42,7 @@ export function forgetModelCaches(): void {
  * Settings → Experimental's switch is on; and a Claude model Claude Code no longer offers: old chats still open
  * on it, new choices can't pick it.
  */
-export function isOffered(m: { provider: string; id: string }, antigravity: () => boolean = antigravityOn): boolean {
+export function isOffered(m: { provider: string; id: string }, antigravity: () => boolean = () => webInForce()["experimental.antigravity"].value): boolean {
   if (isRetiredGoogleProvider(m.provider)) return false;
   if (m.provider === ANTIGRAVITY_PROVIDER) return antigravity();
   if (m.provider !== CLAUDE_CODE_PROVIDER || !claudeModel(m.id)) return true;
@@ -76,6 +79,18 @@ export function modelProvider(ref: string | null | undefined): string | null {
 }
 
 /**
+ * The most a reply of "provider/id" may write, in tokens, as the shared model registry holds it now (what pi sends
+ * the provider as the request's output cap); null when the registry doesn't know the model. Never cached: a model
+ * check can change it.
+ */
+export async function modelOutputLimit(ref: string): Promise<number | null> {
+  const slash = ref.indexOf("/"); // provider has no "/", model ids may
+  if (slash <= 0) return null;
+  const n = (await getModelRuntime()).getModel(ref.slice(0, slash), ref.slice(slash + 1))?.maxTokens;
+  return typeof n === "number" && n > 0 ? n : null;
+}
+
+/**
  * contextWindow for "provider/id": the SDK model registry first (includes custom models.json
  * providers such as ollama-cloud), then models-store.json. Cached per ref; unknown → null.
  */
@@ -88,8 +103,11 @@ export function contextWindow(ref: string, modelRuntime: PiModelRuntime): number
   // An old Claude Code id (`opus[1m]`, a file from before the catalog) is its catalog model's window.
   const id = provider === CLAUDE_CODE_PROVIDER ? canonicalClaudeId(ref.slice(slash + 1)) : ref.slice(slash + 1);
   const fromRegistry = modelRuntime.getModel(provider, id)?.contextWindow;
-  const window = typeof fromRegistry === "number" && fromRegistry > 0 ? fromRegistry : storeWindow(provider, id);
-  windowCache.set(ref, window);
+  const known = typeof fromRegistry === "number" && fromRegistry > 0 ? fromRegistry : storeWindow(provider, id);
+  // A chat's Fireworks model that isn't offered any more is in no registry but the chat's own: the last check still
+  // knows it. One no check has seen yet isn't kept as unknown, since the next check may know it.
+  const window = known ?? (provider === FIREWORKS_PROVIDER ? (fireworksEntry(readFireworksFile(), id)?.meta.contextWindow ?? null) : null);
+  if (window !== null || provider !== FIREWORKS_PROVIDER) windowCache.set(ref, window);
   return window;
 }
 
@@ -151,8 +169,18 @@ export async function listRegistryModels(): Promise<ModelInfo[]> {
   return (await runtime.getAvailable()).filter((m) => isOffered(m)).map((m) => toModelInfo(m, favorites, contextWindow(`${m.provider}/${m.id}`, runtime)));
 }
 
+/**
+ * The providers listModels offers models of, or null when pi couldn't say: it keeps its last (perhaps empty) list when a
+ * read fails, so an empty list beside an error is no answer.
+ */
+export async function offeredProviders(): Promise<string[] | null> {
+  const runtime = await getModelRuntime();
+  const providers = [...new Set((await runtime.getAvailable()).filter((m) => isOffered(m)).map((m) => m.provider))];
+  return providers.some(listedIsConnected) || !runtime.getError() ? providers : null;
+}
+
 /** Provider id the claude-code extension registers under (provider/index.ts CLAUDE_PROVIDER_ID). */
-export const CLAUDE_CODE_PROVIDER = "claude-code-cli";
+export { CLAUDE_CODE_PROVIDER };
 
 /** How many Claude Code CLI models the shared runtime currently has (Settings → Accounts' CLI
     status line, §app.claude-logins/cli-status). */
@@ -183,8 +211,12 @@ export function toModelInfo(
   };
   if (Array.isArray(m.input)) info.input = m.input;
   if (typeof window === "number" && window > 0) info.contextWindow = window;
-  // Antigravity's models by agy's own names (§app.antigravity-provider/catalog); the ref stays agy's id.
-  if (m.provider === ANTIGRAVITY_PROVIDER && typeof m.name === "string" && m.name.trim() && m.name.trim() !== m.id) info.name = m.name.trim();
+  // Antigravity's models by agy's own names (§app.antigravity-provider/catalog), Fireworks' by Sova's rule
+  // (§app.fireworks-provider/names; one the user wrote under an id of another shape by the name they gave it).
+  // The ref stays the provider's own.
+  const given = typeof m.name === "string" && m.name.trim() && m.name.trim() !== m.id ? m.name.trim() : undefined;
+  const name = m.provider === FIREWORKS_PROVIDER ? (fireworksModelName(m.id) ?? given) : m.provider === ANTIGRAVITY_PROVIDER ? given : undefined;
+  if (name) info.name = name;
   return info;
 }
 
@@ -217,7 +249,7 @@ export async function modelNames(): Promise<Map<string, string>> {
     const runtime = await getModelRuntime();
     const out = new Map<string, string>();
     for (const m of await runtime.getAvailable()) {
-      const name = (m as { name?: unknown }).name;
+      const name = m.provider === FIREWORKS_PROVIDER ? (fireworksModelName(m.id) ?? m.name) : (m as { name?: unknown }).name;
       if (typeof name === "string" && name.trim() && name !== m.id) out.set(`${m.provider}/${m.id}`, name.trim());
     }
     return out;

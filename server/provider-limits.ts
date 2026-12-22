@@ -6,12 +6,15 @@ import {
   MAX_LIMIT,
   MIN_LIMIT,
   parseProviderLimits,
+  providerLimitsInForce,
+  providerLimitsPath,
+  readProviderLimits,
   queueSnapshot,
   readLowered,
-  readProviderLimits,
   waitingBySession,
   writeProviderLimits,
 } from "../pi-config/extensions/provider-limits/gate.ts";
+import { providerWord } from "../shared/fireworks";
 import { LIMIT_RULE, type ProviderLimitsInfo, type ProviderWaiting } from "../shared/provider-limits";
 import { problemOf } from "../shared/form-rules";
 
@@ -20,8 +23,10 @@ import { problemOf } from "../shared/form-rules";
 // process's gate at each request, so a save applies to the next request anywhere on the device.
 
 export function providerLimitsInfo(agentDir = agentRoot(), now = Date.now()): ProviderLimitsInfo {
-  const stored = readProviderLimits(agentDir);
-  const limits = stored.state === "ok" ? { ...stored.value.limits } : { ...DEFAULT_PROVIDER_LIMITS };
+  // One read of the file: the read point's answer carries both the limits in force and, for a malformed file, its why.
+  const point = providerLimitsInForce(agentDir)["models.request-limits"];
+  const limits = { ...point.value };
+  const malformed = point.why === "default" && point.from !== undefined;
   const lowered: ProviderLimitsInfo["lowered"] = {};
   for (const [provider, limit] of Object.entries(limits)) {
     const l = readLowered(agentDir, provider, now);
@@ -30,12 +35,12 @@ export function providerLimitsInfo(agentDir = agentRoot(), now = Date.now()): Pr
   return {
     limits,
     defaults: { ...DEFAULT_PROVIDER_LIMITS },
-    stored: stored.state !== "absent",
-    ...(stored.state === "malformed" ? { error: stored.errors.join("; ") } : {}),
+    stored: point.why === "stored" || malformed,
+    ...(malformed ? { error: point.from } : {}),
     lowered,
     min: MIN_LIMIT,
     max: MAX_LIMIT,
-    file: stored.file,
+    file: providerLimitsPath(agentDir),
   };
 }
 
@@ -48,7 +53,7 @@ export function saveProviderLimits(body: unknown, agentDir = agentRoot()): Provi
     return { status: 409, body: { error: `${stored.file} can't be read (${stored.errors.join("; ")}), so it wasn't overwritten; fix or delete it first` } };
   const limits = body && typeof body === "object" && !Array.isArray(body) ? (body as { limits?: unknown }).limits : undefined;
   // Each limit in the form's own words (shared/provider-limits.ts), before the file's parse.
-  const bad = Object.entries(limits && typeof limits === "object" ? limits : {}).map(([p, v]) => problemOf(LIMIT_RULE, typeof v === "number" ? v : null, `${p}'s At once`)).find((m) => m);
+  const bad = Object.entries(limits && typeof limits === "object" ? limits : {}).map(([p, v]) => problemOf(LIMIT_RULE, typeof v === "number" ? v : null, `${providerWord(p)}'s At once`)).find((m) => m);
   if (bad) return { status: 400, body: { error: bad } };
   const parsed = parseProviderLimits({ version: 1, limits });
   if (!parsed.ok) return { status: 400, body: { error: parsed.errors.join("; ") } };
